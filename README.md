@@ -24,7 +24,7 @@ tailwind.config.js  theme tokens (slate scale, sand, gold) and content paths
 theme.js            lamp state (light / dark / system), runs blocking in head
 fit-logic.js        fit check rules, typical prices, ticket text (no DOM)
 script.js           fit check interface, accordion, reveals, video control
-test/               tests for the fit rules (node --test)
+test/               tests for the fit rules (node --test test/fit-logic.test.js)
 assets/             grooming tutorial video, poster frame, hero photo, fonts
 ```
 
