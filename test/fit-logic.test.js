@@ -192,3 +192,11 @@ test('every answer has a picture', () => {
     assert.ok(pictures[q.id] && pictures[q.id][o.value], `${q.id}/${o.value}`);
   }
 });
+
+test('every drawing the page asks for exists', () => {
+  const pictures = require('../fit-pictures.js');
+  const page = require('node:fs').readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
+  const asked = [...page.matchAll(/data-fit-picture="([^"]+)"/g)].map(m => m[1].split('/'));
+  assert.ok(asked.length > 0);
+  for (const [id, value] of asked) assert.ok(pictures[id] && pictures[id][value], `${id}/${value}`);
+});
