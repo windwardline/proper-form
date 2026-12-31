@@ -1,8 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  // ==========================================
-  // 1. MOBILE NAVIGATION LOGIC
-  // ==========================================
+  // The phone menu.
   const btn = document.getElementById('mobile-menu-btn');
   const menu = document.getElementById('mobile-menu');
   const mobileLinks = document.querySelectorAll('.mobile-link');
@@ -38,9 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true }));
   }
 
-  // ==========================================
-  // 2. FOLDS (native <details>; a link to one opens it)
-  // ==========================================
+  // Folds are native <details>. A link to one opens it.
   function openTarget() {
     // Not decoded: ids here are plain ASCII, and decoding a mangled link throws.
     const target = document.getElementById(location.hash.slice(1));
@@ -64,9 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     closedFolds = [];
   });
 
-  // ==========================================
-  // 3. FIT PICTURES (paths live in fit-pictures.js)
-  // ==========================================
+  // Drawings. The paths live in fit-pictures.js.
   const pictures = window.ProperFitPictures;
 
   function picture(id, value) {
@@ -101,9 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (drawing) slot.prepend(drawing);
   });
 
-  // ==========================================
-  // 4. FIT CHECK (rules live in fit-logic.js)
-  // ==========================================
+  // The fit check. The rules live in fit-logic.js.
   const mount = document.getElementById('fit-check');
   if (mount && window.ProperFit) startFitCheck(mount, window.ProperFit);
 
@@ -170,7 +162,9 @@ document.addEventListener('DOMContentLoaded', () => {
       missing.setAttribute('role', 'alert');
       // The verdict turns on whose the clothes are, so it is never assumed.
       const start = () => {
-        if (state.returnable) { question(0); return; }
+        const next = fit.nextStep(state);
+        if (next.step === 'question') { question(next.index); return; }
+        if (next.step === 'result') { result(); return; }
         missing.textContent = 'Say whether it can go back. The advice depends on it.';
         missing.classList.add('mb-4');
         root.querySelector('input[name="fit-returnable"]').focus();
@@ -234,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function result() {
-      const r = fit.assess({ ...state, returnable: state.returnable === 'yes', borrowed: state.returnable === 'borrowed', today: localToday() });
+      const r = fit.assess({ ...state, returnable: { yes: true, no: false, borrowed: false }[state.returnable], borrowed: state.returnable === 'borrowed', today: localToday() });
       const again = button(QUIET, 'Check something else', () => { state.answers = {}; setup(); });
       const back = button(QUIET, 'Back', () => question(fit.questionsFor(state.garment).length - 1));
       const heading = el('h3', 'font-serif-custom text-3xl md:text-4xl font-bold text-white mb-3', r.headline);
@@ -332,9 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setup();
   }
 
-  // ==========================================
-  // 5. ARRIVING BY LINK (last, once everything above has its height)
-  // ==========================================
+  // Arriving by link. Last, once everything above has its height.
   // The browser's own jump is lost to the smooth scroll and the late drawing.
   const arrival = openTarget();
   if (arrival) arrival.scrollIntoView({ block: 'start', behavior: 'instant' });

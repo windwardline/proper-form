@@ -27,7 +27,8 @@ CI is html-validate, syntax checks on the four scripts, and the fit-rule tests i
 - Theming has two classes of surface: flipping surfaces use semantic classes (`pf-band`, `pf-ink-muted`) reading `--pf-surface`/`--pf-ink`; the hero, fit guide, tie section, and footer hold dark in both themes with literal utilities. Do not unify them — the split is the design.
 - `theme.js` runs blocking in `<head>` to set `html.theme-dark` before first paint. Deferring it causes a flash.
 - Scripts and styles are served `max-age=0, must-revalidate` in `vercel.json`: `index.html` depends on matching versions of them, and their names carry no hash. A longer life leaves returning visitors with a new page and an old script. Images and fonts keep an hour.
-- CSP is fully self-hosted (`style`/`font`/`script` all `'self'`) — stricter than the portfolio's. Any external reference is blocked at runtime and CI will not catch it.
+- `.vercelignore` keeps everything but the page off the live site. A new file the page does not load goes in it.
+- CSP is fully self-hosted (`style`/`font`/`script` all `'self'`, `connect-src 'none'`, so the browser itself enforces the footer's promise) — stricter than the portfolio's. Any external reference is blocked at runtime and CI will not catch it.
 
 ## Declared gates
 

@@ -190,6 +190,7 @@
   const listed = items => (items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`);
 
   function assess({ garment, returnable, borrowed = false, date, today, answers }) {
+    if (typeof returnable !== 'boolean') throw new Error('Say whether it can go back');
     const asked = questionsFor(garment);
     for (const q of asked) {
       if (!q.options.some(o => o.value === answers[q.id])) throw new Error(`No valid answer for ${q.id}`);
@@ -451,10 +452,17 @@
     ].join('\n');
   }
 
+  /* The first thing the check still needs. Answers already given are not asked for again. */
+  function nextStep({ garment, returnable, answers }) {
+    if (!returnable) return { step: 'ownership' };
+    const index = questionsFor(garment).findIndex(q => !answers[q.id]);
+    return index < 0 ? { step: 'result' } : { step: 'question', index };
+  }
+
   /* Whether the next step is another size, so the page can point to the size guide. */
   function needsSize(result) {
     return result.verdict === 'return' || result.verdict === 'replace' || result.headline === SWAP_FIRST;
   }
 
-  return { COSTS, QUESTIONS, questionsFor, assess, needsSize, costText, notesFor, ticketParts, ticketText };
+  return { COSTS, QUESTIONS, questionsFor, nextStep, assess, needsSize, costText, notesFor, ticketParts, ticketText };
 });

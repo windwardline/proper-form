@@ -544,13 +544,41 @@ test('a result that sends him for another size points to the size guide', () => 
 });
 
 test('whether it can go back is asked, never assumed', () => {
+  assert.throws(() => run({}, { returnable: undefined }), /go back/);
+  assert.throws(() => run({}, { returnable: '' }), /go back/);
   assert.match(fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8'), /returnable: ''/);
 });
 
 test('every asset the site ships is used', () => {
   const root = path.join(__dirname, '..');
-  const used = ['index.html', 'style.css', 'README.md'].map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('');
+  const read = (...files) => files.map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('').replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, '');
+  const site = read('index.html', 'style.css');
+  const readme = read('README.md');
   const shipped = ['assets', 'assets/fonts'].reduce((all, d) => all.concat(fs.readdirSync(path.join(root, d)).filter(f => /\.\w+$/.test(f) && f[0] !== '.').map(f => `${d}/${f}`)), []);
   assert.ok(shipped.length > 0);
-  for (const file of shipped) assert.ok(used.includes(file), file);
+  for (const file of shipped) assert.ok((file.startsWith('assets/readme-') ? readme : site).includes(file), file);
+});
+
+test('every link within the page lands somewhere', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const drawn = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
+  const targets = [...page.matchAll(/href="#([^"]+)"/g), ...drawn.matchAll(/href = '#([^']+)'/g)].map(m => m[1]);
+  assert.ok(targets.includes('size'));
+  for (const id of targets) assert.ok(page.includes(`id="${id}"`), id);
+});
+
+test('the check asks only for what is missing', () => {
+  const next = state => fit.nextStep({ garment: 'jacket', returnable: 'no', answers: {}, ...state });
+  const right = { shoulders: 'right', body: 'right', sleeves: 'right' };
+  assert.deepEqual(next({ returnable: '' }), { step: 'ownership' });
+  assert.deepEqual(next({ returnable: '', answers: right }), { step: 'ownership' });
+  assert.deepEqual(next({}), { step: 'question', index: 0 });
+  assert.deepEqual(next({ answers: { shoulders: 'right' } }), { step: 'question', index: 1 });
+  assert.deepEqual(next({ answers: right }), { step: 'result' }); // a changed date asks nothing twice
+  assert.deepEqual(next({ garment: 'suit', answers: right }), { step: 'question', index: 3 });
+});
+
+test('the site ships nothing but the page', () => {
+  const kept = fs.readFileSync(path.join(__dirname, '..', '.vercelignore'), 'utf8').split('\n');
+  for (const file of ['AGENTS.md', 'CLAUDE.md', 'README.md', '.github', 'scripts', 'test']) assert.ok(kept.includes(file), file);
 });

@@ -1,4 +1,5 @@
-/* Line drawings: one per fit check answer, the tie steps, and the beard line.
+/* Drawings: one per fit check answer, the outfits, the tie steps, the shirt to iron,
+   and the beard line.
    Data only: script.js builds the SVG. Each picture is a list of [kind, path] in a 96 x 96 box. Kinds:
    body (the wearer), cloth (the garment), edge (an inner seam or fold), under
    (the wearer beneath the cloth), dot (a point on the body), cuff, belt, wide and

@@ -15,7 +15,7 @@ not a measurement. Answers stay in the page.
 Most of the work is in the advice. The rules weigh repair against replacement, try
 an exchange before a tailor, never price work a tailor might refuse, and say how to
 get through the day when the date is too close. They are plain functions with no
-DOM, and 67 tests hold them to it.
+DOM, and the tests hold them to it.
 
 The guides cover what to wear to each occasion, with the outfit drawn, finding a size, tying a tie,
 preparing a new suit, ironing a shirt, grooming, and clothes care. The page prints
@@ -25,6 +25,7 @@ as a handout with every section open.
 
 ```
 index.html          structure and content
+404.html, robots.txt
 style.css           fonts, theme tokens, semantic classes, custom rules
 tailwind.css        compiled utilities — generated, do not edit by hand
 tailwind.config.js  theme tokens (slate scale, sand, gold) and content paths
@@ -45,7 +46,7 @@ Surfaces that flip between light and dark read custom properties declared in
 `style.css` (`--pf-surface`, `--pf-ink`, …) through semantic classes
 (`pf-band`, `pf-ink-muted`, …). `theme.js` sets `html.theme-dark` before first
 paint; the dark palette swaps in one place. Panels that hold dark in both
-themes — the hero, the fit guide, the footer — keep literal utilities and
+themes (the hero, the fit guide, the tie, the footer) keep literal utilities and
 never flip.
 
 Static deployment on Vercel; no build step at deploy time and no runtime
