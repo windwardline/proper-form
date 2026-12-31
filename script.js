@@ -149,6 +149,9 @@ document.addEventListener('DOMContentLoaded', () => {
       return set;
     }
 
+    // Other clothes may not be his, or may not go back. The date still holds.
+    const forget = () => { state.answers = {}; state.returnable = ''; };
+
     function setup() {
       const date = el('input', 'block w-full sm:w-auto mt-2 px-4 py-3 border border-slate-500 bg-slate-900 text-base text-slate-200');
       date.type = 'date';
@@ -229,13 +232,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function result() {
       const r = fit.assess({ ...state, returnable: { yes: true, no: false, borrowed: false }[state.returnable], borrowed: state.returnable === 'borrowed', today: localToday() });
-      const again = button(QUIET, 'Check something else', () => { state.answers = {}; setup(); });
+      const again = button(QUIET, 'Check something else', () => { forget(); setup(); });
       const back = button(QUIET, 'Back', () => question(fit.questionsFor(state.garment).length - 1));
       const heading = el('h3', 'font-serif-custom text-3xl md:text-4xl font-bold text-white mb-3', r.headline);
       const notes = fit.notesFor(r).map(([label, text]) => el('div', 'fit-note',
         el('p', 'font-bold text-white', label),
         ...text.split('\n').map(t => el('p', 'text-slate-300 leading-relaxed mb-2', t))));
-      if (r.lines.length && r.timing && r.timing.state === 'past') {
+      if (r.verdict !== 'keep' && r.timing && r.timing.state === 'past') {
         notes[0].append(button('mt-3 px-4 py-3 border border-slate-400 text-sm text-slate-200 font-bold hover:border-white transition-colors', 'Change the date', () => {
           setup();
           document.getElementById('fit-date').focus();
@@ -316,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-check]').forEach(link => {
       link.addEventListener('click', () => {
         state.garment = link.dataset.check;
-        state.answers = {};
+        forget();
         // Not straight to the questions: the verdict turns on whose it is and when.
         // Deferred, because following the link clears the focus that setup() sets.
         setTimeout(setup);

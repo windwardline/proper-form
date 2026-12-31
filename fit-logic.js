@@ -245,7 +245,8 @@
       .join(' ');
     /* A suit's trousers are sized with its jacket: a new waist must not cost him the jacket. */
     const keepJacket = garment === 'suit' && swaps && answers.waist !== 'right' && answers.body === 'right' && answers.sleeves !== 'short';
-    const swap = keepJacket ? swaps.replace(/\.$/, ', in the same jacket size.') : swaps && mixedSuit ? `${swaps} Few suits are sold that way, so you may have to buy the jacket and trousers separately.` : swaps;
+    const sized = keepJacket ? swaps.replace(/\.$/, ', in the same jacket size.') : swaps;
+    const swap = swaps && (keepJacket || mixedSuit) ? `${sized} Few suits are sold that way, so you may have to buy the jacket and trousers separately.` : sized;
     /* The swap is the headline, unless something about the shoulders outranks it. */
     const swapLeads = Boolean(swap) && !badShoulders && answers.shoulders !== 'unsure';
 
@@ -379,8 +380,12 @@
         summary: `A new shirt in your size may cost less than the work. If it does not, take the ticket to a tailor.${priced.length < lines.length ? ' Get answers to the questions before you agree to anything.' : ''}` };
     }
     if (priced.some(l => l.waitsOn.length)) {
+      const trousersOnly = garment === 'suit' && letOut.every(l => l.part === 'trousers');
+      const giveUp = returnable ? `do not keep ${garment === 'separates' ? 'that piece' : it}`
+        : trousersOnly ? 'do not pay for the other work unless you have other trousers that go with the jacket'
+        : `other work on ${garment === 'separates' ? 'that piece' : `the ${garment}`} is not worth paying for. Look for ${bigger} instead`;
       return { ...result, verdict: 'ask', headline: swapLeads ? SWAP_FIRST : 'Ask before you pay.',
-        summary: `${swapLeads ? `${swap} If you cannot find one, ask a tailor. ` : ''}Making clothes bigger depends on the spare cloth inside the seams. Have a tailor check that first. If there is not enough, ${returnable ? `do not keep ${garment === 'separates' ? 'that piece' : it}` : `other work on that piece is not worth paying for. Look for ${bigger} instead`}.` };
+        summary: `${swapLeads ? `${swap} If you cannot find one, ask a tailor. ` : ''}Making clothes bigger depends on the spare cloth inside the seams. Have a tailor check that first. If there is not enough, ${giveUp}.` };
     }
     if (priced.length < lines.length) {
       return { ...result, verdict: 'alter', headline: swapLeads ? SWAP_FIRST : 'Some of it is worth altering.',
@@ -412,7 +417,7 @@
     const noTime = [fallback, stopgap].filter(Boolean).join('\n');
     const notes = [];
     if (timing && timing.state === 'past') {
-      if (lines.length) notes.push(['Your date', 'That date has passed.']);
+      if (result.verdict !== 'keep') notes.push(['Your date', 'That date has passed.']);
     } else if (timing && lines.length) {
       notes.push([`By ${timing.label}`, timing.state === 'soon'
         ? 'Call the tailor before you go, and ask if that is possible.'
