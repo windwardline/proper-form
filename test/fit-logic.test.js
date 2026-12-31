@@ -1,5 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const fit = require('../fit-logic.js');
 
 const RIGHT = { shoulders: 'right', body: 'right', sleeves: 'right', waist: 'right', length: 'right' };
@@ -176,8 +178,8 @@ test('an unsure collar comes before paid shirt work', () => {
 
 test('a date within two days offers a stopgap for long trousers only', () => {
   const gap = (answers, date, garment = 'suit') => run(answers, { date, garment }).stopgap;
-  assert.match(gap({ length: 'long' }, '2027-01-04'), /hem tape/);
-  assert.match(gap({ length: 'long' }, '2027-01-06'), /hem tape/);
+  assert.match(gap({ length: 'long' }, '2027-01-04'), /pins/);
+  assert.match(gap({ length: 'long' }, '2027-01-06'), /pins/);
   assert.equal(gap({ length: 'long' }, '2027-01-07'), null);
   assert.equal(gap({ length: 'long' }, '2027-01-03'), null);
   assert.equal(gap({ length: 'long' }, ''), null);
@@ -211,7 +213,7 @@ test('a suit is one piece: cloth needed in the trousers holds the jacket work to
 
 test('two doubts about one garment are both settled first', () => {
   const t = fit.ticketText(run({ shoulders: 'unsure', body: 'tight', sleeves: 'long' }));
-  assert.match(t, /If both answers are yes, please:\n- Shorten the jacket sleeves/);
+  assert.match(t, /If the shoulders fit and there is enough cloth, please:\n- Shorten the jacket sleeves/);
 });
 
 test('borrowed clothes are never cut without the owner', () => {
@@ -222,6 +224,7 @@ test('borrowed clothes are never cut without the owner', () => {
   assert.match(fit.ticketText(r), /borrowed/i);
   assert.match(fit.ticketText(r), /cut nothing off/);
   assert.equal(lent({}).verdict, 'keep');
+  assert.match(lent({ shoulders: 'wide', length: 'long' }, { garment: 'separates' }).summary, /Ask the owner/);
   assert.doesNotMatch(lent({}).headline, /keep/i);
   assert.equal(lent({ shoulders: 'wide' }).verdict, 'replace');
   assert.doesNotMatch(lent({ shoulders: 'wide' }).summary, /money/);
@@ -240,7 +243,7 @@ test('the exchange named is the one that cures the fault', () => {
 
 test('clothes that can go back are not altered without a warning', () => {
   assert.match(run({ length: 'long' }).caution, /take back altered clothes/);
-  assert.match(run({ body: 'loose' }).caution, /slimmer cut or a smaller size first/);
+  assert.match(run({ body: 'loose' }).caution, /Try a slimmer cut first/);
   assert.doesNotMatch(run({ length: 'long' }).caution, /smaller size/);
   assert.equal(run({ body: 'loose' }, { returnable: false }).caution, null);
   assert.equal(run({}).caution, null);
@@ -270,6 +273,47 @@ test('shirt work is weighed against a new shirt', () => {
   assert.equal(shirt({}).caution, null);
 });
 
+test('scripts use nothing newer than an iPhone on iOS 12 can run', () => {
+  const newer = /replaceChildren|replaceAll|hasOwn\(|\.at\(|\?\.[a-z(\[]|\?\?|structuredClone|findLast|fromEntries|catch \{/;
+  for (const file of ['script.js', 'theme.js', 'fit-logic.js', 'fit-pictures.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), newer, file);
+  }
+});
+
+test('separates name the piece when the other one goes back', () => {
+  const r = run({ shoulders: 'narrow', waist: 'loose' }, { garment: 'separates' });
+  assert.match(r.summary, /size up/);
+  assert.match(r.caution, /For the trousers, try a smaller waist first/);
+});
+
+test('clothes that can go back are exchanged before a tailor is asked', () => {
+  const tight = run({ waist: 'tight' }, { garment: 'trousers' });
+  assert.equal(tight.headline, 'Try a different size first.');
+  assert.match(tight.summary, /^Try a larger waist first/);
+  assert.match(run({ length: 'long' }, { garment: 'trousers' }).caution, /shorter inseam first/);
+  assert.match(shirt({ shirtSleeves: 'long' }).caution, /shorter sleeve length first/);
+  assert.doesNotMatch(run({ length: 'long' }).caution, /inseam/); // a suit's trousers come long, to be hemmed
+  assert.equal(run({ waist: 'tight' }, { garment: 'trousers', returnable: false }).headline, 'Ask a tailor to look.');
+});
+
+test('clothes too tight close to the date have a way through', () => {
+  const r = run({ body: 'tight', waist: 'tight' }, { returnable: false, date: '2027-01-05' });
+  assert.match(r.fallback, /wear it open/);
+  assert.match(r.fallback, /other dark trousers/);
+  assert.equal(run({ body: 'tight' }, { returnable: false, date: '2027-02-05' }).fallback, null);
+  assert.match(run({ waist: 'tight' }, { returnable: false, borrowed: true }).summary, /borrow another/);
+});
+
+test('trousers worn on the day get a free stopgap', () => {
+  const mine = { returnable: false, date: '2027-01-05' };
+  assert.match(run({ waist: 'loose' }, mine).stopgap, /belt/);
+  const jacketOff = run({ shoulders: 'wide', waist: 'loose', length: 'long' }, mine);
+  assert.match(jacketOff.stopgap, /belt/);
+  assert.match(jacketOff.stopgap, /pins/);
+  assert.match(run({ length: 'long' }, mine).stopgap, /tape/);
+  assert.doesNotMatch(run({ length: 'long' }, { date: '2027-01-05' }).stopgap, /tape/);
+});
+
 test('every answer has a picture', () => {
   const pictures = require('../fit-pictures.js');
   for (const g of ['suit', 'shirt']) for (const q of fit.questionsFor(g)) for (const o of q.options) {
@@ -287,8 +331,6 @@ test('every drawing the page asks for exists', () => {
 });
 
 test('a first visit on a phone stays under 250 KB', () => {
-  const fs = require('node:fs');
-  const path = require('node:path');
   const root = path.join(__dirname, '..');
   const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   // Rules for wider screens load nothing on a phone.

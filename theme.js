@@ -20,7 +20,9 @@
   }
 
   paint();
-  mq.addEventListener("change", function () { if (choice() === "system") paint(); });
+  function follow() { if (choice() === "system") paint(); }
+  if (mq.addEventListener) mq.addEventListener("change", follow);
+  else mq.addListener(follow); // Safari before 14
 
   window.addEventListener("DOMContentLoaded", function () {
     var opts = document.querySelectorAll(".pf-lamp button");
