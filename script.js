@@ -247,6 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function ticket(r) {
       const text = fit.ticketText(r);
+      const sheet = ticketSheet(r);
       const status = el('p', 'text-sm text-slate-300 mt-2');
       status.setAttribute('role', 'status');
       const copy = button(`${PRIMARY} mr-3 mb-2`, 'Copy', async () => {
@@ -254,13 +255,22 @@ document.addEventListener('DOMContentLoaded', () => {
           await navigator.clipboard.writeText(text);
           status.textContent = 'Copied.';
         } catch (e) {
-          status.textContent = 'Copying is blocked in this browser. Select the ticket text instead.';
+          // Older iPhones copy only what is selected on the page.
+          const range = document.createRange();
+          range.selectNodeContents(sheet);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          let copied = false;
+          try { copied = document.execCommand('copy'); } catch (err) { copied = false; }
+          if (copied) selection.removeAllRanges();
+          status.textContent = copied ? 'Copied.' : 'Copying is blocked in this browser. The ticket is selected, so copy it from there.';
         }
       });
       const print = button('px-6 py-3 mb-2 border border-slate-400 text-slate-200 font-bold rounded hover:border-white transition-colors', 'Print', () => printTicket(r));
       return el('div', '',
-        ticketSheet(r),
-        r.cost ? el('p', 'text-sm text-slate-300 mb-4', 'The price is an estimate for the US. Ask for a quote first.') : null,
+        sheet,
+        r.cost ? el('p', 'text-sm text-slate-300 mb-4', el('strong', 'text-white', `Typical price: ${fit.costText(r)}.`), ' An estimate for the US, left off the ticket so the tailor quotes first.') : null,
         copy, print,
         status);
     }

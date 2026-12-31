@@ -176,14 +176,15 @@ test('an unsure collar comes before paid shirt work', () => {
   assert.match(fit.ticketText(r), /If the collar fits, please:/);
 });
 
-test('a date within two days offers a stopgap for long trousers only', () => {
+test('a date within the week offers a stopgap for long trousers', () => {
   const gap = (answers, date, garment = 'suit') => run(answers, { date, garment }).stopgap;
   assert.match(gap({ length: 'long' }, '2027-01-04'), /pins/);
   assert.match(gap({ length: 'long' }, '2027-01-06'), /pins/);
-  assert.equal(gap({ length: 'long' }, '2027-01-07'), null);
+  assert.match(gap({ length: 'long' }, '2027-01-11'), /pins/);
+  assert.equal(gap({ length: 'long' }, '2027-01-12'), null);
   assert.equal(gap({ length: 'long' }, '2027-01-03'), null);
   assert.equal(gap({ length: 'long' }, ''), null);
-  assert.equal(gap({ sleeves: 'long' }, '2027-01-05'), null);
+  assert.doesNotMatch(gap({ sleeves: 'long' }, '2027-01-05'), /pins/);
   assert.equal(gap({ shoulders: 'wide', length: 'long' }, '2027-01-05'), null);
 });
 
@@ -428,9 +429,9 @@ test('no one pays to alter a borrowed shirt', () => {
 
 test('a jacket or suit that needs a lot of work is weighed against another', () => {
   const mine = { returnable: false };
-  assert.match(run({ body: 'loose', sleeves: 'long', length: 'long' }, mine).caution, /another suit that fits/);
-  assert.match(run({ body: 'loose', sleeves: 'long' }, { garment: 'jacket', ...mine }).caution, /another jacket that fits/);
-  assert.equal(run({ sleeves: 'long', length: 'long' }, mine).caution, null);
+  assert.match(run({ body: 'loose', sleeves: 'long', length: 'long' }, mine).summary, /another suit that fits/);
+  assert.match(run({ body: 'loose', sleeves: 'long' }, { garment: 'jacket', ...mine }).summary, /another jacket that fits/);
+  assert.doesNotMatch(run({ sleeves: 'long', length: 'long' }, mine).caution, /another suit/);
 });
 
 test('a suit sold as a set is not hunted for in two sizes', () => {
@@ -445,4 +446,87 @@ test('clothes not bought yet are not to be returned', () => {
   for (const r of [run({ shoulders: 'wide' }), shirt({ collar: 'tight' }), run({ body: 'tight', length: 'long' })]) {
     assert.doesNotMatch(r.headline + r.summary, /\b[Rr]eturn\b/);
   }
+});
+
+test('a change of shoulder size never makes another fault worse unsaid', () => {
+  const said = (answers, garment = 'suit') => run(answers, { garment }).summary;
+  assert.match(said({ shoulders: 'wide', sleeves: 'short' }, 'jacket'), /a size down in a longer length\./);
+  assert.match(said({ shoulders: 'narrow', sleeves: 'long' }), /a size up in a shorter length\./);
+  assert.match(said({ shoulders: 'wide', body: 'tight', sleeves: 'short' }), /a size down in a fuller cut and a longer length\./);
+  assert.match(said({ shoulders: 'wide', waist: 'tight' }), /trousers will come smaller too.*separately/);
+  assert.match(said({ shoulders: 'narrow', waist: 'loose' }), /trousers will come larger too.*separately/);
+  assert.doesNotMatch(said({ shoulders: 'wide', waist: 'loose' }), /separately/);
+  assert.doesNotMatch(said({ shoulders: 'wide', waist: 'tight' }, 'separates'), /come smaller/);
+});
+
+test('buying the pieces apart is only raised beside the sizes that call for it', () => {
+  for (const shoulders of ['wide', 'narrow', 'unsure']) {
+    for (const answers of [{ body: 'loose', waist: 'tight' }, { body: 'tight', waist: 'loose' }]) {
+      const r = run({ shoulders, ...answers });
+      assert.doesNotMatch(r.caution || '', /^ /);
+      assert.doesNotMatch([r.headline, r.summary, r.caution].join(' '), /Few suits/);
+    }
+  }
+});
+
+test('a shirt whose only fault is the collar can still be worn open', () => {
+  for (const collar of ['tight', 'loose']) {
+    assert.match(shirt({ collar }, { returnable: false }).summary, /Without a tie, you can wear it with the top button open/);
+    assert.match(shirt({ collar }, { returnable: false, borrowed: true }).summary, /top button open/);
+  }
+  assert.doesNotMatch(shirt({ collar: 'tight', shirtBody: 'tight' }, { returnable: false }).summary, /top button/);
+});
+
+test('clothes he owns that cannot be let out lead somewhere', () => {
+  const mine = { garment: 'trousers', returnable: false };
+  assert.match(run({ waist: 'tight' }, mine).summary, /If there is not enough, look for a larger waist\./);
+  assert.match(run({ waist: 'tight', length: 'long' }, mine).summary, /Look for a larger waist instead\./);
+});
+
+test('a lot of work is weighed against replacing the piece, whatever it is', () => {
+  const mine = { returnable: false };
+  const lent = { returnable: false, borrowed: true };
+  const all = r => [r.headline, r.summary, r.caution].join(' ');
+  for (const [r, thing] of [
+    [run({ waist: 'loose', length: 'long' }, { garment: 'trousers', ...mine }), /another pair of trousers that fits/],
+    [run({ sleeves: 'long', waist: 'loose', length: 'long' }, { garment: 'separates', ...mine }), /another pair of trousers that fits/],
+    [run({ body: 'loose', sleeves: 'long', waist: 'loose', length: 'long' }, mine), /another suit that fits/],
+  ]) {
+    assert.equal(r.headline, 'Get a quote first.');
+    assert.match(r.summary, thing);
+    assert.doesNotMatch(r.caution || '', /quote/);
+  }
+  assert.equal(run({ length: 'long' }, { garment: 'trousers', ...mine }).headline, 'Worth altering.');
+  for (const garment of ['suit', 'separates', 'jacket', 'trousers']) {
+    const r = run({ body: 'loose', sleeves: 'long', waist: 'loose', length: 'long' }, { garment, ...lent });
+    assert.match(r.caution, /Get a quote first.*borrow or buy/);
+  }
+  assert.doesNotMatch(all(run({ length: 'long' }, lent)), /quote/);
+});
+
+test('the tailor is not shown what the reader expects to pay', () => {
+  const r = run({ waist: 'loose', length: 'long' }, { garment: 'trousers', returnable: false });
+  assert.ok(fit.costText(r));
+  assert.doesNotMatch(fit.ticketText(r), /\$|price/i);
+});
+
+test('a new waist does not cost him a jacket that fits', () => {
+  assert.match(run({ waist: 'loose' }).summary, /^Try a smaller waist first, in the same jacket size\./);
+  assert.doesNotMatch(run({ waist: 'loose', body: 'loose' }).summary, /same jacket size/);
+  assert.doesNotMatch(run({ waist: 'loose' }, { garment: 'trousers' }).summary, /same jacket size/);
+});
+
+test('every fault he can wear for a day says how, when the date is close', () => {
+  const near = (answers, garment) => (garment === 'shirt' ? shirt : run)(answers, { ...(garment !== 'shirt' && { garment }), returnable: false, date: '2027-01-05' }).stopgap;
+  assert.match(near({ length: 'long' }, 'trousers'), /hem/);
+  assert.match(near({ shirtBody: 'loose' }, 'shirt'), /[Tt]uck/);
+  assert.match(near({ shirtSleeves: 'long' }, 'shirt'), /cuffs/);
+  assert.match(near({ sleeves: 'long' }, 'jacket'), /will pass for a day/);
+  assert.match(near({ body: 'loose' }, 'suit'), /will pass for a day/);
+  assert.doesNotMatch(near({ shoulders: 'wide', sleeves: 'long' }, 'jacket') || '', /pass/);
+});
+
+test('the result carries the warnings the guide gives', () => {
+  assert.match(run({ sleeves: 'long' }).caution, /working buttonholes/);
+  assert.match(run({ waist: 'loose' }, { garment: 'trousers' }).caution, /more than an inch/);
 });
