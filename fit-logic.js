@@ -242,7 +242,9 @@
       .filter(([, items]) => items.length)
       .map(([part, items]) => (part ? `For the ${part}, try ${listed(items)} first.` : `Try ${listed(items)} first.`))
       .join(' ');
-    const swap = swaps && mixedSuit ? `${swaps} Few suits are sold that way, so you may have to buy the jacket and trousers separately.` : swaps;
+    /* A suit's trousers are sized with its jacket: a new waist must not cost him the jacket. */
+    const keepJacket = garment === 'suit' && swaps && answers.waist !== 'right' && answers.body === 'right' && answers.sleeves !== 'short';
+    const swap = keepJacket ? swaps.replace(/\.$/, ', in the same jacket size.') : swaps && mixedSuit ? `${swaps} Few suits are sold that way, so you may have to buy the jacket and trousers separately.` : swaps;
     /* The swap is the headline, unless something about the shoulders outranks it. */
     const swapLeads = Boolean(swap) && !badShoulders && answers.shoulders !== 'unsure';
 
@@ -257,11 +259,17 @@
     /* For a shirt he owns, a new one is the verdict, not a caution under it. */
     const newShirtFirst = garment === 'shirt' && !returnable && priced.length > 0 && answers.collar !== 'unsure';
     if (priced.length && garment === 'shirt' && !newShirtFirst) caution.push('A new shirt in your size may cost less than the work.');
-    const jobs = garment === 'suit' ? priced.length : priced.filter(l => l.part === 'jacket').length;
-    if (!returnable && !borrowed && hasJacket && jobs >= (garment === 'suit' ? 3 : 2)) {
-      const piece = garment === 'suit' ? 'suit' : 'jacket';
-      caution.push(`Get a quote first. If it is more than another ${piece} that fits would cost, buy that instead.`);
-    }
+    /* A lot of work on something he cannot take back is weighed against
+       replacing it: two jobs on one piece, or three on a suit he owns. */
+    const heavy = returnable || garment === 'shirt' ? [] : garment === 'suit'
+      ? (priced.length >= (borrowed ? 2 : 3) ? ['suit'] : [])
+      : PARTS[garment].filter(part => priced.filter(l => l.part === part).length > 1);
+    const another = heavy.map(part => (part === 'trousers' ? 'pair of trousers' : part)).join(' or ');
+    const weighed = `more than another ${another} that fits would cost, buy that instead.`;
+    /* With nothing else in doubt, the quote is the verdict, not a caution under it. */
+    const quoteFirst = heavy.length > 0 && !borrowed && !badShoulders && lines.every(l => !l.ask);
+    if (heavy.length && borrowed) caution.push('Get a quote first. It may cost less to borrow or buy one closer to your size.');
+    else if (heavy.length && !quoteFirst) caution.push(`Get a quote first. If it is ${weighed}`);
 
     const timing = timingFor(date, today);
     const soon = Boolean(timing) && timing.state === 'soon';
@@ -374,6 +382,10 @@
       return { ...result, verdict: 'alter', headline: SWAP_FIRST,
         summary: `${swap} If you cannot find one, take the ticket to a tailor. This is ordinary work.` };
     }
+    if (quoteFirst) {
+      return { ...result, verdict: 'alter', headline: 'Get a quote first.',
+        summary: `This is ordinary work, but there is a lot of it. Take the ticket to a tailor. If the quote is ${weighed}` };
+    }
     return { ...result, verdict: 'alter', headline: 'Worth altering.',
       summary: 'This is ordinary work for a tailor. Take the ticket with you.' };
   }
@@ -405,7 +417,8 @@
     return notes;
   }
 
-  /* The ticket in pieces, for drawing; ticketText is the same thing to copy. */
+  /* The ticket in pieces, for drawing; ticketText is the same thing to copy.
+     It carries no price: the tailor should quote before seeing one. */
   function ticketParts(result) {
     const groups = [];
     const group = (title, lines) => { if (lines.length) groups.push({ title, items: lines.map(l => l.text) }); };
@@ -418,7 +431,6 @@
     }
     const facts = [];
     if (result.timing && result.timing.state !== 'past') facts.push(['Needed by', result.timing.label]);
-    if (result.cost) facts.push(['Typical price', costText(result)]);
     const notes = [];
     if (result.borrowed) notes.push('This is borrowed. Please do only work that can be undone, and cut nothing off.');
     notes.push('I checked this myself at a mirror. Please check the fit on me before you cut anything.');
