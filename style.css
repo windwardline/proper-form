@@ -8,7 +8,6 @@
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/lato-400.woff2') format('woff2'); }
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/lato-700.woff2') format('woff2'); }
 @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('assets/fonts/playfair-display.woff2') format('woff2'); }
-@font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: swap; src: url('assets/fonts/playfair-display-400-italic.woff2') format('woff2'); }
 
 /* ── the palette ─────────────────────────────────────────────────────── */
 :root {
@@ -24,9 +23,8 @@
   --pf-ink-read: #334155;          /* long-form paragraphs */
   --pf-ink-muted: #475569;         /* secondary text, nav links */
   --pf-ink-faint: #5b6b82;         /* captions, ledes, the lamp */
-  --pf-cta-bg: #0f172a;            /* solid ink buttons */
-  --pf-cta-ink: #ffffff;
   --pf-gold: #c5a059;
+  --pf-plus: var(--pf-ink-muted);  /* the fold's plus sign */
   --pf-gold-ink: #7d5f24;          /* gold as text: deep enough to read on light */
   --pf-shadow-nav: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
@@ -45,7 +43,6 @@ html.theme-dark {
   --pf-ink-read: #cbd5e1;
   --pf-ink-muted: #aab7c9;
   --pf-ink-faint: #94a3b8;
-  --pf-cta-bg: #1e293b;            /* lifts off the raised nav it sits in */
   --pf-gold-ink: #c5a059;
   --pf-shadow-nav: 0 1px 2px 0 rgb(0 0 0 / 0.5);
 }
@@ -54,7 +51,6 @@ html.theme-dark {
 .pf-page  { background-color: var(--pf-surface); color: var(--pf-ink-body); }
 .pf-nav   { background-color: var(--pf-veil); border-color: var(--pf-line); box-shadow: var(--pf-shadow-nav); }
 .pf-sheet { background-color: var(--pf-raised); border-color: var(--pf-line); }
-.pf-card  { background-color: var(--pf-raised); }
 .pf-band  { background-color: var(--pf-band); }
 
 .pf-ink       { color: var(--pf-ink); }
@@ -64,18 +60,10 @@ html.theme-dark {
 .pf-ink-faint { color: var(--pf-ink-faint); }
 
 .pf-border        { border-color: var(--pf-line); }
-.pf-border-strong { border-color: var(--pf-line-strong); }
-.pf-rule          { background-color: var(--pf-line); }
-.pf-rule-strong   { background-color: var(--pf-line-strong); }
 
-.pf-cta       { background-color: var(--pf-cta-bg); color: var(--pf-cta-ink); }
-.pf-cta--gold { color: var(--pf-gold); }
 
 .pf-hover-ink:hover  { color: var(--pf-ink); }
 .pf-hover-wash:hover { background-color: var(--pf-wash); }
-.pf-gold-ink         { color: var(--pf-gold-ink); }
-.pf-hover-gold:hover { color: var(--pf-gold-ink); }
-.pf-cta-hover:hover  { background-color: var(--pf-gold); color: #0f172a; }
 .pf-link { color: var(--pf-gold-ink); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── keyboard focus: deep gold on flipping surfaces, gold on dark panels ─ */
@@ -85,7 +73,7 @@ header :focus-visible, #fit :focus-visible, #tie :focus-visible, footer :focus-v
 /* Capped by the screen, so enlarged text leaves room for the menu button. */
 .pf-logo { font-size: min(1.5rem, 7.5vw); line-height: 2rem; white-space: nowrap; }
 @media (max-width: 767px) {
-  header h1 { font-size: min(2.25rem, 8.6vw) !important; }
+  header h1 { font-size: min(1.95rem, 8.2vw); line-height: 1.15; }
   main h2, section h2 { font-size: min(2.5rem, 13.5vw) !important; }
   #tie ol { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); } /* one column at large text */
   section h2.pf-sub { font-size: 1.5rem !important; }
@@ -109,16 +97,18 @@ header :focus-visible, #fit :focus-visible, #tie :focus-visible, footer :focus-v
   top: 1rem;
 }
 
-/* ── hero backdrop (self-hosted; kept out of utilities so the URL
-      survives the Tailwind build unescaped) ─────────────────────────── */
-.hero-photo {
-  background-image: url('assets/hero-tailoring-small.webp');
-  background-position: center 20%;
+/* ── hero: the words, and the jacket they are about ──────────────────── */
+.pf-hero { padding-top: 3.5rem; }
+#fit { margin-top: -1px; } /* no seam where the two dark panels meet */
+.pf-hero-words { padding-top: 2.25rem; padding-bottom: 2rem; }
+.pf-hero img { display: block; width: 100%; height: 11rem; object-fit: cover; background: #6b6b6b; }
+@media (min-width: 768px) {
+  .pf-hero { display: grid; grid-template-columns: 3fr 2fr; min-height: 38rem; height: 88vh; max-height: 54rem; padding-top: 5rem; }
+  .pf-hero-words { display: flex; align-items: center; padding-right: 3rem; padding-left: max(1.5rem, calc((100vw - 72rem) / 2)); }
+  .pf-hero h1 { font-size: min(3.9rem, 4.7vw); line-height: 1.08; letter-spacing: -0.015em; }
+  .pf-hero picture { position: relative; }
+  .pf-hero img { position: absolute; top: 0; left: 0; height: 100%; object-position: 50% 12%; }
 }
-.hero-veil { top: 0; right: 0; bottom: 0; left: 0; background: linear-gradient(rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.76), rgba(15, 23, 42, 0.92)); }
-/* Darkest behind the words, so the clothes show at either side. */
-@media (min-width: 1024px) { .hero-veil { background: linear-gradient(90deg, rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.86) 32%, rgba(15, 23, 42, 0.86) 68%, rgba(15, 23, 42, 0.5)); } }
-@media (min-width: 768px) { .hero-photo { background-image: url('assets/hero-tailoring.webp'); } }
 
 /* ── base typography classes ─────────────────────────────────────────── */
 .font-serif-custom { font-family: 'Playfair Display', serif; }
@@ -141,28 +131,34 @@ html { scroll-padding-top: 3.5rem; }
 .pf-fold > summary::-webkit-details-marker { display: none; }
 .pf-fold > summary::after { /* a plus that becomes a minus */
   content: ''; flex: none; width: 16px; height: 16px; margin-left: 16px;
-  background: linear-gradient(var(--pf-gold), var(--pf-gold)) center / 100% 1.5px no-repeat, linear-gradient(var(--pf-gold), var(--pf-gold)) center / 1.5px 100% no-repeat;
+  background: linear-gradient(var(--pf-plus), var(--pf-plus)) center / 100% 1.5px no-repeat, linear-gradient(var(--pf-plus), var(--pf-plus)) center / 1.5px 100% no-repeat;
 }
-.pf-fold[open] > summary::after { background: linear-gradient(var(--pf-gold), var(--pf-gold)) center / 100% 1.5px no-repeat; }
+.pf-fold[open] > summary::after { background: linear-gradient(var(--pf-plus), var(--pf-plus)) center / 100% 1.5px no-repeat; }
 
 /* ── the editorial layout ────────────────────────────────────────────────
    Each subject has its own shape; the thread is the third-and-two-thirds
-   column, the gold rule, and headings that turn italic. Spacing between flex
-   items is by margin: flex `gap` needs Safari 14.1. */
+   column. Gold means one thing, "look here": the seam to check, the chosen
+   answer, the main button. Spacing between flex items is by margin: flex `gap` needs Safari 14.1. */
 .pf-head { font-size: 2.5rem; line-height: 1.08; letter-spacing: -0.01em; }
-.drop-cap::first-letter { font-family: 'Playfair Display', serif; font-size: 3.4em; font-weight: 700; line-height: 0.8; float: left; padding: 0.1em 0.09em 0 0; color: var(--pf-ink); }
-.pf-gold-list { border-left: 2px solid var(--pf-gold); padding-left: 1.5rem; }
-.pf-button { display: inline-block; margin-top: 0.5rem; padding: 0.75rem 1.5rem; border: 1px solid var(--pf-gold); color: var(--pf-ink); font-weight: 700; font-size: 1rem; transition: background-color 0.15s, color 0.15s; }
-.pf-button:hover { background: var(--pf-gold); color: #0f172a; }
+.pf-primary { display: inline-block; padding: 0.875rem 1.75rem; background: var(--pf-gold); color: #0f172a; font-weight: 700; transition: background-color 0.15s; }
+.pf-primary:hover { background: #d6b878; }
+.pf-terms > * > strong:first-child { display: block; }
+.pf-outfits { display: flex; max-width: 19rem; background: #151e2e; color: #cbd5e1; padding: 1rem; }
+.pf-outfits > p { flex: 1; min-width: 0; }
+.pf-outfits .fit-picture { display: block; width: 100%; max-width: 7.5rem; height: auto; margin: 0 auto 0.5rem; }
+.pf-iron > .fit-tile { max-width: 24rem; margin-bottom: 1.25rem; }
+.pf-iron .fit-tile .fit-picture { max-width: none; }
+.pf-button { display: inline-block; margin-top: 0.5rem; padding: 0.75rem 1.5rem; border: 1px solid var(--pf-ink-muted); color: var(--pf-ink); font-weight: 700; font-size: 1rem; transition: background-color 0.15s, color 0.15s; }
+.pf-button:hover { background: var(--pf-ink); color: var(--pf-surface); }
 
 .pf-index { border-bottom: 1px solid var(--pf-line-strong); }
 .pf-index > details { border-top: 1px solid var(--pf-line-strong); }
-.pf-index--dark, .pf-index--dark > details { border-color: #334155; }
+.pf-index--dark, .pf-index--dark > details { --pf-plus: #94a3b8; border-color: #334155; }
 .pf-row { display: grid; grid-template-columns: 1fr auto; align-items: center; }
 .pf-row > h3 { grid-column: 1; }
 .pf-row > span { grid-column: 1; grid-row: 2; margin-top: 0.25rem; }
 .pf-row::after { grid-column: 2; grid-row: 1 / span 2; }
-.pf-index:not(.pf-index--dark) summary:hover h3 { color: var(--pf-gold-ink); }
+summary:hover h3, summary:hover h4 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .pf-thumb { flex: none; margin-right: 16px; }
 .pf-thumb .fit-picture { display: block; width: 48px; height: 48px; margin: 0; }
 .pf-thumb + h4 { min-width: 0; }
@@ -173,7 +169,7 @@ html { scroll-padding-top: 3.5rem; }
 .pf-opener-text > h2 { margin-bottom: 1.25rem; }
 .pf-spread > :first-child:not(:last-child) { margin-bottom: 1.5rem; }
 
-.pf-pair { background: var(--pf-raised); border-top: 2px solid var(--pf-gold); padding: 2rem 1.5rem; }
+.pf-pair { background: var(--pf-raised); padding: 2rem 1.5rem; }
 .pf-pair > :first-child { padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--pf-line-strong); }
 
 /* A size as the maker sews it in: woven, stitched at the edge. */
@@ -183,18 +179,19 @@ html { scroll-padding-top: 3.5rem; }
 .pf-size h4 { display: flex; align-items: center; min-height: 60px; }
 .pf-size p { clear: left; padding-top: 0.5rem; }
 
-.pf-numeral { font-family: 'Playfair Display', serif; font-style: italic; font-size: 40px; line-height: 1; color: var(--pf-gold-ink); }
-#tie .pf-numeral { color: var(--pf-gold); }
+.pf-numeral { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 28px; line-height: 1.2; color: var(--pf-ink); }
+#tie .pf-numeral { color: #ffffff; }
 .pf-step { display: flex; align-items: flex-start; }
-.pf-step > .pf-numeral { flex: none; width: 28px; margin-right: 8px; font-size: 32px; }
+.pf-step > .pf-numeral { flex: none; width: 20px; margin-right: 8px; font-size: 24px; }
 .pf-step > p { min-width: 0; }
 .pf-steps > li { display: grid; grid-template-columns: 48px 1fr; padding: 1.125rem 0; border-top: 1px solid var(--pf-line-strong); }
 .pf-steps > li > .pf-numeral { grid-row: 1 / span 2; }
 .pf-steps > li > h4 { margin-top: 0; }
 
-.pf-note { display: grid; grid-template-columns: minmax(0, 1fr); padding: 1.25rem 0; border-top: 1px solid var(--pf-line-strong); }
+.pf-note { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 0 1.75rem; }
 .pf-beard { width: 9rem; max-width: 100%; margin-top: 0.75rem; }
-.pf-care > div { padding: 1.25rem 0; border-top: 1px solid var(--pf-line-strong); }
+.pf-care > div { padding: 0 0 1.75rem; }
+html.theme-dark .pf-label { background-color: #e5e0d8; color: #0f172a; }
 
 @media (min-width: 768px) {
   .pf-head { font-size: 3.25rem; }
@@ -219,22 +216,25 @@ html { scroll-padding-top: 3.5rem; }
   .pf-label { float: none; margin: 0; min-height: 5.5rem; font-size: 1.75rem; }
   .pf-size h4 { display: block; min-height: 0; }
   .pf-size p { padding-top: 0; }
-  .pf-note { grid-template-columns: minmax(0, 1fr) auto; grid-column-gap: 2rem; align-items: center; padding: 1.75rem 0; }
+  .pf-note { grid-template-columns: minmax(0, 1fr) auto; grid-column-gap: 2rem; align-items: center; padding: 0 0 2.25rem; }
   .pf-beard { margin: 0; }
-  .pf-care { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 2.5rem; }
-  .pf-care > div { padding: 1.5rem 0; }
+  .pf-care { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 4rem; }
+  .pf-care > :first-child { grid-row: 1 / span 3; font-size: 1.125rem; }
+  .pf-care > :not(:first-child) { grid-column: 2; }
+  .pf-terms > * { padding-left: 10.5rem; }
+  .pf-terms > * > strong:first-child { float: left; width: 9.5rem; margin-left: -10.5rem; }
+  .pf-terms > .pf-lede { padding-left: 0; }
+  .pf-terms > *::after { content: ''; display: block; clear: both; }
+  .pf-iron { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 4rem; align-items: start; }
+  .pf-iron > .fit-tile { max-width: none; margin: 0; position: -webkit-sticky; position: sticky; top: 7.5rem; }
 }
 @media (min-width: 1024px) {
   .pf-head { font-size: 4.25rem; }
-  .pf-steps { display: grid; grid-template-columns: repeat(5, 1fr); grid-column-gap: 2rem; }
-  .pf-steps > li { display: block; padding: 1.5rem 0 0; border-top: 2px solid var(--pf-gold); }
-  .pf-steps .pf-numeral { display: block; margin-bottom: 0.75rem; font-size: 3.5rem; }
-  .pf-care { grid-template-columns: repeat(4, 1fr); }
-  .pf-care > div { padding-bottom: 0; }
+  .pf-head--mid { font-size: 2.75rem; }
 }
 
 /* ── a dark tile, so a drawing reads the same in both themes ─────────── */
-.fit-tile { background: #151e2e; border-radius: 0.25rem; padding: 0.5rem; }
+.fit-tile { background: #151e2e; padding: 0.5rem; }
 .fit-tile .fit-picture { display: block; width: 100%; max-width: 9rem; height: auto; margin: 0 auto; }
 
 /* ── fit pictures: drawn on dark panels only ─────────────────────────── */
@@ -250,13 +250,23 @@ html { scroll-padding-top: 3.5rem; }
 .fit-edge { stroke: #94a3b8; }
 .fit-under { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 3 4; }
 .fit-dot { fill: #f8fafc; stroke: #0f172a; stroke-width: 1; }
+.fit-navy { fill: #26375a; stroke: #a9b9d6; }
+.fit-black { fill: #0b1120; stroke: #94a3b8; }
+.fit-chino { fill: #8a7650; stroke: #d8c79c; }
+.fit-blue { fill: #8fa8c8; stroke: #e2e8f0; }
+.fit-leather { fill: #4a3323; stroke: #b8926c; }
+.fit-seam { stroke: #64748b; }
+.fit-num { fill: #0f172a; font: 700 12px Lato, sans-serif; text-anchor: middle; }
 .fit-mark { stroke: var(--pf-gold); stroke-width: 3; }
 .fit-plain { min-height: 3rem; padding-left: 1rem; }
 .fit-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 .fit-strip .fit-picture { display: block; width: 100%; max-width: 8rem; height: auto; margin: 0 auto 0.25rem; }
 
 /* ── fit check ───────────────────────────────────────────────────────── */
-.fit-option:has(input:checked) { border-color: var(--pf-gold); background-color: #1e293b; }
+.fit-options { border: 1px solid #64748b; }
+.fit-option { display: flex; align-items: center; min-height: 44px; padding: 0.5rem 1rem; font-size: 0.875rem; color: #e2e8f0; cursor: pointer; }
+.fit-option + .fit-option { border-top: 1px solid #334155; }
+.fit-option:has(input:checked) { background-color: #1e293b; box-shadow: inset 3px 0 0 var(--pf-gold); }
 .fit-option:has(input:focus-visible) { outline: 2px solid var(--pf-gold); outline-offset: 2px; }
 #fit-check h3:focus { outline: none; } /* focused by script to announce the step */
 #fit-check input[type="date"] { color-scheme: dark; }
@@ -270,13 +280,13 @@ html { scroll-padding-top: 3.5rem; }
 .fit-ticket dl > div { display: flex; flex-wrap: wrap; padding: 0.5rem 0; border-bottom: 1px solid #a39c8d; }
 .fit-ticket dt { flex: 0 1 7.5rem; }
 .fit-ticket dd { font-weight: 700; }
-.fit-ticket-note { font-family: 'Playfair Display', serif; font-style: italic; }
 .fit-ticket-note + .fit-ticket-note { margin-top: 0.5rem; }
 .fit-result > :first-child { margin-bottom: 1.75rem; }
 @media (min-width: 1024px) {
   .fit-step { display: grid; grid-template-columns: 1fr 2fr; grid-column-gap: 4rem; }
   .fit-result { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 4rem; align-items: start; }
   .fit-result > :first-child { margin-bottom: 0; }
+  .fit-result > :nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
 }
 #print-root { display: none; }
 @media print {
@@ -284,7 +294,7 @@ html { scroll-padding-top: 3.5rem; }
   html.print-ticket #print-root { display: block; max-width: 34rem; font-size: 16px; }
 
   /* The whole page: black on white, folds open (script.js), pictures kept dark. */
-  html:not(.print-ticket) nav, html:not(.print-ticket) .skip-link, html:not(.print-ticket) .hero-photo, html:not(.print-ticket) .pf-photo, html:not(.print-ticket) .pf-thumb, html:not(.print-ticket) #fit-check, html:not(.print-ticket) footer, html:not(.print-ticket) [data-check], html:not(.print-ticket) summary svg { display: none !important; }
+  html:not(.print-ticket) nav, html:not(.print-ticket) .skip-link, html:not(.print-ticket) header, html:not(.print-ticket) .pf-photo, html:not(.print-ticket) .pf-thumb, html:not(.print-ticket) #fit-check, html:not(.print-ticket) footer, html:not(.print-ticket) [data-check], html:not(.print-ticket) summary svg { display: none !important; }
   html:not(.print-ticket) body, html:not(.print-ticket) section, html:not(.print-ticket) details, html:not(.print-ticket) div, html:not(.print-ticket) summary, html:not(.print-ticket) h2, html:not(.print-ticket) h3, html:not(.print-ticket) h4, html:not(.print-ticket) p, html:not(.print-ticket) li, html:not(.print-ticket) strong, html:not(.print-ticket) span, html:not(.print-ticket) a { color: #000 !important; background: none !important; box-shadow: none !important; }
   html:not(.print-ticket) { color-scheme: light !important; background: #fff !important; }
   /* Opens the folds where a browser prints without firing beforeprint. */
@@ -292,27 +302,20 @@ html { scroll-padding-top: 3.5rem; }
   html:not(.print-ticket) summary::after { display: none !important; }
   html:not(.print-ticket) main::before { content: 'Proper Form: proper-form.windwardline.com'; display: block; font-size: 0.875rem; color: #000; }
   html:not(.print-ticket) section { padding: 0.5rem 0 !important; }
-  html:not(.print-ticket) .fit-strip, html:not(.print-ticket) .fit-tile { background: #151e2e !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  html:not(.print-ticket) .fit-strip * { color: #fff !important; }
+  html:not(.print-ticket) .fit-strip, html:not(.print-ticket) .pf-outfits, html:not(.print-ticket) .fit-tile { background: #151e2e !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html:not(.print-ticket) .fit-strip *, html:not(.print-ticket) .pf-outfits * { color: #fff !important; }
   html:not(.print-ticket) details, html:not(.print-ticket) li, html:not(.print-ticket) .fit-tile, html:not(.print-ticket) .pf-size { break-inside: avoid; }
   html:not(.print-ticket) .pf-head { font-size: 1.75rem; }
-  html:not(.print-ticket) .drop-cap::first-letter { float: none; padding: 0; font: inherit; color: #000; }
   html:not(.print-ticket) #tie ol { grid-template-columns: repeat(3, 1fr); }
   html:not(.print-ticket) .pf-spread > * { position: static !important; }
   html:not(.print-ticket) h2, html:not(.print-ticket) h3, html:not(.print-ticket) h4 { break-after: avoid; }
 }
 
 /* ── the theme lamp (Light / Dark / System; defaults to System) ──────── */
-.pf-lamp { display: flex; align-items: center; gap: 2px; margin-left: 24px; }
-.pf-lamp button {
-  font-family: 'Lato', sans-serif; font-size: 10px; letter-spacing: 0.14em;
-  text-transform: uppercase; background: none; border: 0; cursor: pointer;
-  color: var(--pf-ink-faint); padding: 8px 7px;
-}
-.pf-lamp button:hover,
-.pf-lamp button[aria-pressed="true"] { color: var(--pf-gold-ink); }
-.pf-lamp--sheet { margin-left: 0; }
-.pf-lamp--sheet button { min-width: 64px; min-height: 44px; font-size: 12px; }
+.pf-lamp { display: flex; align-items: center; margin-right: 1rem; }
+.pf-lamp button { min-width: 44px; min-height: 44px; padding: 0 0.625rem; background: none; border: 0; font-family: 'Lato', sans-serif; font-size: 0.8125rem; color: #94a3b8; cursor: pointer; }
+.pf-lamp button:hover, .pf-lamp button[aria-pressed="true"] { color: #ffffff; }
+.pf-lamp button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 5px; }
 
 /* theme flips are instant: suspend transitions for one beat while switching */
 html.theme-snap * { transition: none !important; }

@@ -451,5 +451,10 @@
     ].join('\n');
   }
 
-  return { COSTS, QUESTIONS, questionsFor, assess, costText, notesFor, ticketParts, ticketText };
+  /* Whether the next step is another size, so the page can point to the size guide. */
+  function needsSize(result) {
+    return result.verdict === 'return' || result.verdict === 'replace' || result.headline === SWAP_FIRST;
+  }
+
+  return { COSTS, QUESTIONS, questionsFor, assess, needsSize, costText, notesFor, ticketParts, ticketText };
 });

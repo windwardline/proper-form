@@ -350,11 +350,15 @@ test('a first visit on a phone stays under 250 KB', () => {
   // Rules for wider screens load nothing on a phone.
   const styles = fs.readFileSync(path.join(root, 'style.css'), 'utf8')
     .split('\n').filter(line => !line.startsWith('@media (min-width')).join('\n');
-  const tags = [...page.matchAll(/<(?:script|img|source|video|link rel="stylesheet")[^>]*?(?:src|href|poster)="([^"]+)"/g)];
-  const urls = [...styles.matchAll(/url\('([^']+)'\)/g)];
-  assert.ok(tags.length > 0 && urls.length > 0);
-  const files = new Set(['index.html', ...tags.map(m => m[1]), ...urls.map(m => m[1])]);
-  const total = [...files].reduce((sum, file) => sum + fs.statSync(path.join(root, file)).size, 0);
+  const size = file => fs.statSync(path.join(root, file)).size;
+  const urls = [...styles.matchAll(/url\('([^']+)'\)/g)].map(m => m[1]);
+  const files = [...page.matchAll(/<(?:script|link rel="stylesheet")[^>]*?(?:src|href)="([^"]+)"/g)].map(m => m[1]);
+  // A phone takes one file from each picture: count the heavier of the two.
+  const photos = [...page.matchAll(/<picture>[\s\S]*?<\/picture>/g)].map(([p]) => Math.max(
+    ...[...p.replace(/<source media="\(min-width[^>]*>/g, '').matchAll(/src(?:set)?="([^"]+)"/g)].map(m => size(m[1]))));
+  assert.ok(files.length > 0 && urls.length > 0 && photos.length > 0);
+  assert.equal(photos.length, [...page.matchAll(/<img /g)].length);
+  const total = ['index.html', ...new Set([...files, ...urls])].reduce((sum, file) => sum + size(file), 0) + photos.reduce((a, b) => a + b, 0);
   assert.ok(total < 250000, `${total} bytes`);
 });
 
@@ -529,4 +533,24 @@ test('every fault he can wear for a day says how, when the date is close', () =>
 test('the result carries the warnings the guide gives', () => {
   assert.match(run({ sleeves: 'long' }).caution, /working buttonholes/);
   assert.match(run({ waist: 'loose' }, { garment: 'trousers' }).caution, /more than an inch/);
+});
+
+test('a result that sends him for another size points to the size guide', () => {
+  assert.equal(fit.needsSize(run({ shoulders: 'wide' })), true);
+  assert.equal(fit.needsSize(shirt({ collar: 'tight' })), true);
+  assert.equal(fit.needsSize(run({ waist: 'loose' }, { garment: 'trousers' })), true);
+  assert.equal(fit.needsSize(run({})), false);
+  assert.equal(fit.needsSize(run({ length: 'long' })), false);
+});
+
+test('whether it can go back is asked, never assumed', () => {
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8'), /returnable: ''/);
+});
+
+test('every asset the site ships is used', () => {
+  const root = path.join(__dirname, '..');
+  const used = ['index.html', 'style.css', 'README.md'].map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('');
+  const shipped = ['assets', 'assets/fonts'].reduce((all, d) => all.concat(fs.readdirSync(path.join(root, d)).filter(f => /\.\w+$/.test(f) && f[0] !== '.').map(f => `${d}/${f}`)), []);
+  assert.ok(shipped.length > 0);
+  for (const file of shipped) assert.ok(used.includes(file), file);
 });

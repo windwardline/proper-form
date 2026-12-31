@@ -74,10 +74,20 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!shapes) return null;
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 96 96');
+    svg.setAttribute('viewBox', pictures.boxes[id] || '0 0 96 96');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('class', 'fit-picture');
     shapes.forEach(([kind, d]) => {
+      if (kind === 'num') {
+        const [x, y, digit] = d;
+        const text = document.createElementNS(ns, 'text');
+        text.setAttribute('class', 'fit-num');
+        text.setAttribute('x', x);
+        text.setAttribute('y', y);
+        text.textContent = digit;
+        svg.append(text);
+        return;
+      }
       const path = document.createElementNS(ns, 'path');
       path.setAttribute('class', `fit-${kind}`);
       path.setAttribute('d', d);
@@ -98,9 +108,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mount && window.ProperFit) startFitCheck(mount, window.ProperFit);
 
   function startFitCheck(root, fit) {
-    const PRIMARY = 'px-6 py-3 bg-gold text-slate-900 font-bold rounded hover:bg-yellow-600 transition-colors';
+    const PRIMARY = 'pf-primary';
+    const OUTLINE = 'px-6 py-3 border border-slate-400 text-slate-200 font-bold hover:border-white transition-colors';
     const QUIET = 'pr-6 py-3 text-sm text-slate-300 underline hover:text-white transition-colors';
-    const state = { garment: 'suit', returnable: 'yes', date: '', answers: {} };
+    const state = { garment: 'suit', returnable: '', date: '', answers: {} };
 
     function el(tag, className, ...children) {
       const node = document.createElement(tag);
@@ -132,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function radios(name, legend, options) {
       const set = el('fieldset', 'mb-5', el('legend', 'text-sm font-bold text-white mb-2', legend));
-      const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-2');
+      const grid = el('div', 'fit-options');
       options.forEach(([value, text]) => {
         const input = el('input', 'mr-3');
         input.type = 'radio';
@@ -140,14 +151,14 @@ document.addEventListener('DOMContentLoaded', () => {
         input.value = value;
         input.checked = state[name] === value;
         input.addEventListener('change', () => { state[name] = value; });
-        grid.append(el('label', 'fit-option flex items-center px-4 py-3 rounded border border-slate-500 text-sm text-slate-200 cursor-pointer', input, text));
+        grid.append(el('label', 'fit-option', input, text));
       });
       set.append(grid);
       return set;
     }
 
     function setup() {
-      const date = el('input', 'block w-full sm:w-auto mt-2 px-4 py-3 rounded border border-slate-500 bg-slate-900 text-base text-slate-200');
+      const date = el('input', 'block w-full sm:w-auto mt-2 px-4 py-3 border border-slate-500 bg-slate-900 text-base text-slate-200');
       date.type = 'date';
       date.id = 'fit-date';
       date.value = state.date;
@@ -155,6 +166,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const dateLabel = el('label', 'block text-sm font-bold text-white mb-6', 'When do you need it? (optional)', date);
       dateLabel.htmlFor = 'fit-date';
       const heading = el('h3', 'font-serif-custom text-2xl md:text-3xl font-bold text-white mb-5', 'What are you checking?');
+      const missing = el('p', 'text-slate-200 font-bold');
+      missing.setAttribute('role', 'alert');
+      // The verdict turns on whose the clothes are, so it is never assumed.
+      const start = () => {
+        if (state.returnable) { question(0); return; }
+        missing.textContent = 'Say whether it can go back. The advice depends on it.';
+        missing.classList.add('mb-4');
+        root.querySelector('input[name="fit-returnable"]').focus();
+      };
       show(heading, el('div', 'fit-step', heading, el('div', '',
         radios('garment', 'The clothes', [
           ['suit', 'A suit'],
@@ -169,7 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ['borrowed', "It's borrowed"],
         ]),
         dateLabel,
-        button(PRIMARY, 'Start', () => question(0)),
+        missing,
+        button(PRIMARY, 'Start', start),
       )));
     }
 
@@ -182,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
       q.options.forEach(option => {
         const chosen = state.answers[q.id] === option.value;
         const b = button(
-          `flex items-center w-full text-left px-3 py-2 rounded border text-sm md:text-base text-slate-200 hover:border-gold transition-colors ${chosen ? 'border-gold bg-slate-800' : 'border-slate-500'}`,
+          `flex items-center w-full text-left px-3 py-2 border text-sm md:text-base text-slate-200 hover:border-gold transition-colors ${chosen ? 'border-gold bg-slate-800' : 'border-slate-500'}`,
           option.label,
           () => {
             state.answers[q.id] = option.value;
@@ -197,7 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
         options.append(b);
       });
       const heading = el('h3', 'font-serif-custom text-2xl md:text-3xl font-bold text-white mb-3',
-        el('span', 'block font-sans text-sm font-normal text-gold mb-1', `Question ${index + 1} of ${list.length}`),
+        el('span', 'block font-sans text-sm font-normal text-slate-300 mb-1', `Question ${index + 1} of ${list.length}`),
         q.title);
       show(heading, el('div', 'fit-step',
         el('div', '', heading,
@@ -216,12 +237,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const r = fit.assess({ ...state, returnable: state.returnable === 'yes', borrowed: state.returnable === 'borrowed', today: localToday() });
       const again = button(QUIET, 'Check something else', () => { state.answers = {}; setup(); });
       const back = button(QUIET, 'Back', () => question(fit.questionsFor(state.garment).length - 1));
-      const heading = el('h3', 'font-serif-custom text-3xl md:text-4xl font-bold text-gold mb-3', r.headline);
+      const heading = el('h3', 'font-serif-custom text-3xl md:text-4xl font-bold text-white mb-3', r.headline);
       const notes = fit.notesFor(r).map(([label, text]) => el('div', 'fit-note',
         el('p', 'font-bold text-white', label),
         ...text.split('\n').map(t => el('p', 'text-slate-300 leading-relaxed mb-2', t))));
       if (r.lines.length && r.timing && r.timing.state === 'past') {
-        notes[0].append(button('mt-3 px-4 py-3 border border-slate-400 text-sm text-slate-200 font-bold rounded hover:border-white transition-colors', 'Change the date', () => {
+        notes[0].append(button('mt-3 px-4 py-3 border border-slate-400 text-sm text-slate-200 font-bold hover:border-white transition-colors', 'Change the date', () => {
           setup();
           document.getElementById('fit-date').focus();
         }));
@@ -229,9 +250,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const advice = el('div', '', heading,
         el('p', 'text-slate-200 leading-relaxed md:text-lg mb-5', r.summary),
         ...notes);
-      show(heading,
-        r.lines.length ? el('div', 'fit-result', advice, ticket(r)) : advice,
-        el('div', 'flex flex-wrap mt-4', back, again));
+      if (fit.needsSize(r)) {
+        const size = el('a', 'inline-block py-3 text-slate-200 underline hover:text-white', 'Find your size');
+        size.href = '#size';
+        advice.append(size);
+      }
+      const nav = el('div', 'flex flex-wrap mt-4', back, again);
+      show(heading, r.lines.length ? el('div', 'fit-result', advice, ticket(r), nav) : el('div', '', advice, nav));
     }
 
     function ticketSheet(r) {
@@ -267,11 +292,15 @@ document.addEventListener('DOMContentLoaded', () => {
           status.textContent = copied ? 'Copied.' : 'Copying is blocked in this browser. The ticket is selected, so copy it from there.';
         }
       });
-      const print = button('px-6 py-3 mb-2 border border-slate-400 text-slate-200 font-bold rounded hover:border-white transition-colors', 'Print', () => printTicket(r));
+      const print = button(`${OUTLINE} mr-3 mb-2`, 'Print', () => printTicket(r));
+      // The phone's own share sheet, so the ticket can go to Messages or Notes.
+      const share = navigator.share ? button(`${OUTLINE} mb-2`, 'Share', () => {
+        navigator.share({ text }).catch(e => { if (e.name !== 'AbortError') status.textContent = 'Sharing is blocked in this browser. Copy the ticket instead.'; });
+      }) : null;
       return el('div', '',
         sheet,
         r.cost ? el('p', 'text-sm text-slate-300 mb-4', el('strong', 'text-white', `Typical price: ${fit.costText(r)}.`), ' An estimate for the US, left off the ticket so the tailor quotes first.') : null,
-        copy, print,
+        copy, print, share,
         status);
     }
 
