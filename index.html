@@ -3,8 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Proper Form: A judgment-free guide to style, fit, and grooming for the modern gentleman.">
+    <meta name="description" content="Check how your jacket and trousers fit in five questions, then take a ticket to the tailor. A judgment-free guide to menswear fit, fabric, and grooming.">
     <title>Proper Form | The Modern Gentleman's Guide</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Proper Form">
+    <meta property="og:title" content="Proper Form | The Modern Gentleman's Guide">
+    <meta property="og:description" content="Check how your jacket and trousers fit in five questions, then take a ticket to the tailor.">
+    <meta property="og:url" content="https://proper-form.windwardline.com/">
+    <meta property="og:image" content="https://proper-form.windwardline.com/assets/hero-tailoring.jpg">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Fonts are self-hosted (assets/fonts); faces declared in style.css -->
     <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -21,11 +29,11 @@
     <!-- NAVIGATION -->
     <nav class="fixed w-full z-50 pf-nav backdrop-blur-md border-b transition-all duration-300">
         <div class="max-w-6xl mx-auto px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+            <div class="flex justify-between items-center h-14 md:h-20">
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
-                    <a href="#" class="font-serif-custom font-bold text-2xl tracking-tight pf-ink">
-                        Proper<span class="text-gold">Form</span>
+                    <a href="#" class="py-2 font-serif-custom font-bold text-2xl tracking-tight pf-ink">
+                        Proper<span class="pf-gold-ink">Form</span>
                     </a>
                 </div>
 
@@ -36,23 +44,18 @@
                         <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
                         <button type="button" data-set-theme="system" aria-pressed="true">System</button>
                     </div>
-                    <a href="#seasonal" class="text-sm font-medium pf-ink-muted hover:text-gold transition-colors">Seasonal Style</a>
-                    <a href="#fit" class="text-sm font-medium pf-ink-muted hover:text-gold transition-colors">The Fit Guide</a>
-                    <a href="#grooming" class="text-sm font-medium pf-ink-muted hover:text-gold transition-colors">Grooming</a>
-                    <a href="#roadmap" class="text-sm font-medium pf-ink-muted hover:text-gold transition-colors">Phase 2</a>
-                    <a href="mailto:help@windwardline.com?subject=%5BProper%20Form%5D%20Help" class="px-5 py-2.5 pf-cta text-sm font-semibold rounded-md hover:bg-gold transition-colors shadow-md">
+                    <a href="#seasonal" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">Seasonal Style</a>
+                    <a href="#fit" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">The Fit Guide</a>
+                    <a href="#grooming" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">Grooming</a>
+                    <a href="#roadmap" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">What's Next</a>
+                    <a href="mailto:help@windwardline.com?subject=%5BProper%20Form%5D%20Help" class="px-5 py-2.5 pf-cta text-sm font-semibold rounded-md pf-cta-hover transition-colors shadow-md">
                         Contact Creator
                     </a>
                 </div>
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <div class="pf-lamp" role="group" aria-label="Theme">
-                        <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
-                        <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
-                        <button type="button" data-set-theme="system" aria-pressed="true">System</button>
-                    </div>
-                    <button type="button" id="mobile-menu-btn" class="pf-ink-muted pf-hover-ink focus:outline-none p-2" aria-expanded="false" aria-label="Toggle navigation">
+                    <button type="button" id="mobile-menu-btn" class="pf-ink-muted pf-hover-ink p-3 -mr-3" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -63,34 +66,39 @@
 
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden pf-sheet border-b shadow-lg absolute w-full">
-            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
-                <a href="#seasonal" class="mobile-link block px-3 py-3 text-base font-medium pf-ink-read pf-hover-wash hover:text-gold rounded-md">Seasonal Style</a>
-                <a href="#fit" class="mobile-link block px-3 py-3 text-base font-medium pf-ink-read pf-hover-wash hover:text-gold rounded-md">The Fit Guide</a>
-                <a href="#grooming" class="mobile-link block px-3 py-3 text-base font-medium pf-ink-read pf-hover-wash hover:text-gold rounded-md">Grooming Fundamentals</a>
-                <a href="#roadmap" class="mobile-link block px-3 py-3 text-base font-medium pf-ink-read pf-hover-wash hover:text-gold rounded-md">Phase 2</a>
-                <a href="mailto:help@windwardline.com?subject=%5BProper%20Form%5D%20Help" class="mobile-link block px-3 py-3 text-base font-medium pf-cta pf-cta--gold rounded-md mt-2 text-center">Contact Creator</a>
+            <div class="px-4 pt-2 pb-4 space-y-1 flex flex-col">
+                <a href="#seasonal" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Seasonal Style</a>
+                <a href="#fit" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">The Fit Guide</a>
+                <a href="#grooming" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Grooming Fundamentals</a>
+                <a href="#roadmap" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">What's Next</a>
+                <a href="mailto:help@windwardline.com?subject=%5BProper%20Form%5D%20Help" class="mobile-link block px-3 py-3 text-sm font-medium pf-cta pf-cta--gold rounded-md mt-2 text-center">Contact Creator</a>
+                    <div class="pf-lamp pf-lamp--sheet" role="group" aria-label="Theme">
+                        <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+                        <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+                        <button type="button" data-set-theme="system" aria-pressed="true">System</button>
+                    </div>
             </div>
         </div>
     </nav>
 
     <!-- HEADER / HERO — holds dark in both themes -->
-    <header class="hero-photo relative bg-slate-900 text-white min-h-[85vh] flex items-center justify-center pt-20 bg-cover bg-no-repeat">
+    <header class="hero-photo relative bg-slate-900 text-white min-h-[70vh] md:min-h-[85vh] flex items-center justify-center pt-20 pb-10 bg-cover bg-no-repeat">
         <!-- Dark gradient overlay to ensure text readability -->
         <div class="absolute inset-0 bg-gradient-to-b from-slate-900/95 via-slate-900/75 to-slate-900/95"></div>
 
         <div class="relative z-10 max-w-4xl mx-auto px-6 text-center fade-in-section">
-            <h1 class="font-serif-custom text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            <h1 class="font-serif-custom text-4xl md:text-7xl font-bold mb-4 md:mb-6 leading-tight">
                 Master the Details.<br>
                 <span class="text-gold italic font-light">Elevate Your Presence.</span>
             </h1>
-            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-                Whether you are navigating a high-stakes interview, returning to the civilian workforce, or dressing for the heat of a summer wedding, Proper Form is your authoritative blueprint for sartorial precision.
+            <p class="text-base md:text-xl text-slate-300 mb-7 md:mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Whether you are stepping into a first interview, coming home after incarceration, or dressing for a summer wedding, Proper Form is a judgment-free guide to getting it right.
             </p>
-            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-                <a href="#fit" class="px-8 py-4 bg-gold text-white font-bold rounded shadow-lg hover:bg-yellow-600 transition-all transform hover:-translate-y-1">
-                    Diagnose Your Fit
+            <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+                <a href="#fit" class="px-8 py-3 md:py-4 bg-gold text-slate-900 font-bold rounded shadow-lg hover:bg-yellow-600 transition-all transform hover:-translate-y-1">
+                    Check Your Fit
                 </a>
-                <a href="#grooming" class="px-8 py-4 bg-transparent border border-slate-400 text-slate-200 font-bold rounded hover:border-white hover:text-white transition-all">
+                <a href="#grooming" class="px-8 py-3 md:py-4 bg-transparent border border-slate-400 text-slate-200 font-bold rounded hover:border-white hover:text-white transition-all">
                     Grooming Fundamentals
                 </a>
             </div>
@@ -100,21 +108,21 @@
     <main id="content">
         <!-- SEASONAL STYLE SECTION -->
         <!-- FIXED: Replaced SaaS-style cards with a premium, magazine editorial layout -->
-        <section id="seasonal" class="py-24 px-6 max-w-5xl mx-auto fade-in-section">
-            <div class="mb-16">
-                <span class="text-gold font-bold tracking-widest uppercase text-xs">Volume 01 &mdash; Context &amp; Climate</span>
-                <h2 class="font-serif-custom text-4xl md:text-5xl font-bold pf-ink mt-2 mb-6">Seasonal Sartorialism.</h2>
+        <section id="seasonal" class="py-14 md:py-24 px-6 max-w-5xl mx-auto fade-in-section">
+            <div class="mb-10 md:mb-16">
+                <span class="pf-gold-ink font-bold tracking-widest uppercase text-xs">Volume 01 &mdash; Context &amp; Climate</span>
+                <h2 class="font-serif-custom text-3xl md:text-5xl font-bold pf-ink mt-2 mb-6">Seasonal Sartorialism.</h2>
                 <div class="w-full h-px pf-rule-strong"></div>
             </div>
 
             <!-- Editorial Block 1 -->
-            <div class="flex flex-col md:flex-row gap-8 md:gap-16 mb-20">
+            <div class="flex flex-col md:flex-row gap-4 md:gap-16 mb-12 md:mb-20">
                 <div class="md:w-1/3 shrink-0">
-                    <h3 class="font-serif-custom text-3xl font-bold pf-ink leading-tight">The High-Summer<br><span class="pf-ink-faint italic font-normal">Cipher</span></h3>
+                    <h3 class="font-serif-custom text-2xl md:text-3xl font-bold pf-ink leading-tight">The High-Summer<br><span class="pf-ink-faint italic font-normal">Cipher</span></h3>
                 </div>
                 <div class="md:w-2/3">
-                    <p class="pf-ink-read leading-relaxed mb-6 drop-cap text-lg">
-                        July is merciless to unprepared wool. When the invitation dictates "Cocktail Attire" for a warm-weather event, you must pivot to open-weave architectures. A summer suit is not simply a lighter color; it is a fundamental shift in textile engineering. The objective is to appear effortlessly collected, not visibly suffocating.
+                    <p class="pf-ink-read leading-relaxed mb-6 drop-cap text-base md:text-lg">
+                        July is merciless to unprepared wool. When the invitation dictates "Cocktail Attire" for a warm-weather event, you must pivot to open-weave architectures. A summer suit needs airier cloth as well as a lighter color. The objective is to appear effortlessly collected, not visibly suffocating.
                     </p>
                     <div class="space-y-4 pf-ink-read border-l-2 border-gold pl-6">
                         <p><strong class="font-bold pf-ink">The Fabric:</strong> Embrace unlined high-twist fresco wool or linen-silk blends. You must accept the wrinkles of linen; they do not signal sloppiness, but rather a relaxed, intentional confidence.</p>
@@ -124,42 +132,67 @@
                 </div>
             </div>
 
-            <div class="w-24 h-px pf-rule mx-auto mb-20"></div>
+            <div class="w-24 h-px pf-rule mx-auto mb-12 md:mb-20"></div>
 
             <!-- Editorial Block 2 -->
-            <div class="flex flex-col md:flex-row gap-8 md:gap-16">
+            <div class="flex flex-col md:flex-row gap-4 md:gap-16">
                 <div class="md:w-1/3 shrink-0">
-                    <h3 class="font-serif-custom text-3xl font-bold pf-ink leading-tight">The Corporate<br><span class="pf-ink-faint italic font-normal">Arena</span></h3>
+                    <h3 class="font-serif-custom text-2xl md:text-3xl font-bold pf-ink leading-tight">The Corporate<br><span class="pf-ink-faint italic font-normal">Arena</span></h3>
                 </div>
                 <div class="md:w-2/3">
-                    <p class="pf-ink-read leading-relaxed mb-6 drop-cap text-lg">
+                    <p class="pf-ink-read leading-relaxed mb-6 drop-cap text-base md:text-lg">
                         Authority is quiet. In the corporate arena, the objective is psychological presence through immaculate restraint. You want to be remembered for your intellect and capability, not a novelty accessory or a loud pattern. Precision is your primary currency, and fit is your armor.
                     </p>
                     <div class="space-y-4 pf-ink-read border-l-2 border-gold pl-6">
-                        <p><strong class="font-bold pf-ink">The Suit:</strong> Navy or charcoal two-piece in worsted wool. Demand at least a half-canvas construction so the lapel rolls elegantly over your chest rather than creasing flat and lifeless.</p>
+                        <p><strong class="font-bold pf-ink">The Suit:</strong> Navy or charcoal two-piece in worsted wool. If the budget allows, look for half-canvas construction, a layer of cloth sewn inside the chest that lets the lapel roll instead of creasing flat.</p>
                         <p><strong class="font-bold pf-ink">The Geometry:</strong> A crisp white semi-spread collar must sit flush against your collarbone, its points tucked cleanly under the jacket lapel. A visible gap suggests a borrowed or ill-fitting shirt.</p>
                         <p><strong class="font-bold pf-ink">The Details:</strong> Match your leathers ruthlessly. Tie width must harmonize perfectly with your jacket's lapel width. Opt for a textured silk grenadine tie for quiet, undeniable authority.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-24 h-px pf-rule mx-auto my-12 md:my-20"></div>
+
+            <!-- Editorial Block 3 -->
+            <div class="flex flex-col md:flex-row gap-4 md:gap-16">
+                <div class="md:w-1/3 shrink-0">
+                    <h3 class="font-serif-custom text-2xl md:text-3xl font-bold pf-ink leading-tight">The First<br><span class="pf-ink-faint italic font-normal">Week Back</span></h3>
+                </div>
+                <div class="md:w-2/3">
+                    <p class="pf-ink-read leading-relaxed mb-6 drop-cap text-base md:text-lg">
+                        Coming home can put a parole office and a family dinner in the same week. You do not need a suit for everyday life. You need a few plain clothes that are clean and fit you.
+                    </p>
+                    <div class="space-y-4 pf-ink-read border-l-2 border-gold pl-6">
+                        <p><strong class="font-bold pf-ink">The Trousers:</strong> Flat-front chinos in navy, olive, or khaki. Skip cargo pockets.</p>
+                        <p><strong class="font-bold pf-ink">The Shirt:</strong> A polo or a casual button-down. If the hem falls past mid-fly, tuck it in.</p>
+                        <p><strong class="font-bold pf-ink">The Shoes:</strong> Plain white sneakers or leather loafers. Clean matters more than new.</p>
+                        <p><strong class="font-bold pf-ink">The Fit:</strong> Issued clothing often runs large. Your own should follow the lines of your body without pulling. If there is an interview coming, <a href="#fit" class="pf-link">check the jacket first</a>.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- THE FIT GUIDE (Interactive) — holds dark in both themes -->
-        <section id="fit" class="py-24 px-6 bg-slate-900 text-white">
+        <section id="fit" class="py-14 md:py-24 px-6 bg-slate-900 text-white">
             <div class="max-w-4xl mx-auto fade-in-section">
-                <div class="mb-12">
+                <div class="mb-8 md:mb-12">
                     <span class="text-gold font-bold tracking-widest uppercase text-xs">Volume 02 &mdash; The Mathematics of Menswear</span>
-                    <h2 class="font-serif-custom text-4xl md:text-5xl font-bold mb-4 mt-2">The Fit Diagnostic.</h2>
-                    <p class="text-slate-400 text-lg max-w-2xl">A $5,000 bespoke suit that fits poorly looks cheap. A $200 thrifted suit tailored flawlessly acts as executive armor. Master the geometry of your garments.</p>
+                    <h2 class="font-serif-custom text-3xl md:text-5xl font-bold mb-4 mt-2">The Fit Check.</h2>
+                    <p class="text-slate-300 text-base md:text-lg max-w-2xl">A $5,000 suit that fits poorly looks cheap. A $200 thrifted suit that fits looks like yours. Put it on at a mirror, and the check will tell you what to do with it.</p>
                 </div>
 
-                <div class="bg-slate-800/50 border-l-4 border-gold p-6 md:p-8 rounded-r-lg mb-12 shadow-lg backdrop-blur-sm">
-                    <h4 class="font-serif-custom text-xl font-bold text-gold flex items-center mb-3">
-                        <svg class="w-5 h-5 mr-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Diagnostic Pro-Tip: Sizing Substitutions
-                    </h4>
+                <!-- Drawn by script.js from the rules in fit-logic.js -->
+                <div id="fit-check" class="border border-slate-700 rounded-lg bg-slate-850 p-5 md:p-8 mb-10 md:mb-12">
+                    <noscript><p class="text-slate-300">The fit check needs JavaScript. The guide below covers the same ground.</p></noscript>
+                </div>
+
+                <div class="bg-slate-800/50 border-l-4 border-gold p-5 md:p-8 rounded-r-lg mb-8 md:mb-12 shadow-lg backdrop-blur-sm">
+                    <h3 class="font-serif-custom text-xl font-bold text-gold flex items-center mb-3">
+                        <svg class="w-5 h-5 mr-3 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        No Suit Yet?
+                    </h3>
                     <p class="text-slate-300 leading-relaxed">
-                        Don't own a soft tailor's tape? You can still run this diagnostic. Retrieve an old sports coat, a denim jacket, or a structured button-down that you already own. Put it on and use the guidelines below to identify exactly where the fabric pulls, sags, or bunches. Take those specific notes directly to an affordable tailor, or use them to recalibrate your off-the-rack sizing.
+                        Run the check on an old sports coat or a denim jacket. Any real shoulder seam will do. You will learn how clothes pull on you and what to look for when you buy.
                     </p>
                 </div>
 
@@ -167,35 +200,35 @@
                 <div id="toolkit" class="space-y-4">
                     <!-- Shoulders -->
                     <div class="border border-slate-700/50 rounded-lg bg-slate-850 overflow-hidden">
-                        <button type="button" class="accordion-btn w-full px-6 md:px-8 py-6 flex justify-between items-center focus:outline-none hover:bg-slate-800 transition-colors" aria-expanded="false">
-                            <span class="font-bold text-xl font-serif-custom text-white tracking-wide">1. The Shoulders (The Anchor)</span>
-                            <svg class="w-6 h-6 text-gold transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <button type="button" aria-controls="acc-1" class="accordion-btn w-full px-5 md:px-8 py-4 md:py-6 flex justify-between items-center text-left hover:bg-slate-800 transition-colors" aria-expanded="false">
+                            <span class="font-bold text-lg md:text-xl font-serif-custom text-white tracking-wide">1. The Shoulders (The Anchor)</span>
+                            <svg class="w-6 h-6 text-gold transform transition-transform duration-300" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
-                        <div class="accordion-content px-6 md:px-8 bg-slate-900/50 text-slate-300 border-t border-slate-700/50">
-                            <p class="mb-4 leading-relaxed"><strong class="text-white">The Check:</strong> The dreaded "shoulder divot" occurs when the armhole is cut too low or the internal pad extends past your natural acromion bone. Stand naturally against a wall. If the shoulder pad touches the wall before your actual bicep does, the jacket is structurally oversized.</p>
-                            <p class="leading-relaxed"><strong class="text-white">The Fix:</strong> Always buy a jacket based entirely on the shoulder fit. Tailors can easily dart the waist or taper sleeves, but restructuring the shoulders of a jacket requires dismantling the entire garment—a process that is prohibitively expensive and rarely successful.</p>
+                        <div id="acc-1" class="accordion-content px-5 md:px-8 bg-slate-900/50 text-slate-300 border-t border-slate-700/50">
+                            <p class="mb-4 leading-relaxed"><strong class="text-white">The Check:</strong> The seam should sit at the bone on the outer end of your shoulder. When the pad runs past it, the sleeve caves in below and leaves a divot. Stand side-on to a wall and lean in. If the pad touches before your arm does, the jacket is too big.</p>
+                            <p class="leading-relaxed"><strong class="text-white">The Fix:</strong> Always buy a jacket based entirely on the shoulder fit. Tailors can easily dart the waist or taper sleeves, but restructuring the shoulders of a jacket means taking the whole garment apart. It costs a great deal and rarely works.</p>
                         </div>
                     </div>
 
                     <!-- The Break -->
                     <div class="border border-slate-700/50 rounded-lg bg-slate-850 overflow-hidden">
-                        <button type="button" class="accordion-btn w-full px-6 md:px-8 py-6 flex justify-between items-center focus:outline-none hover:bg-slate-800 transition-colors" aria-expanded="false">
-                            <span class="font-bold text-xl font-serif-custom text-white tracking-wide">2. Trouser Break &amp; Taper</span>
-                            <svg class="w-6 h-6 text-gold transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <button type="button" aria-controls="acc-2" class="accordion-btn w-full px-5 md:px-8 py-4 md:py-6 flex justify-between items-center text-left hover:bg-slate-800 transition-colors" aria-expanded="false">
+                            <span class="font-bold text-lg md:text-xl font-serif-custom text-white tracking-wide">2. Trouser Break &amp; Taper</span>
+                            <svg class="w-6 h-6 text-gold transform transition-transform duration-300" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
-                        <div class="accordion-content px-6 md:px-8 bg-slate-900/50 text-slate-300 border-t border-slate-700/50">
-                            <p class="mb-4 leading-relaxed"><strong class="text-white">The Check:</strong> The "break" is the precise fold of fabric above the vamp of your shoe. A pooling "Full Break" ruins vertical lines, making the wearer appear shorter and undeniably untidy.</p>
+                        <div id="acc-2" class="accordion-content px-5 md:px-8 bg-slate-900/50 text-slate-300 border-t border-slate-700/50">
+                            <p class="mb-4 leading-relaxed"><strong class="text-white">The Check:</strong> The "break" is the fold where the trouser leg meets the top of your shoe. A pooling "Full Break" shortens the leg and looks untidy.</p>
                             <p class="leading-relaxed"><strong class="text-white">The Fix:</strong> Demand a "Slight Break" or "No Break" from your tailor. The hem should elegantly rest on the shoe without buckling the crease. Crucially, if opting for no break, ensure the tailor aggressively tapers the hem opening (roughly 7.5 inches) to prevent the fabric from flapping around your ankle.</p>
                         </div>
                     </div>
 
                     <!-- Sleeve Length -->
                     <div class="border border-slate-700/50 rounded-lg bg-slate-850 overflow-hidden">
-                        <button type="button" class="accordion-btn w-full px-6 md:px-8 py-6 flex justify-between items-center focus:outline-none hover:bg-slate-800 transition-colors" aria-expanded="false">
-                            <span class="font-bold text-xl font-serif-custom text-white tracking-wide">3. Sleeve Exposure (The Linen Flash)</span>
-                            <svg class="w-6 h-6 text-gold transform transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        <button type="button" aria-controls="acc-3" class="accordion-btn w-full px-5 md:px-8 py-4 md:py-6 flex justify-between items-center text-left hover:bg-slate-800 transition-colors" aria-expanded="false">
+                            <span class="font-bold text-lg md:text-xl font-serif-custom text-white tracking-wide">3. Sleeve Exposure (The Linen Flash)</span>
+                            <svg class="w-6 h-6 text-gold transform transition-transform duration-300" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
-                        <div class="accordion-content px-6 md:px-8 bg-slate-900/50 text-slate-300 border-t border-slate-700/50">
+                        <div id="acc-3" class="accordion-content px-5 md:px-8 bg-slate-900/50 text-slate-300 border-t border-slate-700/50">
                             <p class="mb-4 leading-relaxed"><strong class="text-white">The Check:</strong> With your arms resting naturally at your sides, the jacket sleeve should terminate precisely at your prominent wrist bone. Not the base of your thumb. The wrist bone.</p>
                             <p class="leading-relaxed"><strong class="text-white">The Fix:</strong> Exactly 1/4 inch to 1/2 inch of your shirt cuff should be visible beyond the jacket sleeve. This "flash" of linen or cotton frames the hand, breaks up the heavy color block of the suit, and signals a man who pays attention to the minutiae.</p>
                         </div>
@@ -205,22 +238,22 @@
         </section>
 
         <!-- GROOMING FUNDAMENTALS -->
-        <section id="grooming" class="py-24 px-6 max-w-6xl mx-auto fade-in-section">
-            <div class="flex flex-col md:flex-row items-center gap-16">
+        <section id="grooming" class="py-14 md:py-24 px-6 max-w-6xl mx-auto fade-in-section">
+            <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
                 <div class="md:w-1/2">
-                    <span class="text-gold font-bold tracking-widest uppercase text-xs">Volume 03 &mdash; The Canvas</span>
-                    <h2 class="font-serif-custom text-4xl md:text-5xl font-bold pf-ink mt-2 mb-8">Grooming Fundamentals.</h2>
-                    <p class="pf-ink-read mb-8 leading-relaxed text-lg">
+                    <span class="pf-gold-ink font-bold tracking-widest uppercase text-xs">Volume 03 &mdash; The Canvas</span>
+                    <h2 class="font-serif-custom text-3xl md:text-5xl font-bold pf-ink mt-2 mb-5 md:mb-8">Grooming Fundamentals.</h2>
+                    <p class="pf-ink-read mb-6 md:mb-8 leading-relaxed text-base md:text-lg">
                         Clothing merely covers the body; your grooming is the absolute focal point of human interaction. A flawless, tailored suit cannot out-maneuver an unkempt neckline, dry skin, or poorly managed hair.
                     </p>
                     <div class="space-y-6">
                         <div class="pl-6 border-l-2 pf-border">
-                            <h4 class="font-serif-custom font-bold pf-ink text-xl mb-2">The Architectural Beard Line</h4>
-                            <p class="pf-ink-muted leading-relaxed"><strong class="pf-ink-body">The Two-Finger Rule:</strong> Place two fingers horizontally directly above your Adam's apple. That is your baseline. Shave everything below it bare. A neckbeard eradicates the jawline; a precise fade creates immediate architectural structure for your face.</p>
+                            <h3 class="font-serif-custom font-bold pf-ink text-xl mb-2">The Architectural Beard Line</h3>
+                            <p class="pf-ink-muted leading-relaxed"><strong class="pf-ink-body">The Two-Finger Rule:</strong> Place two fingers horizontally directly above your Adam's apple. That is your baseline. Clear everything below it. A clean line there gives the jaw its shape. If shaving gives you razor bumps, trim close with clippers instead.</p>
                         </div>
                         <div class="pl-6 border-l-2 pf-border">
-                            <h4 class="font-serif-custom font-bold pf-ink text-xl mb-2">The Invisible Armor</h4>
-                            <p class="pf-ink-muted leading-relaxed"><strong class="pf-ink-body">Skincare Protocol:</strong> Abandon harsh bar soaps immediately. Utilize a dedicated chemical exfoliant cleanser followed by an SPF 30+ moisturizer. Dull, ashy, or inflamed skin reflects poorly under abrasive office lighting. Treat your dermis like an asset.</p>
+                            <h3 class="font-serif-custom font-bold pf-ink text-xl mb-2">The Invisible Armor</h3>
+                            <p class="pf-ink-muted leading-relaxed"><strong class="pf-ink-body">Skincare Protocol:</strong> Abandon harsh bar soaps immediately. Utilize a dedicated chemical exfoliant cleanser followed by an SPF 30+ moisturizer. If your skin is dry or easily irritated, start with a gentle cleanser. Add the exfoliant later.</p>
                         </div>
                     </div>
                 </div>
@@ -228,50 +261,51 @@
                 <!-- Native Video Asset -->
                 <div class="md:w-1/2 w-full">
     <div class="relative rounded-sm overflow-hidden shadow-2xl border pf-border bg-black aspect-video flex items-center justify-center group">
-        <video autoplay loop muted class="w-full h-full object-cover" poster="assets/beard-fade-poster.jpg">
+        <video id="grooming-video" autoplay loop muted playsinline class="w-full h-full object-cover" poster="assets/beard-fade-poster.jpg">
             <source src="assets/beard-fade-tutorial.mp4" type="video/mp4">
             Your browser does not support the video tag.
         </video>
+        <button type="button" id="video-toggle" class="hidden absolute bottom-2 left-2 px-4 py-3 rounded text-sm font-bold text-white bg-slate-900/75">Pause</button>
     </div>
-    <p class="text-right text-sm text-slate-400 mt-4 italic font-serif-custom">Demo: Blending a professional beard fade at home.</p>
+    <p class="text-right text-sm pf-ink-muted mt-3 italic font-serif-custom">Illustration: working along the neckline.</p>
 </div>
             </div>
         </section>
 
         <!-- ROADMAP / COMING SOON SECTION -->
-        <section id="roadmap" class="py-20 px-6 pf-band border-t pf-border">
+        <section id="roadmap" class="py-14 md:py-20 px-6 pf-band border-t pf-border">
             <div class="max-w-6xl mx-auto fade-in-section">
-                <div class="text-center mb-16">
-                    <h2 class="font-serif-custom text-3xl md:text-4xl font-bold pf-ink mb-4">Phase 02: In Development</h2>
-                    <p class="pf-ink-faint max-w-2xl mx-auto">We are actively engineering the next generation of style tools. Here is what is landing in the next software update.</p>
+                <div class="text-center mb-8 md:mb-16">
+                    <h2 class="font-serif-custom text-3xl md:text-4xl font-bold pf-ink mb-4">What's Next.</h2>
+                    <p class="pf-ink-faint max-w-2xl mx-auto">Ideas under consideration. None of them is built yet.</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
                     <!-- Feature 1 -->
-                    <div class="pf-card p-8 border-t-2 pf-border hover:border-gold transition-colors">
-                        <div class="text-slate-300 mb-6">
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <div class="pf-card p-5 md:p-8 border-t-2 pf-border hover:border-gold transition-colors">
+                        <div class="pf-gold-ink mb-3 md:mb-6">
+                            <svg class="w-8 h-8 md:w-10 md:h-10" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                         </div>
-                        <h4 class="font-serif-custom font-bold pf-ink text-xl mb-3">Visual AI Fit Checker</h4>
-                        <p class="pf-ink-muted leading-relaxed text-sm">Upload a mirror photo for automated, algorithmic feedback on jacket drape, collar gap, and trouser break.</p>
+                        <h3 class="font-serif-custom font-bold pf-ink text-xl mb-3">Photo Fit Check</h3>
+                        <p class="pf-ink-muted leading-relaxed text-sm">The same check from a mirror photo, if it proves accurate enough to trust.</p>
                     </div>
 
                     <!-- Feature 2 -->
-                    <div class="pf-card p-8 border-t-2 pf-border hover:border-gold transition-colors">
-                        <div class="text-slate-300 mb-6">
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <div class="pf-card p-5 md:p-8 border-t-2 pf-border hover:border-gold transition-colors">
+                        <div class="pf-gold-ink mb-3 md:mb-6">
+                            <svg class="w-8 h-8 md:w-10 md:h-10" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                         </div>
-                        <h4 class="font-serif-custom font-bold pf-ink text-xl mb-3">Curated Toolsets</h4>
-                        <p class="pf-ink-muted leading-relaxed text-sm">Integrated API fetching for verified, affordable tailoring tools, precision clippers, and entry-level shirting.</p>
+                        <h3 class="font-serif-custom font-bold pf-ink text-xl mb-3">Tools Worth Buying</h3>
+                        <p class="pf-ink-muted leading-relaxed text-sm">Affordable clippers and a few good first shirts.</p>
                     </div>
 
                     <!-- Feature 3 -->
-                    <div class="pf-card p-8 border-t-2 pf-border hover:border-gold transition-colors">
-                        <div class="text-slate-300 mb-6">
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    <div class="pf-card p-5 md:p-8 border-t-2 pf-border hover:border-gold transition-colors">
+                        <div class="pf-gold-ink mb-3 md:mb-6">
+                            <svg class="w-8 h-8 md:w-10 md:h-10" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
                         </div>
-                        <h4 class="font-serif-custom font-bold pf-ink text-xl mb-3">Fabric Care DB</h4>
-                        <p class="pf-ink-muted leading-relaxed text-sm">A highly searchable database for textile maintenance, precise stain removal, and seasonal storage protocols.</p>
+                        <h3 class="font-serif-custom font-bold pf-ink text-xl mb-3">Fabric Care</h3>
+                        <p class="pf-ink-muted leading-relaxed text-sm">How to care for what you own, stains included.</p>
                     </div>
                 </div>
             </div>
@@ -280,21 +314,23 @@
     </main>
 
     <!-- FOOTER — holds dark in both themes -->
-    <footer class="bg-slate-950 border-t border-slate-900 py-12 px-6">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+    <footer class="bg-slate-950 border-t border-slate-900 py-8 md:py-12 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-slate-400 text-sm">
             <div class="mb-6 md:mb-0 flex flex-col text-center md:text-left">
                 <span class="font-serif-custom text-xl text-slate-300 mb-2">Proper Form.</span>
                 <span>&copy; 2026. Built by Windward Line.</span>
+                <span class="mt-1">No accounts, no tracking. Your fit check answers never leave this page.</span>
             </div>
             <div class="flex space-x-6">
                 <!-- GitHub Repository Link -->
-                <a href="https://github.com/windwardline/proper-form" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-gold transition-colors" aria-label="GitHub Repository">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                <a href="https://github.com/windwardline/proper-form" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-gold transition-colors p-3" aria-label="GitHub Repository">
+                    <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 </a>
             </div>
         </div>
     </footer>
 
+    <script src="fit-logic.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

@@ -10,6 +10,10 @@ after incarceration, and summer weddings alike. The design follows editorial
 convention (asymmetric spreads, drop caps, Playfair Display) rather than SaaS
 card layouts.
 
+The fit check asks up to five questions at a mirror, says whether to keep, alter,
+or return the garment, and writes a ticket to hand a tailor. It is a self-check,
+not a measurement. Answers stay in the page.
+
 ## Structure
 
 ```
@@ -18,7 +22,9 @@ style.css           fonts, theme tokens, semantic classes, custom rules
 tailwind.css        compiled utilities — generated, do not edit by hand
 tailwind.config.js  theme tokens (slate scale, sand, gold) and content paths
 theme.js            lamp state (light / dark / system), runs blocking in head
-script.js           accordion state, scroll-triggered reveals
+fit-logic.js        fit check rules, typical prices, ticket text (no DOM)
+script.js           fit check interface, accordion, reveals, video control
+test/               tests for the fit rules (node --test test/fit-logic.test.js)
 assets/             grooming tutorial video, poster frame, hero photo, fonts
 ```
 
@@ -48,10 +54,10 @@ utility classes to `index.html` or `script.js`.
 
 ## Continuous integration
 
-Every push and pull request validates the markup (`html-validate`) and checks
-that `script.js` parses.
+Every push and pull request validates the markup (`html-validate`), checks that
+the scripts parse, and runs the fit-rule tests.
 
-One rule is relaxed in `.htmlvalidate.json`: **`no-autoplay`**. The hero video
-is decorative and carries `muted` alongside `autoplay`. That rule exists to
+One rule is relaxed in `.htmlvalidate.json`: **`no-autoplay`**. The grooming
+video is decorative and carries `muted` alongside `autoplay`, with a pause button. That rule exists to
 prevent unexpected audio, which a muted background loop cannot produce —
 disabling it preserves the design rather than working around a real defect.

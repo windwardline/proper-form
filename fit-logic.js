@@ -1,0 +1,199 @@
+/* Fit check rules: answers in, verdict and tailor's ticket out. No DOM and no
+   Tailwind classes here; script.js draws the result. Loaded as a plain script
+   in the page and with require() in the tests. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.ProperFit = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  /* Typical US prices, low and high, gathered December 2026 from published
+     tailor and chain price lists. Letting cloth out is not priced: it depends
+     on how much spare fabric is inside the seam. */
+  const COSTS = { body: [35, 65], sleeves: [35, 75], waist: [25, 55], length: [15, 35] };
+
+  const UNSURE = { value: 'unsure', label: "I can't tell" };
+
+  const QUESTIONS = [
+    {
+      id: 'shoulders', part: 'jacket', title: 'The shoulders',
+      ask: 'Find the bone at the outer end of your shoulder. Where is the seam that joins the sleeve?',
+      options: [
+        { value: 'wide', label: 'Past the bone, hanging over' },
+        { value: 'right', label: 'On the bone' },
+        { value: 'narrow', label: 'Short of the bone, toward my neck' },
+        UNSURE,
+      ],
+    },
+    {
+      id: 'body', part: 'jacket', title: 'The jacket body',
+      ask: 'Fasten the jacket: the top button of two, or the middle of three. What do you see around it?',
+      options: [
+        { value: 'loose', label: 'Loose cloth I can pull well away from my stomach' },
+        { value: 'right', label: 'It lies flat' },
+        { value: 'tight', label: 'Creases pulling into an X' },
+        UNSURE,
+      ],
+    },
+    {
+      id: 'sleeves', part: 'jacket', title: 'The sleeves',
+      ask: 'Wear a dress shirt and let your arms hang. How much shirt cuff shows?',
+      options: [
+        { value: 'long', label: 'None' },
+        { value: 'right', label: 'A thin strip, up to half an inch' },
+        { value: 'short', label: 'More than half an inch' },
+        UNSURE,
+      ],
+    },
+    {
+      id: 'waist', part: 'trousers', title: 'The trouser waist',
+      ask: 'Take off your belt. What happens?',
+      options: [
+        { value: 'loose', label: 'They slide down' },
+        { value: 'right', label: 'They stay up comfortably' },
+        { value: 'tight', label: 'They dig in or will not close' },
+        UNSURE,
+      ],
+    },
+    {
+      id: 'length', part: 'trousers', title: 'The trouser length',
+      ask: 'Stand straight in the shoes you will wear. What does the bottom of the leg do?',
+      options: [
+        { value: 'long', label: 'It bunches or folds on the shoe' },
+        { value: 'right', label: 'It touches the shoe, with one small fold or none' },
+        { value: 'short', label: 'It stops above the shoe' },
+        UNSURE,
+      ],
+    },
+  ];
+
+  const WORK = {
+    shoulders: { unsure: { ask: true, text: 'Do the jacket shoulders fit me?' } },
+    body: {
+      loose: { text: 'Take in the sides of the jacket.' },
+      tight: { ask: true, text: 'Can the jacket body be let out?' },
+      unsure: { ask: true, text: 'Does the jacket body fit me?' },
+    },
+    sleeves: {
+      long: { text: 'Shorten the jacket sleeves to show 1/4 to 1/2 inch of shirt cuff.' },
+      short: { ask: true, text: 'Can the jacket sleeves be let down?' },
+      unsure: { ask: true, text: 'Is the sleeve length right?' },
+    },
+    waist: {
+      loose: { text: 'Take in the trouser waist.' },
+      tight: { ask: true, text: 'Can the trouser waist be let out?' },
+      unsure: { ask: true, text: 'Does the trouser waist fit me?' },
+    },
+    length: {
+      long: { text: 'Hem the trousers to a slight break or no break.' },
+      short: { ask: true, text: 'Can the trousers be let down?' },
+      unsure: { ask: true, text: 'Is the trouser length right?' },
+    },
+  };
+
+  const PARTS = {
+    suit: ['jacket', 'trousers'],
+    separates: ['jacket', 'trousers'],
+    jacket: ['jacket'],
+    trousers: ['trousers'],
+  };
+
+  function questionsFor(garment) {
+    if (!Object.hasOwn(PARTS, garment)) throw new Error(`Unknown garment: ${garment}`);
+    return QUESTIONS.filter(q => PARTS[garment].includes(q.part));
+  }
+
+  function dayNumber(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return null;
+    const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return d.toISOString().slice(0, 10) === iso ? d.getTime() / 86400000 : null;
+  }
+
+  function timingFor(date, today) {
+    const due = dayNumber(date);
+    const now = dayNumber(today);
+    if (due === null || now === null) return null;
+    const label = new Date(due * 86400000).toLocaleDateString('en-US', {
+      weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC',
+    });
+    const days = due - now;
+    return { days, label, state: days < 0 ? 'past' : days <= 7 ? 'soon' : 'ahead' };
+  }
+
+  function assess({ garment, returnable, date, today, answers }) {
+    const asked = questionsFor(garment);
+    for (const q of asked) {
+      if (!q.options.some(o => o.value === answers[q.id])) throw new Error(`No valid answer for ${q.id}`);
+    }
+
+    const hasJacket = PARTS[garment].includes('jacket');
+    const badShoulders = hasJacket && ['wide', 'narrow'].includes(answers.shoulders);
+
+    /* Wrong shoulders end the matter for the jacket, and for a suit's trousers
+       with it. Separate trousers are judged on their own. */
+    const lines = asked
+      .filter(q => !badShoulders || (garment === 'separates' && q.part === 'trousers'))
+      .filter(q => answers[q.id] !== 'right')
+      .map(q => ({ id: q.id, ask: false, ...WORK[q.id][answers[q.id]] }));
+
+    const priced = lines.filter(l => !l.ask);
+    const cost = priced.length
+      ? priced.reduce((t, l) => ({ low: t.low + COSTS[l.id][0], high: t.high + COSTS[l.id][1] }), { low: 0, high: 0 })
+      : null;
+
+    const result = {
+      lines, cost,
+      costPartial: priced.length > 0 && priced.length < lines.length,
+      timing: timingFor(date, today),
+    };
+    const thing = garment === 'suit' ? 'suit' : 'jacket';
+    const trousersToo = badShoulders && lines.length ? ' The trousers are a separate matter. Their ticket is below.' : '';
+
+    if (badShoulders && returnable) {
+      return { ...result, verdict: 'return', headline: `Return the ${thing}.`,
+        summary: `The shoulders are too ${answers.shoulders}. That is the one part a tailor cannot fix at a sensible price. Try ${answers.shoulders === 'wide' ? 'a size down' : 'a size up'}.${trousersToo}` };
+    }
+    if (badShoulders) {
+      return { ...result, verdict: 'replace', headline: `Look for a different ${thing}.`,
+        summary: `The shoulders are too ${answers.shoulders}, and rebuilding them usually costs more than it is worth. Put the money toward one that fits there first.${trousersToo}` };
+    }
+    if (!lines.length) {
+      return { ...result, verdict: 'keep', headline: 'Keep it. It fits.',
+        summary: 'Nothing here needs a tailor. Press it, polish your shoes, and go.' };
+    }
+    if (hasJacket && answers.shoulders === 'unsure') {
+      return { ...result, verdict: 'ask', headline: 'Ask before you pay.',
+        summary: 'Have a tailor look at the shoulders first. If they are wrong, no other work on the jacket is worth paying for.' };
+    }
+    if (!priced.length) {
+      return { ...result, verdict: 'ask', headline: 'Ask a tailor to look.',
+        summary: lines.every(l => answers[l.id] === 'unsure')
+          ? 'You were not certain about everything, and that is fine. A tailor can tell you in a minute.'
+          : `Making clothes bigger depends on the spare cloth inside the seams. A tailor can check.${returnable ? ' If there is not enough, return it and go up a size.' : ''}` };
+    }
+    return { ...result, verdict: 'alter', headline: 'Worth altering.',
+      summary: 'This is ordinary work for a tailor. Take the ticket below with you.' };
+  }
+
+  function costText(result) {
+    if (!result.cost) return '';
+    return `$${result.cost.low} to $${result.cost.high}${result.costPartial ? ', plus anything the tailor finds' : ''}`;
+  }
+
+  function ticketText(result) {
+    const out = ["TAILOR'S TICKET", ''];
+    const work = result.lines.filter(l => !l.ask);
+    const asks = result.lines.filter(l => l.ask);
+    const shouldersFirst = asks.some(l => l.id === 'shoulders');
+    const workBlock = work.length ? [shouldersFirst ? 'If the shoulders fit, please:' : 'Please:', ...work.map(l => `- ${l.text}`), ''] : [];
+    const askBlock = asks.length ? ['Please tell me:', ...asks.map(l => `- ${l.text}`), ''] : [];
+    out.push(...(shouldersFirst ? [...askBlock, ...workBlock] : [...workBlock, ...askBlock]));
+    if (result.timing && result.timing.state !== 'past') out.push(`Needed by: ${result.timing.label}`);
+    if (result.cost) out.push(`Typical price: ${costText(result)}`);
+    out.push('I checked this myself at a mirror. Please check the fit on me before you cut anything.');
+    return out.join('\n');
+  }
+
+  return { COSTS, QUESTIONS, questionsFor, assess, costText, ticketText };
+});
