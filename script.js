@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
       show.ready = true;
     }
 
-    function radios(name, legend, options) {
+    function radios(name, legend, options, onPick) {
       const set = el('fieldset', 'mb-5', el('legend', 'text-sm font-bold text-white mb-2', legend));
       const grid = el('div', 'fit-options');
       options.forEach(([value, text]) => {
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         input.name = `fit-${name}`;
         input.value = value;
         input.checked = state[name] === value;
-        input.addEventListener('change', () => { state[name] = value; });
+        input.addEventListener('change', () => { state[name] = value; if (onPick) onPick(); });
         grid.append(el('label', 'fit-option', input, text));
       });
       set.append(grid);
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ['yes', "Yes, or I haven't bought it yet"],
           ['no', "No, it's mine"],
           ['borrowed', "It's borrowed"],
-        ]),
+        ], () => { missing.textContent = ''; missing.classList.remove('mb-4'); }),
         dateLabel,
         missing,
         button(PRIMARY, 'Start', start),

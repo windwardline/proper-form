@@ -191,8 +191,8 @@ test('a date within the week offers a stopgap for long trousers', () => {
 test('cloth that must be let out is settled before other work on that piece is paid for', () => {
   const trousers = (rest = {}) => run({ waist: 'tight', length: 'long' }, { garment: 'trousers', ...rest });
   assert.equal(trousers().verdict, 'ask');
-  assert.match(trousers().summary, /do not keep it/);
-  assert.doesNotMatch(trousers({ returnable: false }).summary, /do not keep it/);
+  assert.match(trousers().summary, /do not keep them/);
+  assert.doesNotMatch(trousers({ returnable: false }).summary, /do not keep/);
   const t = fit.ticketText(trousers());
   assert.match(t, /If there is enough cloth, please:\n- Hem the trousers/);
   assert.ok(t.indexOf('let out') < t.indexOf('Hem the trousers'));
@@ -579,6 +579,33 @@ test('the check asks only for what is missing', () => {
 });
 
 test('the site ships nothing but the page', () => {
-  const kept = fs.readFileSync(path.join(__dirname, '..', '.vercelignore'), 'utf8').split('\n');
-  for (const file of ['AGENTS.md', 'CLAUDE.md', 'README.md', '.github', 'scripts', 'test']) assert.ok(kept.includes(file), file);
+  const root = path.join(__dirname, '..');
+  const kept = fs.readFileSync(path.join(root, '.vercelignore'), 'utf8').split('\n');
+  const served = ['index.html', '404.html', 'robots.txt', 'style.css', 'tailwind.css', 'script.js', 'theme.js', 'fit-logic.js', 'fit-pictures.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'assets'];
+  const platform = ['vercel.json', '.vercelignore', '.gitignore']; // Vercel reads these and does not serve them
+  const tracked = require('node:child_process').execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
+  assert.ok(tracked.includes('index.html'));
+  for (const top of new Set(tracked.map(f => f.split('/')[0]))) {
+    assert.ok(served.includes(top) || platform.includes(top) || kept.includes(top), `${top} would be public`);
+  }
+});
+
+test('the browser enforces the privacy promise', () => {
+  const { headers } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'));
+  const csp = headers.reduce((all, h) => all.concat(h.headers), []).find(h => h.key === 'Content-Security-Policy').value;
+  for (const rule of ["default-src 'self'", "script-src 'self'", "connect-src 'none'", "form-action 'none'"]) assert.ok(csp.split('; ').includes(rule), rule);
+  assert.doesNotMatch(csp, /https?:|unsafe|\*/);
+});
+
+test('trousers, and a jacket with trousers, are "them"', () => {
+  const says = (answers, rest) => { const r = run(answers, rest); return [r.headline, r.summary, r.caution].join(' '); };
+  const lent = { returnable: false, borrowed: true };
+  for (const garment of ['trousers', 'separates']) {
+    assert.match(says({}, { garment }), /^Keep them\. They fit\..*Hang them/);
+    assert.match(says({}, { garment, ...lent }), /^Wear them\. They fit\./);
+    assert.match(says({ length: 'long' }, { garment, ...lent }), /They are not yours to change/);
+  }
+  assert.match(says({ length: 'long' }, { garment: 'trousers' }), /keeping them before/);
+  assert.match(says({ waist: 'tight', length: 'long' }, { garment: 'trousers' }), /do not keep them/);
+  assert.match(says({}), /^Keep it\. It fits\..*Hang it/);
 });

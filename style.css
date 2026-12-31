@@ -140,7 +140,7 @@ html { scroll-padding-top: 3.5rem; }
 .pf-primary { display: inline-block; padding: 0.875rem 1.75rem; background: var(--pf-gold); color: #0f172a; font-weight: 700; transition: background-color 0.15s; }
 .pf-primary:hover { background: #d6b878; }
 .pf-terms > * > strong:first-child { display: block; }
-.pf-outfits { display: flex; max-width: 19rem; background: #151e2e; color: #cbd5e1; padding: 1rem; }
+.pf-outfits { display: flex; max-width: 24rem; background: #151e2e; color: #cbd5e1; padding: 1rem; }
 .pf-outfits > p { flex: 1; min-width: 0; }
 .pf-outfits .fit-picture { display: block; width: 100%; max-width: 7.5rem; height: auto; margin: 0 auto 0.5rem; }
 .pf-iron > .fit-tile { max-width: 24rem; margin-bottom: 1.25rem; }
@@ -195,7 +195,9 @@ html.theme-dark .pf-label { background-color: #e5e0d8; color: #0f172a; }
   .pf-row { grid-template-columns: 1fr 2fr; grid-column-gap: 4rem; }
   .pf-row > span { grid-column: 2; grid-row: 1; margin: 0 2.5rem 0 0; }
   .pf-row::after { grid-column: 2; grid-row: 1; justify-self: end; }
-  .pf-spread { display: grid; grid-template-columns: 1fr 2fr; grid-column-gap: 4rem; align-items: start; }
+  .pf-head--mid { font-size: 2.75rem; }
+  .pf-outfits { max-width: 19rem; }
+  .pf-spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-column-gap: 4rem; align-items: start; }
   .pf-spread > :first-child:not(:last-child) { margin: 0; position: -webkit-sticky; position: sticky; top: 7.5rem; }
   .pf-spread > :only-child { grid-column: 2; }
   .pf-plate { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 3rem; align-items: center; }
@@ -203,7 +205,7 @@ html.theme-dark .pf-label { background-color: #e5e0d8; color: #0f172a; }
   .pf-opener { display: grid; grid-template-columns: 3fr 2fr; grid-column-gap: 4rem; align-items: end; }
   .pf-opener > :first-child { margin: 0; }
   .pf-photo img { height: 26rem; }
-  .pf-opener--wide .pf-photo img { height: 20rem; }
+  .pf-opener--wide .pf-photo img { height: 13rem; }
   .pf-opener-text { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 4rem; align-items: end; }
   .pf-opener-text > h2 { margin: 0; }
   .pf-pair { display: grid; grid-template-columns: 1fr 1fr; padding: 3.5rem 0; }
@@ -228,6 +230,7 @@ html.theme-dark .pf-label { background-color: #e5e0d8; color: #0f172a; }
 @media (min-width: 1024px) {
   .pf-head { font-size: 4.25rem; }
   .pf-head--mid { font-size: 2.75rem; }
+  .pf-opener--wide .pf-photo img { height: 20rem; }
 }
 
 /* ── a dark tile, so a drawing reads the same in both themes ─────────── */
