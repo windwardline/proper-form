@@ -21,6 +21,7 @@ CI is html-validate, syntax checks on the three scripts, and the fit-rule tests 
 - `.htmlvalidate.json` disables `no-autoplay` intentionally — the grooming video is decorative, muted, has a pause button, and stays still under reduced motion. Re-enabling it breaks CI for a non-defect.
 - Theming has two classes of surface: flipping surfaces use semantic classes (`pf-card`, `pf-ink-muted`) reading `--pf-surface`/`--pf-ink`; the hero, fit guide, and footer hold dark in both themes with literal utilities. Do not unify them — the split is the design.
 - `theme.js` runs blocking in `<head>` to set `html.theme-dark` before first paint. Deferring it causes a flash.
+- Scripts and styles are served `max-age=0, must-revalidate` in `vercel.json`: `index.html` depends on matching versions of them, and their names carry no hash. A longer life leaves returning visitors with a new page and an old script. Images, fonts, and video keep an hour.
 - CSP is fully self-hosted (`style`/`font`/`media`/`script` all `'self'`) — stricter than the portfolio's. Any external reference is blocked at runtime and CI will not catch it.
 
 ## Declared gates
