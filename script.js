@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function result() {
       const r = fit.assess({ ...state, returnable: state.returnable === 'yes', today: localToday() });
       const timing = {
-        past: 'That date has passed. Go back to change it.',
+        past: 'That date has passed.',
         soon: r.timing && `You need it by ${r.timing.label}. Call the tailor before you go, and ask if that is possible.`,
         ahead: r.timing && `You need it by ${r.timing.label}. Go soon, so there is time to try it on again.`,
       }[r.timing && r.timing.state];
@@ -232,6 +232,12 @@ document.addEventListener('DOMContentLoaded', () => {
         el('h3', 'font-serif-custom text-2xl md:text-3xl font-bold text-gold mb-3', r.headline),
         el('p', 'text-slate-200 leading-relaxed mb-4', r.summary),
         r.lines.length && timing ? el('p', 'text-slate-300 leading-relaxed mb-4', timing) : null,
+        r.lines.length && r.timing && r.timing.state === 'past'
+          ? el('div', 'mb-4', button('px-4 py-3 border border-slate-400 text-sm text-slate-200 font-bold rounded hover:border-white transition-colors', 'Change the date', () => {
+            setup();
+            document.getElementById('fit-date').focus();
+          }))
+          : null,
         r.lines.length ? ticket(r) : null,
         el('div', 'flex flex-wrap', back, again),
       );
