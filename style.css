@@ -5,7 +5,6 @@
    the footer — keep literal utilities and never flip. */
 
 /* ── self-hosted fonts (latin subsets, assets/fonts) ─────────────────── */
-@font-face { font-family: 'Lato'; font-style: normal; font-weight: 300; font-display: swap; src: url('assets/fonts/lato-300.woff2') format('woff2'); }
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/lato-400.woff2') format('woff2'); }
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/lato-700.woff2') format('woff2'); }
 @font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('assets/fonts/playfair-display.woff2') format('woff2'); }
@@ -81,13 +80,16 @@ html.theme-dark {
 
 /* ── keyboard focus: deep gold on flipping surfaces, gold on dark panels ─ */
 :focus-visible { outline: 2px solid var(--pf-gold-ink); outline-offset: 2px; }
-header :focus-visible, #fit :focus-visible, footer :focus-visible { outline-color: var(--pf-gold); }
+header :focus-visible, #fit :focus-visible, #tie :focus-visible, footer :focus-visible { outline-color: var(--pf-gold); }
 
 /* Capped by the screen, so enlarged text leaves room for the menu button. */
 .pf-logo { font-size: min(1.5rem, 7.5vw); line-height: 2rem; white-space: nowrap; }
 @media (max-width: 767px) {
   header h1 { font-size: min(2.25rem, 11.5vw) !important; }
-  main h2, section h2 { font-size: min(1.875rem, 15vw) !important; }
+  main h2, section h2 { font-size: min(2.5rem, 13.5vw) !important; }
+  #tie ol { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); } /* one column at large text */
+  .pf-thumb + h4 { font-size: min(1.25rem, 6.5vw) !important; }
+  .pf-size h4 { font-size: min(1.25rem, 8vw) !important; }
   #fit-check { padding: min(1.25rem, 6.25vw) !important; overflow-wrap: anywhere; }
   #fit-check h3 { font-size: min(1.5rem, 10vw) !important; line-height: 1.33 !important; }
 }
@@ -132,12 +134,94 @@ html { scroll-padding-top: 4.25rem; }
 /* ── folds: native <details>, open or shut without JavaScript ────────── */
 .pf-fold > summary { list-style: none; cursor: pointer; }
 .pf-fold > summary::-webkit-details-marker { display: none; }
-.pf-fold > summary::after {
-  content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin: 0 0.25rem 0.25rem 1rem;
-  border-right: 2px solid var(--pf-gold); border-bottom: 2px solid var(--pf-gold);
-  transform: rotate(45deg);
+.pf-fold > summary::after { /* a plus that becomes a minus */
+  content: ''; flex: none; width: 16px; height: 16px; margin-left: 16px;
+  background: linear-gradient(var(--pf-gold), var(--pf-gold)) center / 100% 1.5px no-repeat, linear-gradient(var(--pf-gold), var(--pf-gold)) center / 1.5px 100% no-repeat;
 }
-.pf-fold[open] > summary::after { transform: rotate(225deg); margin-bottom: -0.25rem; }
+.pf-fold[open] > summary::after { background: linear-gradient(var(--pf-gold), var(--pf-gold)) center / 100% 1.5px no-repeat; }
+
+/* ── the editorial layout ────────────────────────────────────────────────
+   Each subject has its own shape; the thread is the third-and-two-thirds
+   column, the gold rule, and headings that turn italic. Spacing between flex
+   items is by margin: flex `gap` needs Safari 14.1. */
+.pf-head { font-size: 2.5rem; line-height: 1.08; letter-spacing: -0.01em; }
+.drop-cap::first-letter { font-family: 'Playfair Display', serif; font-size: 3.4em; font-weight: 700; line-height: 0.8; float: left; padding: 0.1em 0.09em 0 0; color: var(--pf-ink); }
+.pf-gold-list { border-left: 2px solid var(--pf-gold); padding-left: 1.5rem; }
+.pf-button { display: inline-block; margin-top: 0.5rem; padding: 0.75rem 1.5rem; border: 1px solid var(--pf-gold); color: var(--pf-ink); font-weight: 700; font-size: 1rem; transition: background-color 0.15s, color 0.15s; }
+.pf-button:hover { background: var(--pf-gold); color: #0f172a; }
+
+.pf-index { border-bottom: 1px solid var(--pf-line-strong); }
+.pf-index > details { border-top: 1px solid var(--pf-line-strong); }
+.pf-index--dark, .pf-index--dark > details { border-color: #334155; }
+.pf-row { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.pf-row > h3 { grid-column: 1; }
+.pf-row > span { grid-column: 1; grid-row: 2; margin-top: 0.25rem; }
+.pf-row::after { grid-column: 2; grid-row: 1 / span 2; }
+.pf-index:not(.pf-index--dark) summary:hover h3 { color: var(--pf-gold-ink); }
+.pf-thumb { flex: none; margin-right: 16px; }
+.pf-thumb .fit-picture { display: block; width: 48px; height: 48px; margin: 0; }
+.pf-thumb + h4 { min-width: 0; }
+.pf-plate > .fit-strip { margin-bottom: 1.25rem; }
+
+.pf-photo img { display: block; width: 100%; height: 15rem; object-fit: cover; object-position: 50% 28%; background: #6b6b6b; }
+.pf-opener > :first-child { margin-bottom: 1.75rem; }
+.pf-opener-text > h2 { margin-bottom: 1.25rem; }
+.pf-spread > :first-child:not(:last-child) { margin-bottom: 1.5rem; }
+
+.pf-pair { background: var(--pf-raised); border-top: 2px solid var(--pf-gold); padding: 2rem 1.5rem; }
+.pf-pair > :first-child { padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--pf-line-strong); }
+
+/* A size as the maker sews it in: woven, stitched at the edge. */
+.pf-size { padding: 1.5rem 0; border-top: 1px solid var(--pf-line-strong); }
+.pf-size:last-child { border-bottom: 1px solid var(--pf-line-strong); }
+.pf-label { display: flex; flex-direction: column; align-items: center; justify-content: center; float: left; min-width: 108px; min-height: 60px; margin-right: 16px; padding: 8px 12px; background: #0f172a repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px); outline: 1px dashed rgba(197, 160, 89, 0.65); outline-offset: -5px; color: #e5cf9f; font-family: 'Playfair Display', serif; font-size: 18px; line-height: 1.3; letter-spacing: 0.04em; white-space: nowrap; }
+.pf-size h4 { display: flex; align-items: center; min-height: 60px; }
+.pf-size p { clear: left; padding-top: 0.5rem; }
+
+.pf-numeral { font-family: 'Playfair Display', serif; font-style: italic; font-size: 40px; line-height: 1; color: var(--pf-gold-ink); }
+#tie .pf-numeral { color: var(--pf-gold); }
+.pf-step { display: flex; align-items: flex-start; }
+.pf-step > .pf-numeral { flex: none; width: 28px; margin-right: 8px; font-size: 32px; }
+.pf-step > p { min-width: 0; }
+.pf-steps > li { display: grid; grid-template-columns: 48px 1fr; padding: 1.125rem 0; border-top: 1px solid var(--pf-line-strong); }
+.pf-steps > li > .pf-numeral { grid-row: 1 / span 2; }
+.pf-steps > li > h4 { margin-top: 0; }
+
+.pf-portrait { margin-top: 2.5rem; padding: 2rem; background: #151e2e; }
+.pf-portrait .fit-picture { display: block; width: 100%; max-width: 22rem; height: auto; margin: 0 auto; stroke-width: 1.25; }
+.pf-care > div { padding: 1.25rem 0; border-top: 1px solid var(--pf-line-strong); }
+
+@media (min-width: 768px) {
+  .pf-head { font-size: 4.25rem; }
+  .pf-row { grid-template-columns: 1fr 2fr; grid-column-gap: 4rem; }
+  .pf-row > span { grid-column: 2; grid-row: 1; margin: 0 2.5rem 0 0; }
+  .pf-row::after { grid-column: 2; grid-row: 1; justify-self: end; }
+  .pf-spread { display: grid; grid-template-columns: 1fr 2fr; grid-column-gap: 4rem; align-items: start; }
+  .pf-spread > :first-child:not(:last-child) { margin: 0; position: -webkit-sticky; position: sticky; top: 7.5rem; }
+  .pf-spread > :only-child { grid-column: 2; }
+  .pf-plate { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 3rem; align-items: center; }
+  .pf-plate > .fit-strip { margin: 0; }
+  .pf-opener, .pf-half { display: grid; grid-template-columns: 3fr 2fr; grid-column-gap: 4rem; align-items: end; }
+  .pf-opener > :first-child { margin: 0; }
+  .pf-photo img { height: 26rem; }
+  .pf-opener--wide .pf-photo img { height: 20rem; }
+  .pf-opener-text { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 4rem; align-items: end; }
+  .pf-opener-text > h2 { margin: 0; }
+  .pf-pair { display: grid; grid-template-columns: 1fr 1fr; padding: 3.5rem 0; }
+  .pf-pair > div { padding: 0 3.5rem; }
+  .pf-pair > :first-child { margin: 0; padding-bottom: 0; border-bottom: 0; border-right: 1px solid var(--pf-line-strong); }
+  .pf-size { display: grid; grid-template-columns: 9.5rem 1fr; grid-column-gap: 2.5rem; align-items: center; padding: 2rem 0; }
+  .pf-label { float: none; margin: 0; min-height: 5.5rem; font-size: 1.75rem; }
+  .pf-size h4 { display: block; min-height: 0; }
+  .pf-size p { padding-top: 0; }
+  .pf-steps { display: grid; grid-template-columns: repeat(5, 1fr); grid-column-gap: 2rem; }
+  .pf-steps > li { display: block; padding: 1.5rem 0 0; border-top: 2px solid var(--pf-gold); }
+  .pf-steps .pf-numeral { display: block; margin-bottom: 0.75rem; font-size: 3.5rem; }
+  .pf-half { align-items: center; }
+  .pf-portrait { margin: 0; padding: 4rem 2rem; }
+  .pf-care { display: grid; grid-template-columns: repeat(4, 1fr); grid-column-gap: 2.5rem; }
+  .pf-care > div { padding: 1.5rem 0 0; }
+}
 
 /* ── a dark tile, so a drawing reads the same in both themes ─────────── */
 .fit-tile { background: #151e2e; border-radius: 0.25rem; padding: 0.5rem; }
@@ -174,7 +258,7 @@ html { scroll-padding-top: 4.25rem; }
   html.print-ticket #print-root { display: block; color: #000; background: #fff; font: 16px/1.5 'Lato', sans-serif; white-space: pre-wrap; }
 
   /* The whole page: black on white, folds open (script.js), pictures kept dark. */
-  html:not(.print-ticket) :is(nav, .skip-link, .hero-photo, #fit-check, footer, [data-check], summary svg) { display: none !important; }
+  html:not(.print-ticket) :is(nav, .skip-link, .hero-photo, .pf-photo, .pf-thumb, #fit-check, footer, [data-check], summary svg) { display: none !important; }
   html:not(.print-ticket) :is(body, section, details, div, summary, h2, h3, h4, p, li, strong, span, a) { color: #000 !important; background: none !important; box-shadow: none !important; }
   html:not(.print-ticket) { color-scheme: light !important; background: #fff !important; }
   /* Opens the folds where a browser prints without firing beforeprint. */
@@ -182,9 +266,14 @@ html { scroll-padding-top: 4.25rem; }
   html:not(.print-ticket) summary::after { display: none !important; }
   html:not(.print-ticket) main::before { content: 'Proper Form: proper-form.windwardline.com'; display: block; font-size: 0.875rem; color: #000; }
   html:not(.print-ticket) section { padding: 0.5rem 0 !important; }
-  html:not(.print-ticket) :is(.fit-strip, .fit-tile) { background: #151e2e !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html:not(.print-ticket) :is(.fit-strip, .fit-tile, .pf-portrait) { background: #151e2e !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   html:not(.print-ticket) .fit-strip * { color: #fff !important; }
-  html:not(.print-ticket) :is(details, li, .fit-tile) { break-inside: avoid; }
+  html:not(.print-ticket) :is(details, li, .fit-tile, .pf-size, .pf-portrait) { break-inside: avoid; }
+  html:not(.print-ticket) .pf-portrait .fit-picture { max-width: 12rem; }
+  html:not(.print-ticket) .pf-head { font-size: 1.75rem; }
+  html:not(.print-ticket) .drop-cap::first-letter { float: none; padding: 0; font: inherit; color: #000; }
+  html:not(.print-ticket) #tie ol { grid-template-columns: repeat(3, 1fr); }
+  html:not(.print-ticket) .pf-spread > * { position: static !important; }
   html:not(.print-ticket) :is(h2, h3, h4) { break-after: avoid; }
 }
 
