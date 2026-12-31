@@ -203,6 +203,12 @@ test('a doubt about one separate piece does not hold up the other', () => {
   assert.match(suit, /If the shoulders fit, please:\n- Hem the trousers/);
 });
 
+test('a suit is one piece: cloth needed in the trousers holds the jacket work too', () => {
+  const r = run({ waist: 'tight', sleeves: 'long' });
+  assert.equal(r.verdict, 'ask');
+  assert.match(fit.ticketText(r), /If there is enough cloth, please:\n- Shorten the jacket sleeves/);
+});
+
 test('two doubts about one garment are both settled first', () => {
   const t = fit.ticketText(run({ shoulders: 'unsure', body: 'tight', sleeves: 'long' }));
   assert.match(t, /If both answers are yes, please:\n- Shorten the jacket sleeves/);

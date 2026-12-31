@@ -167,6 +167,8 @@ html { scroll-padding-top: 4.25rem; }
   html:not(.print-ticket) :is(nav, .skip-link, .hero-photo, #fit-check, footer, [data-check], summary svg) { display: none !important; }
   html:not(.print-ticket) :is(body, section, details, div, summary, h2, h3, h4, p, li, strong, span, a) { color: #000 !important; background: none !important; box-shadow: none !important; }
   html:not(.print-ticket) { color-scheme: light !important; background: #fff !important; }
+  /* Opens the folds where a browser prints without firing beforeprint. */
+  html:not(.print-ticket) details::details-content { content-visibility: visible !important; }
   html:not(.print-ticket) summary::after { display: none !important; }
   html:not(.print-ticket) main::before { content: 'Proper Form: proper-form.windwardline.com'; display: block; font-size: 0.875rem; color: #000; }
   html:not(.print-ticket) section { padding: 0.5rem 0 !important; }
