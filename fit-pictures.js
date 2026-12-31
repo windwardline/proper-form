@@ -1,7 +1,8 @@
-/* Line drawings for the fit check, one per answer. Data only: script.js builds
-   the SVG. Each picture is a list of [kind, path] in a 96 x 96 box. Kinds:
+/* Line drawings: one per fit check answer, the tie steps, and the beard line.
+   Data only: script.js builds the SVG. Each picture is a list of [kind, path] in a 96 x 96 box. Kinds:
    body (the wearer), cloth (the garment), edge (an inner seam or fold), under
-   (the wearer beneath the cloth), dot (a point on the body), cuff, belt and
+   (the wearer beneath the cloth), dot (a point on the body), cuff, belt, wide and
+   narrow (the ends of a tie), skin, beard, fingers, and
    mark (the thing to look at). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -27,6 +28,7 @@
   const SHOE = ['body', 'M24 70H48Q54 78 70 80Q84 82 84 90H24Z'];
 
   const HEAD = ['body', 'M34 4V34Q34 46 48 48Q62 46 62 34V4Z'];
+  const COLLAR = ['cuff', 'M18 14L30 2H66L78 14L64 30L48 14L32 30Z'];
   const SHIRT_FRONT = ['edge', 'M48 14V88M38 10L48 18L58 10'];
 
   return {
@@ -69,6 +71,19 @@
       long: [HAND, THUMB, ['cloth', 'M30 4H66V54H30Z'], ['cuff', 'M30 52H66V72H30Z'], ['mark', 'M30 72H66']],
       right: [HAND, THUMB, ['cloth', 'M30 4H66V36H30Z'], ['cuff', 'M32 34H64V54H32Z'], ['mark', 'M32 54H64']],
       short: [['body', 'M37 20H59V44H37Z'], HAND, THUMB, ['cloth', 'M30 4H66V12H30Z'], ['cuff', 'M32 10H64V28H32Z'], ['mark', 'M72 30V50M68 30H76M68 50H76']],
+    },
+    /* The four-in-hand, as the wearer sees it in a mirror. "wide" is the end
+       that does all the moving; "narrow" never moves. */
+    tie: {
+      drape: [COLLAR, ['narrow', 'M26 6H35L45 40V62L41 67L37 62V42Z'], ['wide', 'M70 6H61L52 40L49 80L57 92L65 80L60 42Z']],
+      over: [COLLAR, ['narrow', 'M26 6H35L55 42V64L51 69L47 64V46Z'], ['wide', 'M70 6H61L42 36L14 58L12 74L28 72L56 46Z'], ['mark', 'M70 58Q56 72 38 78M44 71L37 78L46 82']],
+      behind: [COLLAR, ['wide', 'M34 48L76 44L90 54L78 64L34 60Z'], ['narrow', 'M26 6H35L55 42V72L51 77L47 72V46Z'], ['wide', 'M70 6H61L42 36L30 46Q26 54 34 60L56 46Z'], ['mark', 'M22 76H70M62 70L70 76L62 82']],
+      across: [COLLAR, ['narrow', 'M44 48H54V78L49 84L44 78Z'], ['narrow', 'M26 6H35L52 36L44 44Z'], ['wide', 'M70 6H61L44 36L54 44Z'], ['wide', 'M64 36Q70 44 64 52L24 58L8 50L22 38Z'], ['mark', 'M78 68H28M36 62L28 68L36 74']],
+      up: [COLLAR, ['narrow', 'M44 50H54V80L49 86L44 80Z'], ['narrow', 'M26 6H35L50 36L42 44Z'], ['wide', 'M70 6H61L46 36L54 44Z'], ['wide', 'M42 40L36 16L48 4L60 16L56 40Z'], ['wide', 'M36 36H62L58 54H40Z'], ['mark', 'M76 60V22M69 30L76 22L83 30']],
+      down: [COLLAR, ['narrow', 'M26 6H35L48 22L41 28Z'], ['narrow', 'M70 6H61L48 22L55 28Z'], ['wide', 'M43 38H53L62 80L48 94L34 80Z'], ['wide', 'M38 20H58L54 39H42Z'], ['mark', 'M76 24V62M69 54L76 62L83 54']],
+    },
+    beard: {
+      line: [['skin', 'M18 4V30Q22 46 34 54V92H64V54Q74 46 78 30V4Z'], ['beard', 'M18 14V30Q22 46 34 54Q48 60 64 54Q74 46 78 30V14Q72 34 60 38Q48 32 36 38Q24 34 18 14Z'], ['edge', 'M41 32Q48 36 55 32M49 76Q53 80 49 84'], ['fingers', 'M96 58H42Q37 58 37 62Q37 66 42 66H96M96 66H44Q39 66 39 70Q39 74 44 74H96'], ['mark', 'M28 56H68']],
     },
   };
 });

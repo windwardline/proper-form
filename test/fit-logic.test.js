@@ -193,6 +193,14 @@ test('every answer has a picture', () => {
   }
 });
 
+test('every drawing the page asks for exists', () => {
+  const pictures = require('../fit-pictures.js');
+  const page = require('node:fs').readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
+  const asked = [...page.matchAll(/data-fit-picture="([^"]+)"/g)].map(m => m[1].split('/'));
+  assert.ok(asked.length > 0);
+  for (const [id, value] of asked) assert.ok(pictures[id] && pictures[id][value], `${id}/${value}`);
+});
+
 test('a first visit on a phone stays under 250 KB', () => {
   const fs = require('node:fs');
   const path = require('node:path');

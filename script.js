@@ -43,9 +43,9 @@ document.addEventListener('DOMContentLoaded', () => {
       target.open = true;
       target.scrollIntoView({ block: 'start' });
     }
+    return target;
   }
   window.addEventListener('hashchange', openTarget);
-  openTarget();
 
   // ==========================================
   // 3. FIT PICTURES (paths live in fit-pictures.js)
@@ -261,4 +261,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setup();
   }
+
+  // ==========================================
+  // 5. ARRIVING BY LINK (last, once everything above has its height)
+  // ==========================================
+  // The browser's own jump is lost to the smooth scroll and the late drawing.
+  const arrival = openTarget();
+  if (arrival) arrival.scrollIntoView({ block: 'start', behavior: 'instant' });
 });

@@ -129,12 +129,21 @@ html { scroll-padding-top: 4.25rem; }
 }
 .pf-fold[open] > summary::after { transform: rotate(225deg); margin-bottom: -0.25rem; }
 
+/* ── a dark tile, so a drawing reads the same in both themes ─────────── */
+.fit-tile { background: #151e2e; border-radius: 0.25rem; padding: 0.5rem; }
+.fit-tile .fit-picture { display: block; width: 100%; max-width: 9rem; height: auto; margin: 0 auto; }
+
 /* ── fit pictures: drawn on dark panels only ─────────────────────────── */
 .fit-picture { width: 4.5rem; height: 4.5rem; flex: none; margin-right: 0.875rem; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fit-body { fill: #1e293b; stroke: #64748b; }
 .fit-cloth { fill: #334155; stroke: #cbd5e1; }
 .fit-cuff { fill: #f8fafc; stroke: #cbd5e1; }
 .fit-belt { fill: #0f172a; stroke: #94a3b8; }
+.fit-wide { fill: #7d5f24; stroke: #e5cf9f; }
+.fit-narrow { fill: #475569; stroke: #cbd5e1; }
+.fit-skin { fill: #7a5640; stroke: #cbd5e1; }
+.fit-beard { fill: #1c1210; stroke: #1c1210; }
+.fit-fingers { fill: #a87a5c; stroke: #0f172a; }
 .fit-edge { stroke: #94a3b8; }
 .fit-under { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 3 4; }
 .fit-dot { fill: #f8fafc; stroke: #0f172a; stroke-width: 1; }
