@@ -83,6 +83,15 @@ html.theme-dark {
 :focus-visible { outline: 2px solid var(--pf-gold-ink); outline-offset: 2px; }
 header :focus-visible, #fit :focus-visible, footer :focus-visible { outline-color: var(--pf-gold); }
 
+/* Capped by the screen, so enlarged text leaves room for the menu button. */
+.pf-logo { font-size: min(1.5rem, 7.5vw); line-height: 2rem; white-space: nowrap; }
+@media (max-width: 767px) {
+  header h1 { font-size: min(2.25rem, 11.5vw) !important; }
+  main h2, section h2 { font-size: min(1.875rem, 15vw) !important; }
+  #fit-check { padding: min(1.25rem, 6.25vw) !important; overflow-wrap: anywhere; }
+  #fit-check h3 { font-size: min(1.5rem, 10vw) !important; line-height: 1.33 !important; }
+}
+
 /* ── keyboard skip link: visually hidden until focused ───────────────── */
 .skip-link {
   position: absolute;
@@ -134,7 +143,7 @@ html { scroll-padding-top: 4.25rem; }
 .fit-tile .fit-picture { display: block; width: 100%; max-width: 9rem; height: auto; margin: 0 auto; }
 
 /* ── fit pictures: drawn on dark panels only ─────────────────────────── */
-.fit-picture { width: 4.5rem; height: 4.5rem; flex: none; margin-right: 0.875rem; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fit-picture { width: min(4.5rem, 22.5vw); height: min(4.5rem, 22.5vw); flex: none; margin-right: 0.875rem; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fit-body { fill: #1e293b; stroke: #64748b; }
 .fit-cloth { fill: #334155; stroke: #cbd5e1; }
 .fit-cuff { fill: #f8fafc; stroke: #cbd5e1; }
@@ -149,7 +158,7 @@ html { scroll-padding-top: 4.25rem; }
 .fit-dot { fill: #f8fafc; stroke: #0f172a; stroke-width: 1; }
 .fit-mark { stroke: var(--pf-gold); stroke-width: 3; }
 .fit-plain { min-height: 3rem; padding-left: 1rem; }
-.fit-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.fit-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 .fit-strip .fit-picture { display: block; width: 100%; max-width: 8rem; height: auto; margin: 0 auto 0.25rem; }
 
 /* ── fit check ───────────────────────────────────────────────────────── */

@@ -154,12 +154,13 @@ document.addEventListener('DOMContentLoaded', () => {
           ['suit', 'A suit'],
           ['separates', 'A jacket and separate trousers'],
           ['jacket', 'A jacket only'],
-          ['trousers', 'Trousers only'],
+          ['trousers', 'Trousers (pants) only'],
           ['shirt', 'A dress shirt'],
         ]),
         radios('returnable', 'Can it go back?', [
           ['yes', "Yes, or I haven't bought it yet"],
           ['no', "No, it's mine"],
+          ['borrowed', "It's borrowed"],
         ]),
         dateLabel,
         button(PRIMARY, 'Start', () => question(0)),
@@ -206,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function result() {
-      const r = fit.assess({ ...state, returnable: state.returnable === 'yes', today: localToday() });
+      const r = fit.assess({ ...state, returnable: state.returnable === 'yes', borrowed: state.returnable === 'borrowed', today: localToday() });
       const timing = {
         past: 'That date has passed.',
         soon: r.timing && `You need it by ${r.timing.label}. Call the tailor before you go, and ask if that is possible.`,
@@ -217,6 +218,7 @@ document.addEventListener('DOMContentLoaded', () => {
       show(
         el('h3', 'font-serif-custom text-2xl md:text-3xl font-bold text-gold mb-3', r.headline),
         el('p', 'text-slate-200 leading-relaxed mb-4', r.summary),
+        r.fallback ? el('p', 'text-slate-300 leading-relaxed mb-4', r.fallback) : null,
         r.lines.length && timing ? el('p', 'text-slate-300 leading-relaxed mb-4', timing) : null,
         r.stopgap ? el('p', 'text-slate-300 leading-relaxed mb-4', r.stopgap) : null,
         r.lines.length && r.timing && r.timing.state === 'past'
@@ -225,6 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('fit-date').focus();
           }))
           : null,
+        r.caution ? el('p', 'text-slate-300 leading-relaxed mb-4', r.caution) : null,
         r.lines.length ? ticket(r) : null,
         el('div', 'flex flex-wrap', back, again),
       );
@@ -246,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return el('div', 'mb-4',
         el('div', 'bg-sand text-slate-900 rounded p-5 mb-3 text-sm md:text-base leading-relaxed whitespace-pre-line', text),
         r.cost ? el('p', 'text-sm text-slate-400 mb-3', 'The price is an estimate for the US. Ask for a quote first.') : null,
-        el('div', 'flex gap-3', copy, print),
+        el('div', 'flex flex-wrap gap-3', copy, print),
         status);
     }
 
@@ -267,7 +270,9 @@ document.addEventListener('DOMContentLoaded', () => {
       link.addEventListener('click', () => {
         state.garment = link.dataset.check;
         state.answers = {};
-        question(0);
+        // Not straight to the questions: the verdict turns on whose it is and when.
+        // Deferred, because following the link clears the focus that setup() sets.
+        setTimeout(setup);
       });
     });
 

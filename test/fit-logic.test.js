@@ -214,6 +214,62 @@ test('two doubts about one garment are both settled first', () => {
   assert.match(t, /If both answers are yes, please:\n- Shorten the jacket sleeves/);
 });
 
+test('borrowed clothes are never cut without the owner', () => {
+  const lent = (answers, rest = {}) => run(answers, { returnable: false, borrowed: true, ...rest });
+  const r = lent({ body: 'loose', length: 'long' });
+  assert.equal(r.verdict, 'ask');
+  assert.match(r.headline, /owner/);
+  assert.match(fit.ticketText(r), /borrowed/i);
+  assert.match(fit.ticketText(r), /cut nothing off/);
+  assert.equal(lent({}).verdict, 'keep');
+  assert.doesNotMatch(lent({}).headline, /keep/i);
+  assert.equal(lent({ shoulders: 'wide' }).verdict, 'replace');
+  assert.doesNotMatch(lent({ shoulders: 'wide' }).summary, /money/);
+  assert.doesNotMatch(lent({ length: 'long' }, { date: '2027-01-05' }).stopgap, /tape/);
+});
+
+test('the exchange named is the one that cures the fault', () => {
+  const said = (answers, garment) => run(answers, { garment }).summary;
+  assert.match(said({ length: 'short' }, 'trousers'), /longer inseam/);
+  assert.match(said({ waist: 'tight' }, 'trousers'), /larger waist/);
+  assert.match(said({ sleeves: 'short' }, 'jacket'), /longer jacket size/);
+  assert.match(said({ body: 'tight' }, 'jacket'), /fuller cut/);
+  assert.match(said({ waist: 'loose', length: 'short' }, 'trousers'), /longer inseam/);
+  assert.doesNotMatch(said({ waist: 'loose', length: 'short' }, 'trousers'), /larger waist|size up/);
+});
+
+test('clothes that can go back are not altered without a warning', () => {
+  assert.match(run({ length: 'long' }).caution, /take back altered clothes/);
+  assert.match(run({ body: 'loose' }).caution, /slimmer cut or a smaller size first/);
+  assert.doesNotMatch(run({ length: 'long' }).caution, /smaller size/);
+  assert.equal(run({ body: 'loose' }, { returnable: false }).caution, null);
+  assert.equal(run({}).caution, null);
+});
+
+test('open questions are not called ordinary work', () => {
+  assert.equal(run({ length: 'long' }).headline, 'Worth altering.');
+  assert.equal(run({ waist: 'unsure', length: 'long' }).headline, 'Some of it is worth altering.');
+  const apart = run({ body: 'tight', length: 'long' }, { garment: 'separates' });
+  assert.equal(apart.headline, 'Some of it is worth altering.');
+  assert.match(apart.summary, /fuller cut/);
+});
+
+test('a dead end close to the date says what to wear instead', () => {
+  const plan = (answers, date) => run(answers, { date }).fallback;
+  assert.match(plan({ shoulders: 'wide' }, '2027-01-05'), /leave the jacket off/);
+  assert.match(plan({ shoulders: 'wide' }, '2027-01-05'), /Tuesday, January 5/);
+  assert.equal(plan({ shoulders: 'wide' }, '2027-02-05'), null);
+  assert.equal(plan({ shoulders: 'wide' }, '2027-01-03'), null);
+  assert.equal(plan({ shoulders: 'wide' }, ''), null);
+  assert.equal(plan({ length: 'long' }, '2027-01-05'), null);
+  assert.match(shirt({ collar: 'tight' }, { date: '2027-01-05' }).fallback, /collared shirt/);
+});
+
+test('shirt work is weighed against a new shirt', () => {
+  assert.match(shirt({ shirtBody: 'loose' }, { returnable: false }).caution, /new shirt/);
+  assert.equal(shirt({}).caution, null);
+});
+
 test('every answer has a picture', () => {
   const pictures = require('../fit-pictures.js');
   for (const g of ['suit', 'shirt']) for (const q of fit.questionsFor(g)) for (const o of q.options) {
