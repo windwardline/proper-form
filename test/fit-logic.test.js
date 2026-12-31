@@ -63,7 +63,7 @@ test('letting cloth out is a question for the tailor and is never priced', () =>
 });
 
 test('a mix of priced and unpriced work says the total is partial', () => {
-  const r = run({ sleeves: 'long', waist: 'tight' });
+  const r = run({ sleeves: 'long', waist: 'tight' }, { garment: 'separates' });
   assert.equal(r.verdict, 'alter');
   assert.equal(r.costPartial, true);
 });
@@ -183,6 +183,35 @@ test('a date within two days offers a stopgap for long trousers only', () => {
   assert.equal(gap({ length: 'long' }, ''), null);
   assert.equal(gap({ sleeves: 'long' }, '2027-01-05'), null);
   assert.equal(gap({ shoulders: 'wide', length: 'long' }, '2027-01-05'), null);
+});
+
+test('cloth that must be let out is settled before other work on that piece is paid for', () => {
+  const trousers = (rest = {}) => run({ waist: 'tight', length: 'long' }, { garment: 'trousers', ...rest });
+  assert.equal(trousers().verdict, 'ask');
+  assert.match(trousers().summary, /return it/);
+  assert.doesNotMatch(trousers({ returnable: false }).summary, /return it/);
+  const t = fit.ticketText(trousers());
+  assert.match(t, /If there is enough cloth, please:\n- Hem the trousers/);
+  assert.ok(t.indexOf('let out') < t.indexOf('Hem the trousers'));
+});
+
+test('a doubt about one separate piece does not hold up the other', () => {
+  const t = fit.ticketText(run({ shoulders: 'unsure', sleeves: 'long', length: 'long' }, { garment: 'separates' }));
+  assert.match(t, /\nPlease:\n- Hem the trousers/);
+  assert.match(t, /If the shoulders fit, please:\n- Shorten the jacket sleeves/);
+  const suit = fit.ticketText(run({ shoulders: 'unsure', length: 'long' }));
+  assert.match(suit, /If the shoulders fit, please:\n- Hem the trousers/);
+});
+
+test('a suit is one piece: cloth needed in the trousers holds the jacket work too', () => {
+  const r = run({ waist: 'tight', sleeves: 'long' });
+  assert.equal(r.verdict, 'ask');
+  assert.match(fit.ticketText(r), /If there is enough cloth, please:\n- Shorten the jacket sleeves/);
+});
+
+test('two doubts about one garment are both settled first', () => {
+  const t = fit.ticketText(run({ shoulders: 'unsure', body: 'tight', sleeves: 'long' }));
+  assert.match(t, /If both answers are yes, please:\n- Shorten the jacket sleeves/);
 });
 
 test('every answer has a picture', () => {

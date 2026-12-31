@@ -162,6 +162,20 @@ html { scroll-padding-top: 4.25rem; }
 @media print {
   html.print-ticket body > :not(#print-root) { display: none; }
   html.print-ticket #print-root { display: block; color: #000; background: #fff; font: 16px/1.5 'Lato', sans-serif; white-space: pre-wrap; }
+
+  /* The whole page: black on white, folds open (script.js), pictures kept dark. */
+  html:not(.print-ticket) :is(nav, .skip-link, .hero-photo, #fit-check, footer, [data-check], summary svg) { display: none !important; }
+  html:not(.print-ticket) :is(body, section, details, div, summary, h2, h3, h4, p, li, strong, span, a) { color: #000 !important; background: none !important; box-shadow: none !important; }
+  html:not(.print-ticket) { color-scheme: light !important; background: #fff !important; }
+  /* Opens the folds where a browser prints without firing beforeprint. */
+  html:not(.print-ticket) details::details-content { content-visibility: visible !important; }
+  html:not(.print-ticket) summary::after { display: none !important; }
+  html:not(.print-ticket) main::before { content: 'Proper Form: proper-form.windwardline.com'; display: block; font-size: 0.875rem; color: #000; }
+  html:not(.print-ticket) section { padding: 0.5rem 0 !important; }
+  html:not(.print-ticket) :is(.fit-strip, .fit-tile) { background: #151e2e !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html:not(.print-ticket) .fit-strip * { color: #fff !important; }
+  html:not(.print-ticket) :is(details, li, .fit-tile) { break-inside: avoid; }
+  html:not(.print-ticket) :is(h2, h3, h4) { break-after: avoid; }
 }
 
 /* ── the theme lamp (Light / Dark / System; defaults to System) ──────── */

@@ -15,7 +15,7 @@ CI is html-validate, syntax checks on the four scripts, and the fit-rule tests i
 ## Laws
 
 - `tailwind.css` is generated — never hand-edit it. `tailwind.config.js` scans only `index.html` and `script.js`; a class used anywhere else is invisible to the build.
-- `fit-logic.js` holds the fit rules, prices, and ticket wording, with no DOM and no Tailwind classes; `script.js` draws them. A rule change starts with a failing test in `test/fit-logic.test.js`. An unsure or missing answer never reads as a good fit, and letting cloth out is never priced. Wrong jacket shoulders, and a wrong shirt collar, tight shirt body, or short shirt sleeves, end the matter: no work is offered.
+- `fit-logic.js` holds the fit rules, prices, and ticket wording, with no DOM and no Tailwind classes; `script.js` draws them. A rule change starts with a failing test in `test/fit-logic.test.js`. An unsure or missing answer never reads as a good fit, and letting cloth out is never priced. Work on a piece waits for any doubt that decides whether the piece is worth it (shoulders, collar, cloth to let out); a suit counts as one piece, separates as two. Wrong jacket shoulders, and a wrong shirt collar, tight shirt body, or short shirt sleeves, end the matter: no work is offered.
 - `fit-pictures.js` holds one drawing per answer, plus the tie steps and beard line, as path data; a test fails if an answer or a `data-fit-picture` on the page has none. Its classes live in `style.css`, because Tailwind does not scan it.
 - Guides and occasions are native `<details>`, readable without JavaScript. A link to one opens it.
 - The footer promises no tracking and that answers never leave the page. Adding analytics, storage, or a network call means changing that line in the same PR.

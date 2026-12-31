@@ -13,7 +13,8 @@ or return the garment, and writes a ticket to hand a tailor. It is a self-check,
 not a measurement. Answers stay in the page.
 
 The guides cover what to wear to each occasion, finding a size, tying a tie,
-grooming, and clothes care.
+preparing a new suit, ironing a shirt, grooming, and clothes care. The page prints
+as a handout with every section open.
 
 ## Structure
 

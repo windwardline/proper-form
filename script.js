@@ -47,6 +47,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   window.addEventListener('hashchange', openTarget);
 
+  // On paper a closed fold cannot be opened, so the page prints with all of them open.
+  let closedFolds = [];
+  window.addEventListener('beforeprint', () => {
+    if (document.documentElement.classList.contains('print-ticket')) return;
+    closedFolds = [...document.querySelectorAll('details:not([open])')];
+    closedFolds.forEach(fold => { fold.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    closedFolds.forEach(fold => { fold.open = false; });
+    closedFolds = [];
+  });
+
   // ==========================================
   // 3. FIT PICTURES (paths live in fit-pictures.js)
   // ==========================================

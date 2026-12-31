@@ -141,6 +141,10 @@
     shirt: ['shirt'],
   };
 
+  /* Letting cloth out may prove impossible, and a piece that cannot be made to
+     fit is not worth other work. */
+  const LET_OUT = { body: 'tight', sleeves: 'short', waist: 'tight', length: 'short' };
+
   /* Shirt faults no tailor can fix at a sensible price. A shirt has little or
      no spare cloth to let out, so the answer is another size. */
   const SHIRT_DEAD_ENDS = {
@@ -190,7 +194,15 @@
     const lines = deadEnds.length ? [] : asked
       .filter(q => !badShoulders || (garment === 'separates' && q.part === 'trousers'))
       .filter(q => answers[q.id] !== 'right')
-      .map(q => ({ id: q.id, ask: false, ...WORK[q.id][answers[q.id]] }));
+      .map(q => ({ id: q.id, part: q.part, ask: false, ...WORK[q.id][answers[q.id]] }));
+
+    /* Doubts that decide whether a piece is worth any work. A suit stands or
+       falls as one; separate pieces answer only for themselves. */
+    const reasonFor = id => (['shoulders', 'collar'].includes(id) ? id : LET_OUT[id] === answers[id] ? 'cloth' : null);
+    const doubts = lines.map(l => ({ part: l.part, reason: reasonFor(l.id) })).filter(d => d.reason);
+    for (const l of lines) {
+      l.waitsOn = l.ask ? [] : [...new Set(doubts.filter(d => garment === 'suit' || d.part === l.part).map(d => d.reason))];
+    }
 
     const priced = lines.filter(l => !l.ask);
     const cost = priced.length
@@ -242,6 +254,10 @@
           ? 'You were not certain about everything, and that is fine. A tailor can tell you in a minute.'
           : `Making clothes bigger depends on the spare cloth inside the seams. A tailor can check.${returnable ? ' If there is not enough, return it and go up a size.' : ''}` };
     }
+    if (priced.some(l => l.waitsOn.length)) {
+      return { ...result, verdict: 'ask', headline: 'Ask before you pay.',
+        summary: `Making clothes bigger depends on the spare cloth inside the seams. Have a tailor check that first. If there is not enough, ${returnable ? 'return it and go up a size' : 'other work on that piece is not worth paying for'}.` };
+    }
     return { ...result, verdict: 'alter', headline: 'Worth altering.',
       summary: 'This is ordinary work for a tailor. Take the ticket below with you.' };
   }
@@ -251,15 +267,22 @@
     return `$${result.cost.low} to $${result.cost.high}${result.costPartial ? ', plus anything the tailor finds' : ''}`;
   }
 
+  const CONDITIONS = {
+    shoulders: 'If the shoulders fit, please:',
+    collar: 'If the collar fits, please:',
+    cloth: 'If there is enough cloth, please:',
+  };
+
   function ticketText(result) {
     const out = ["TAILOR'S TICKET", ''];
     const work = result.lines.filter(l => !l.ask);
     const asks = result.lines.filter(l => l.ask);
-    const first = asks.some(l => l.id === 'shoulders') ? 'If the shoulders fit, please:'
-      : asks.some(l => l.id === 'collar') ? 'If the collar fits, please:' : null;
-    const workBlock = work.length ? [first || 'Please:', ...work.map(l => `- ${l.text}`), ''] : [];
-    const askBlock = asks.length ? ['Please tell me:', ...asks.map(l => `- ${l.text}`), ''] : [];
-    out.push(...(first ? [...askBlock, ...workBlock] : [...workBlock, ...askBlock]));
+    const listOf = (title, items) => (items.length ? [title, ...items.map(l => `- ${l.text}`), ''] : []);
+    const waiting = work.filter(l => l.waitsOn.length);
+    out.push(...listOf('Please:', work.filter(l => !l.waitsOn.length)), ...listOf('Please tell me:', asks));
+    for (const key of new Set(waiting.map(l => l.waitsOn.join()))) {
+      out.push(...listOf(CONDITIONS[key] || 'If both answers are yes, please:', waiting.filter(l => l.waitsOn.join() === key)));
+    }
     if (result.timing && result.timing.state !== 'past') out.push(`Needed by: ${result.timing.label}`);
     if (result.cost) out.push(`Typical price: ${costText(result)}`);
     out.push('I checked this myself at a mirror. Please check the fit on me before you cut anything.');
