@@ -2,7 +2,7 @@
    Data only: script.js builds the SVG. Each picture is a list of [kind, path] in a 96 x 96 box. Kinds:
    body (the wearer), cloth (the garment), edge (an inner seam or fold), under
    (the wearer beneath the cloth), dot (a point on the body), cuff, belt, wide and
-   narrow (the ends of a tie), skin, beard, fingers, and
+   narrow (the ends of a tie), beard, fingers, and
    mark (the thing to look at). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -83,7 +83,13 @@
       down: [COLLAR, ['narrow', 'M26 6H35L48 22L41 28Z'], ['narrow', 'M70 6H61L48 22L55 28Z'], ['wide', 'M43 38H53L62 80L48 94L34 80Z'], ['wide', 'M38 20H58L54 39H42Z'], ['mark', 'M76 24V62M69 54L76 62L83 54']],
     },
     beard: {
-      line: [['skin', 'M18 4V30Q22 46 34 54V92H64V54Q74 46 78 30V4Z'], ['beard', 'M18 14V30Q22 46 34 54Q48 60 64 54Q74 46 78 30V14Q72 34 60 38Q48 32 36 38Q24 34 18 14Z'], ['edge', 'M41 32Q48 36 55 32M49 76Q53 80 49 84'], ['fingers', 'M96 58H42Q37 58 37 62Q37 66 42 66H96M96 66H44Q39 66 39 70Q39 74 44 74H96'], ['mark', 'M28 56H68']],
+line: [
+        ['body', 'M10 4V92H48Q49 84 51 80Q57 76 51 71Q49 64 50 56L72 53Q82 51 81 42L79 37L83 33L80 29L83 25L80 21L89 18L82 4Z'],
+        ['edge', 'M26 14Q34 10 34 20Q33 28 27 28M27 28L30 34'],
+        ['beard', 'M34 12H42Q43 28 56 28L79 24L81 29L78 31L81 34L79 38L81 43Q82 51 72 53L50 56L36 48Q32 40 34 12Z'],
+        ['fingers', 'M95 58H58Q53 58 53 62Q53 66 58 66H95M95 67H58Q53 67 53 71Q53 75 58 75H95'],
+        ['mark', 'M34 48L52 57H66'],
+      ],
     },
   };
 });
