@@ -446,3 +446,36 @@ test('clothes not bought yet are not to be returned', () => {
     assert.doesNotMatch(r.headline + r.summary, /\b[Rr]eturn\b/);
   }
 });
+
+test('a change of shoulder size never makes another fault worse unsaid', () => {
+  const said = (answers, garment = 'suit') => run(answers, { garment }).summary;
+  assert.match(said({ shoulders: 'wide', sleeves: 'short' }, 'jacket'), /a size down in a longer length\./);
+  assert.match(said({ shoulders: 'narrow', sleeves: 'long' }), /a size up in a shorter length\./);
+  assert.match(said({ shoulders: 'wide', body: 'tight', sleeves: 'short' }), /a size down in a fuller cut and a longer length\./);
+  assert.match(said({ shoulders: 'wide', waist: 'tight' }), /trousers will come smaller too.*separately/);
+  assert.match(said({ shoulders: 'narrow', waist: 'loose' }), /trousers will come larger too.*separately/);
+  assert.doesNotMatch(said({ shoulders: 'wide', waist: 'loose' }), /separately/);
+  assert.doesNotMatch(said({ shoulders: 'wide', waist: 'tight' }, 'separates'), /come smaller/);
+});
+
+test('buying the pieces apart is only raised beside the sizes that call for it', () => {
+  for (const shoulders of ['wide', 'narrow', 'unsure']) {
+    for (const answers of [{ body: 'loose', waist: 'tight' }, { body: 'tight', waist: 'loose' }]) {
+      assert.doesNotMatch(run({ shoulders, ...answers }).caution || '', /^ |Few suits/);
+    }
+  }
+});
+
+test('a shirt whose only fault is the collar can still be worn open', () => {
+  for (const collar of ['tight', 'loose']) {
+    assert.match(shirt({ collar }, { returnable: false }).summary, /Without a tie, you can wear it with the top button open/);
+    assert.match(shirt({ collar }, { returnable: false, borrowed: true }).summary, /top button open/);
+  }
+  assert.doesNotMatch(shirt({ collar: 'tight', shirtBody: 'tight' }, { returnable: false }).summary, /top button/);
+});
+
+test('clothes he owns that cannot be let out lead somewhere', () => {
+  const mine = { garment: 'trousers', returnable: false };
+  assert.match(run({ waist: 'tight' }, mine).summary, /If there is not enough, look for a larger waist\./);
+  assert.match(run({ waist: 'tight', length: 'long' }, mine).summary, /Look for a larger waist instead\./);
+});

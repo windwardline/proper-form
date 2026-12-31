@@ -237,11 +237,12 @@
       .map(l => (SWAPS[l.id] || {})[answers[l.id]])
       .filter(Boolean))];
     const mixedSuit = garment === 'suit' && ((answers.body === 'tight' && answers.waist === 'loose') || (answers.body === 'loose' && answers.waist === 'tight'));
-    const swap = !returnable ? '' : (garment === 'separates' ? PARTS.separates : [null])
+    const swaps = !returnable ? '' : (garment === 'separates' ? PARTS.separates : [null])
       .map(part => [part, part ? swapsFor(part) : [...new Set(PARTS[garment].reduce((all, p) => all.concat(swapsFor(p)), []))]])
       .filter(([, items]) => items.length)
       .map(([part, items]) => (part ? `For the ${part}, try ${listed(items)} first.` : `Try ${listed(items)} first.`))
-      .join(' ') + (mixedSuit ? ' Few suits are sold that way, so you may have to buy the jacket and trousers separately.' : '');
+      .join(' ');
+    const swap = swaps && mixedSuit ? `${swaps} Few suits are sold that way, so you may have to buy the jacket and trousers separately.` : swaps;
     /* The swap is the headline, unless something about the shoulders outranks it. */
     const swapLeads = Boolean(swap) && !badShoulders && answers.shoulders !== 'unsure';
 
@@ -297,7 +298,8 @@
     }
     if (deadEnds.length) {
       const faults = deadEnds.map(d => d[0]).join(' ');
-      const next = `Look for ${listed(deadEnds.map(d => d[1]))}.`;
+      const collarOnly = !returnable && deadEnds.length === 1 && ['tight', 'loose'].includes(answers.collar);
+      const next = `Look for ${listed(deadEnds.map(d => d[1]))}.${collarOnly ? ' Without a tie, you can wear it with the top button open.' : ''}`;
       if (borrowed) return { ...result, verdict: 'replace', headline: 'Look for a different shirt.', summary: `${faults} A tailor cannot fix that at a sensible price. ${next}` };
       return returnable
         ? { ...result, verdict: 'return', headline: 'Do not keep this shirt.', summary: `${faults} A tailor cannot fix that at a sensible price. ${next}` }
@@ -307,11 +309,17 @@
     const trousersToo = badShoulders && lines.length ? ' The trousers are a separate matter. The ticket is for them.' : '';
 
     if (badShoulders && returnable) {
-      const otherSize = answers.shoulders === 'wide'
-        ? `a size down${answers.body === 'tight' ? ' in a fuller cut' : ''}`
-        : `a size up${answers.body === 'loose' ? ' in a slimmer cut' : ''}`;
+      /* The new size moves every other measurement too, so say which must not follow. */
+      const wide = answers.shoulders === 'wide';
+      const but = [
+        answers.body === (wide ? 'tight' : 'loose') && (wide ? 'a fuller cut' : 'a slimmer cut'),
+        answers.sleeves === (wide ? 'short' : 'long') && (wide ? 'a longer length' : 'a shorter length'),
+      ].filter(Boolean);
+      const otherSize = `a size ${wide ? 'down' : 'up'}${but.length ? ` in ${listed(but)}` : ''}`;
+      const apart = garment === 'suit' && answers.waist === (wide ? 'tight' : 'loose')
+        ? ` The trousers will come ${wide ? 'smaller' : 'larger'} too, so you may have to buy the jacket and trousers separately.` : '';
       return { ...result, verdict: 'return', headline: `Do not keep this ${thing}.`,
-        summary: `The shoulders are too ${answers.shoulders}. That is the one part a tailor cannot fix at a sensible price. Try ${otherSize}.${trousersToo}` };
+        summary: `The shoulders are too ${answers.shoulders}. That is the one part a tailor cannot fix at a sensible price. Try ${otherSize}.${apart}${trousersToo}` };
     }
     if (badShoulders && borrowed) {
       return { ...result, verdict: 'replace', headline: `Look for a different ${thing}.`,
@@ -331,6 +339,7 @@
       return { ...result, verdict: 'ask', headline: 'Ask the owner first.',
         summary: `It is not yours to change. If the owner agrees, ask the tailor for work that can be undone.${letOut.length ? ' If there is no cloth to let out, see if you can borrow another.' : ''}` };
     }
+    const bigger = listed(letOut.map(l => SWAPS[l.id][answers[l.id]]));
     if (hasJacket && answers.shoulders === 'unsure') {
       return { ...result, verdict: 'ask', headline: 'Ask before you pay.',
         summary: 'Have a tailor look at the shoulders first. If they are wrong, no other work on the jacket is worth paying for.' };
@@ -347,7 +356,7 @@
       return { ...result, verdict: 'ask', headline: 'Ask a tailor to look.',
         summary: lines.every(l => answers[l.id] === 'unsure')
           ? 'You were not certain about everything, and that is fine. A tailor can tell you in a minute.'
-          : 'Making clothes bigger depends on the spare cloth inside the seams. A tailor can check.' };
+          : 'Making clothes bigger depends on the spare cloth inside the seams. A tailor can check.' + (bigger && ` If there is not enough, look for ${bigger}.`) };
     }
     if (newShirtFirst) {
       return { ...result, verdict: 'alter', headline: 'Price a new one first.',
@@ -355,7 +364,7 @@
     }
     if (priced.some(l => l.waitsOn.length)) {
       return { ...result, verdict: 'ask', headline: swapLeads ? SWAP_FIRST : 'Ask before you pay.',
-        summary: `${swapLeads ? `${swap} If you cannot find one, ask a tailor. ` : ''}Making clothes bigger depends on the spare cloth inside the seams. Have a tailor check that first. If there is not enough, ${returnable ? `do not keep ${garment === 'separates' ? 'that piece' : 'it'}` : 'other work on that piece is not worth paying for'}.` };
+        summary: `${swapLeads ? `${swap} If you cannot find one, ask a tailor. ` : ''}Making clothes bigger depends on the spare cloth inside the seams. Have a tailor check that first. If there is not enough, ${returnable ? `do not keep ${garment === 'separates' ? 'that piece' : 'it'}` : `other work on that piece is not worth paying for. Look for ${bigger} instead`}.` };
     }
     if (priced.length < lines.length) {
       return { ...result, verdict: 'alter', headline: swapLeads ? SWAP_FIRST : 'Some of it is worth altering.',
