@@ -190,8 +190,8 @@ test('a date within two days offers a stopgap for long trousers only', () => {
 test('cloth that must be let out is settled before other work on that piece is paid for', () => {
   const trousers = (rest = {}) => run({ waist: 'tight', length: 'long' }, { garment: 'trousers', ...rest });
   assert.equal(trousers().verdict, 'ask');
-  assert.match(trousers().summary, /return it/);
-  assert.doesNotMatch(trousers({ returnable: false }).summary, /return it/);
+  assert.match(trousers().summary, /do not keep it/);
+  assert.doesNotMatch(trousers({ returnable: false }).summary, /do not keep it/);
   const t = fit.ticketText(trousers());
   assert.match(t, /If there is enough cloth, please:\n- Hem the trousers/);
   assert.ok(t.indexOf('let out') < t.indexOf('Hem the trousers'));
@@ -268,7 +268,13 @@ test('a dead end close to the date says what to wear instead', () => {
 });
 
 test('shirt work is weighed against a new shirt', () => {
-  assert.match(shirt({ shirtBody: 'loose' }, { returnable: false }).caution, /new shirt/);
+  for (const answers of [{ shirtBody: 'loose' }, { shirtBody: 'unsure', shirtSleeves: 'long' }]) {
+    const r = shirt(answers, { returnable: false });
+    assert.equal(r.headline, 'Price a new one first.');
+    assert.match(r.summary, /^A new shirt in your size may cost less/);
+    assert.equal(r.caution, null);
+  }
+  assert.match(shirt({ collar: 'unsure', shirtBody: 'loose' }, { returnable: false }).caution, /new shirt/);
   assert.equal(shirt({}).caution, null);
 });
 
@@ -368,8 +374,8 @@ test('the jacket sleeve is judged by the wrist, not by the shirt under it', () =
 
 test('trousers far too big are not simply sent to a tailor', () => {
   const mine = { returnable: false };
-  assert.match(run({ waist: 'loose' }, { garment: 'trousers', ...mine }).caution, /two inches.*smaller pair/);
-  assert.match(run({ waist: 'loose' }, mine).caution, /two inches/);
+  assert.match(run({ waist: 'loose' }, { garment: 'trousers', ...mine }).caution, /more than an inch.*smaller pair/);
+  assert.match(run({ waist: 'loose' }, mine).caution, /more than an inch/);
   assert.doesNotMatch(run({ waist: 'loose' }, mine).caution, /smaller pair/); // a suit has no smaller pair
   assert.equal(run({ length: 'long' }, mine).caution, null);
 });
@@ -410,4 +416,33 @@ test('the stylesheet and the drawn interface avoid what iOS 12 cannot lay out', 
   const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   assert.doesNotMatch(read('style.css'), /:is\(|:where\(|\binset:|aspect-ratio:/);
   for (const file of ['index.html', 'script.js']) assert.doesNotMatch(read(file), /['"][^'"]*\bflex\b[^'"]*\bgap-/, file);
+});
+
+test('no one pays to alter a borrowed shirt', () => {
+  const r = shirt({ shirtBody: 'loose', shirtSleeves: 'long' }, { returnable: false, borrowed: true });
+  assert.equal(r.headline, 'Look for a different shirt.');
+  assert.deepEqual(r.lines, []);
+  assert.equal(r.cost, null);
+  assert.match(r.summary, /a slimmer cut and a shorter sleeve length/);
+});
+
+test('a jacket or suit that needs a lot of work is weighed against another', () => {
+  const mine = { returnable: false };
+  assert.match(run({ body: 'loose', sleeves: 'long', length: 'long' }, mine).caution, /another suit that fits/);
+  assert.match(run({ body: 'loose', sleeves: 'long' }, { garment: 'jacket', ...mine }).caution, /another jacket that fits/);
+  assert.equal(run({ sleeves: 'long', length: 'long' }, mine).caution, null);
+});
+
+test('a suit sold as a set is not hunted for in two sizes', () => {
+  for (const answers of [{ body: 'tight', waist: 'loose' }, { body: 'loose', waist: 'tight' }]) {
+    assert.match(run(answers).summary, /buy the jacket and trousers separately/);
+    assert.doesNotMatch(run(answers, { garment: 'separates' }).summary, /separately/);
+  }
+  assert.doesNotMatch(run({ body: 'loose', waist: 'loose' }).summary, /separately/);
+});
+
+test('clothes not bought yet are not to be returned', () => {
+  for (const r of [run({ shoulders: 'wide' }), shirt({ collar: 'tight' }), run({ body: 'tight', length: 'long' })]) {
+    assert.doesNotMatch(r.headline + r.summary, /\b[Rr]eturn\b/);
+  }
 });

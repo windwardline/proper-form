@@ -32,9 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleMenu();
       btn.focus();
     });
-    document.addEventListener('click', e => {
+    // iPhones send no click for a tap on plain background, so listen for the touch too.
+    ['click', 'touchstart'].forEach(type => document.addEventListener(type, e => {
       if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) toggleMenu();
-    });
+    }, { passive: true }));
   }
 
   // ==========================================
