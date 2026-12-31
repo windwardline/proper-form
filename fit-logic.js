@@ -251,7 +251,8 @@
     const caution = [];
     if (swap && !swapLeads) caution.push(swap);
     if (priced.length && returnable) caution.push(`Be sure you are keeping ${garment === 'separates' ? 'a piece before any work is done on it' : 'it before any work is done'}. Many stores will not take back altered clothes.`);
-    if (!returnable && !borrowed && priced.some(l => l.id === 'waist')) {
+    if (priced.some(l => l.id === 'sleeves')) caution.push('If the jacket cuffs have working buttonholes, ask the price first. It can cost much more.');
+    if (priced.some(l => l.id === 'waist')) {
       caution.push(garment === 'suit'
         ? 'If the fold you pinch at the back of the waist sticks out more than an inch, that may be too much to take in. Ask first.'
         : 'If the fold you pinch at the back of the waist sticks out more than an inch, look for a smaller pair instead. Taking in that much looks wrong.');
@@ -284,12 +285,15 @@
     /* Judged on the answers, not the ticket: a man told to leave a bad jacket
        off is still wearing the trousers. */
     const stopgap = [];
+    if (soon && hasJacket && !badShoulders && answers.body !== 'tight' && (answers.body === 'loose' || answers.sleeves === 'long')) stopgap.push('The jacket will pass for a day as it is.');
+    if (soon && !deadEnds.length && answers.shirtBody === 'loose') stopgap.push(borrowed ? 'If you have no other, tuck this one in tight, and it will do for the day.' : 'Tuck the shirt in tight, and it will do for the day.');
+    if (soon && !deadEnds.length && answers.shirtSleeves === 'long') stopgap.push('Button the shirt cuffs, and they will hold the sleeves at your wrists.');
     if (soon && worn && answers.waist === 'loose') stopgap.push('A belt will hold the trousers up for the day.');
-    if (soon && worn && timing.days <= 2 && answers.length === 'long' && answers.waist !== 'tight') {
-      const pins = 'safety pins on the inside of the hem will hold the length for the day.';
+    if (soon && worn && answers.length === 'long' && answers.waist !== 'tight') {
+      const pins = 'pins on the inside of the hem will hold the length for the day.';
       stopgap.push(returnable || borrowed
-        ? `If no tailor can do it in time, ${pins}`
-        : `If no tailor can do it in time, iron-on hem tape will hold the length for the day. Try it on a hidden spot first. With no iron, ${pins}`);
+        ? `Safety ${pins}`
+        : `Iron-on hem tape will hold the length for the day. Try it on a hidden spot first. With no iron, safety ${pins}`);
     }
 
     const result = {
