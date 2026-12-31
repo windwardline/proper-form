@@ -4,13 +4,11 @@ Live: **[proper-form.windwardline.com](https://proper-form.windwardline.com)**
 
 ![Proper Form's hero: Master the Details. Elevate Your Presence.](assets/readme-hero.png)
 
-A judgment-free guide to menswear fit, seasonal fabric, and grooming for men
-who were never taught the basics — written for first-job interviews, reentry
-after incarceration, and summer weddings alike. The design follows editorial
-convention (asymmetric spreads, drop caps, Playfair Display) rather than SaaS
-card layouts.
+A judgment-free guide for a man with a date coming up and nobody to ask: a job
+interview, the first week home after incarceration, court, a wedding, a funeral.
 
-The fit check asks up to five questions at a mirror, says whether to keep, alter,
+The fit check covers suits, jackets, trousers, and dress shirts. It asks up to five
+questions at a mirror, with a drawing for each answer, says whether to keep, alter,
 or return the garment, and writes a ticket to hand a tailor. It is a self-check,
 not a measurement. Answers stay in the page.
 
@@ -23,7 +21,8 @@ tailwind.css        compiled utilities — generated, do not edit by hand
 tailwind.config.js  theme tokens (slate scale, sand, gold) and content paths
 theme.js            lamp state (light / dark / system), runs blocking in head
 fit-logic.js        fit check rules, typical prices, ticket text (no DOM)
-script.js           fit check interface, accordion, reveals, video control
+fit-pictures.js     line drawings for the fit check, as path data (no DOM)
+script.js           menu, fit check interface, drawings, video control
 test/               tests for the fit rules (node --test test/fit-logic.test.js)
 assets/             grooming tutorial video, poster frame, hero photo, fonts
 ```

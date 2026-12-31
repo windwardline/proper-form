@@ -34,53 +34,43 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================
-  // 2. ACCORDION LOGIC (Emergency Toolkit)
+  // 2. FOLDS (native <details>; a link to one opens it)
   // ==========================================
-  const accordionBtns = document.querySelectorAll('.accordion-btn');
+  function openTarget() {
+    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.matches('details')) {
+      target.open = true;
+      target.scrollIntoView({ block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', openTarget);
+  openTarget();
 
-  accordionBtns.forEach(btn => {
-    btn.addEventListener('click', function() {
-      const content = this.nextElementSibling;
-      const isExpanded = content.classList.contains('expanded');
-      const icon = this.querySelector('svg');
+  // ==========================================
+  // 3. FIT PICTURES (paths live in fit-pictures.js)
+  // ==========================================
+  const pictures = window.ProperFitPictures;
 
-      // Close all active accordions first for clean UX
-      document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('expanded'));
-      document.querySelectorAll('.accordion-btn').forEach(b => {
-        b.setAttribute('aria-expanded', 'false');
-        b.querySelector('svg').style.transform = 'rotate(0deg)';
-      });
-
-      // If it wasn't already open, open the clicked one
-      if (!isExpanded) {
-        this.setAttribute('aria-expanded', 'true');
-        content.classList.add('expanded');
-        icon.style.transform = 'rotate(180deg)';
-      }
+  function picture(id, value) {
+    const shapes = pictures && pictures[id] && pictures[id][value];
+    if (!shapes) return null;
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 96 96');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', 'fit-picture');
+    shapes.forEach(([kind, d]) => {
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('class', `fit-${kind}`);
+      path.setAttribute('d', d);
+      svg.append(path);
     });
-  });
+    return svg;
+  }
 
-  // ==========================================
-  // 3. INTERSECTION OBSERVER (Scroll Animations)
-  // ==========================================
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px',
-    threshold: 0.15
-  };
-
-  const observer = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  const sections = document.querySelectorAll('.fade-in-section');
-  sections.forEach(section => {
-    observer.observe(section);
+  document.querySelectorAll('[data-fit-picture]').forEach(slot => {
+    const drawing = picture(...slot.dataset.fitPicture.split('/'));
+    if (drawing) slot.prepend(drawing);
   });
 
   // ==========================================
@@ -137,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (show.ready) {
         heading.focus({ preventScroll: true });
         const top = root.getBoundingClientRect().top;
-        if (top < 88 || top > window.innerHeight / 2) root.scrollIntoView({ block: 'start' });
+        if (top < 68 || top > window.innerHeight / 2) root.scrollIntoView({ block: 'start' });
       }
       show.ready = true;
     }
@@ -173,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ['separates', 'A jacket and separate trousers'],
           ['jacket', 'A jacket only'],
           ['trousers', 'Trousers only'],
+          ['shirt', 'A dress shirt'],
         ]),
         radios('returnable', 'Can it go back?', [
           ['yes', "Yes, or I haven't bought it yet"],
@@ -192,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
       q.options.forEach(option => {
         const chosen = state.answers[q.id] === option.value;
         const b = button(
-          `block w-full text-left px-4 py-3 rounded border text-sm md:text-base text-slate-200 hover:border-gold transition-colors ${chosen ? 'border-gold bg-slate-800' : 'border-slate-700'}`,
+          `flex items-center w-full text-left px-3 py-2 rounded border text-sm md:text-base text-slate-200 hover:border-gold transition-colors ${chosen ? 'border-gold bg-slate-800' : 'border-slate-700'}`,
           option.label,
           () => {
             state.answers[q.id] = option.value;
@@ -200,6 +191,9 @@ document.addEventListener('DOMContentLoaded', () => {
             else result();
           },
         );
+        const drawing = picture(q.id, option.value);
+        if (drawing) b.prepend(drawing);
+        else b.classList.add('fit-plain');
         b.setAttribute('aria-pressed', String(chosen));
         options.append(b);
       });
@@ -232,6 +226,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el('h3', 'font-serif-custom text-2xl md:text-3xl font-bold text-gold mb-3', r.headline),
         el('p', 'text-slate-200 leading-relaxed mb-4', r.summary),
         r.lines.length && timing ? el('p', 'text-slate-300 leading-relaxed mb-4', timing) : null,
+        r.stopgap ? el('p', 'text-slate-300 leading-relaxed mb-4', r.stopgap) : null,
         r.lines.length && r.timing && r.timing.state === 'past'
           ? el('div', 'mb-4', button('px-4 py-3 border border-slate-400 text-sm text-slate-200 font-bold rounded hover:border-white transition-colors', 'Change the date', () => {
             setup();
@@ -274,6 +269,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }, { once: true });
       window.print();
     }
+
+    // Links elsewhere on the page can start the check on a given garment.
+    document.querySelectorAll('[data-check]').forEach(link => {
+      link.addEventListener('click', () => {
+        state.garment = link.dataset.check;
+        state.answers = {};
+        question(0);
+      });
+    });
 
     setup();
   }
