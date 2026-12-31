@@ -26,10 +26,11 @@
   --pf-ink-body: #1e293b;          /* default body */
   --pf-ink-read: #334155;          /* long-form paragraphs */
   --pf-ink-muted: #475569;         /* secondary text, nav links */
-  --pf-ink-faint: #64748b;         /* captions, ledes, the lamp */
+  --pf-ink-faint: #5b6b82;         /* captions, ledes, the lamp */
   --pf-cta-bg: #0f172a;            /* solid ink buttons */
   --pf-cta-ink: #ffffff;
   --pf-gold: #c5a059;
+  --pf-gold-ink: #7d5f24;          /* gold as text: deep enough to read on light */
   --pf-shadow-nav: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 }
 
@@ -48,6 +49,7 @@ html.theme-dark {
   --pf-ink-muted: #aab7c9;
   --pf-ink-faint: #94a3b8;
   --pf-cta-bg: #1e293b;            /* lifts off the raised nav it sits in */
+  --pf-gold-ink: #c5a059;
   --pf-shadow-nav: 0 1px 2px 0 rgb(0 0 0 / 0.5);
 }
 
@@ -74,6 +76,14 @@ html.theme-dark {
 
 .pf-hover-ink:hover  { color: var(--pf-ink); }
 .pf-hover-wash:hover { background-color: var(--pf-wash); }
+.pf-gold-ink         { color: var(--pf-gold-ink); }
+.pf-hover-gold:hover { color: var(--pf-gold-ink); }
+.pf-cta-hover:hover  { background-color: var(--pf-gold); color: #0f172a; }
+.pf-link { color: var(--pf-gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── keyboard focus: deep gold on flipping surfaces, gold on dark panels ─ */
+:focus-visible { outline: 2px solid var(--pf-gold-ink); outline-offset: 2px; }
+header :focus-visible, #fit :focus-visible, footer :focus-visible, #video-toggle:focus-visible { outline-color: var(--pf-gold); }
 
 /* ── keyboard skip link: visually hidden until focused ───────────────── */
 .skip-link {
@@ -102,7 +112,7 @@ html.theme-dark {
 
 /* ── anchor offset: keeps the sticky nav off section titles ──────────── */
 html {
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
 }
 
 /* ── scrollbar, on the palette ───────────────────────────────────────── */
@@ -128,16 +138,38 @@ html.js .fade-in-section.is-visible {
 
 /* ── accordion transition (fit diagnostic) ───────────────────────────── */
 .accordion-content {
-  transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, padding 0.3s ease-in-out;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+/* closed panels are visibility:hidden so screen readers skip them too;
+   without JavaScript every panel stays open */
+html.js .accordion-content {
+  transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, padding 0.3s ease-in-out, visibility 0.3s;
   max-height: 0;
   opacity: 0;
+  visibility: hidden;
   overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0;
 }
-.accordion-content.expanded {
-  max-height: 600px;
+html.js .accordion-content.expanded {
+  max-height: 60rem;
   opacity: 1;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
+  visibility: visible;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+/* ── fit check ───────────────────────────────────────────────────────── */
+.fit-option:has(input:checked) { border-color: var(--pf-gold); background-color: #1e293b; }
+.fit-option:has(input:focus-visible) { outline: 2px solid var(--pf-gold); outline-offset: 2px; }
+#fit-check h3:focus { outline: none; } /* focused by script to announce the step */
+#fit-check input[type="date"] { color-scheme: dark; }
+#fit-check input[type="radio"] { accent-color: var(--pf-gold); }
+#print-root { display: none; }
+@media print {
+  html.print-ticket body > :not(#print-root) { display: none; }
+  html.print-ticket #print-root { display: block; color: #000; background: #fff; font: 16px/1.5 'Lato', sans-serif; white-space: pre-wrap; }
 }
 
 /* ── editorial drop cap ──────────────────────────────────────────────── */
@@ -159,10 +191,10 @@ html.js .fade-in-section.is-visible {
   text-transform: uppercase; background: none; border: 0; cursor: pointer;
   color: var(--pf-ink-faint); padding: 8px 7px;
 }
-.pf-lamp button:hover { color: var(--pf-gold); }
-.pf-lamp button:focus-visible { outline: 2px solid var(--pf-gold); outline-offset: 2px; }
-.pf-lamp button[aria-pressed="true"] { color: var(--pf-gold); }
-@media (max-width: 480px) { .pf-lamp { margin-left: 8px; } .pf-lamp button { padding: 8px 4px; } }
+.pf-lamp button:hover,
+.pf-lamp button[aria-pressed="true"] { color: var(--pf-gold-ink); }
+.pf-lamp--sheet { margin-left: 0; justify-content: center; }
+.pf-lamp--sheet button { min-width: 64px; min-height: 44px; font-size: 12px; }
 
 /* theme flips are instant: suspend transitions for one beat while switching */
 html.theme-snap * { transition: none !important; }
@@ -171,7 +203,7 @@ html.theme-snap * { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade-in-section,
-  .accordion-content {
+  html.js .accordion-content {
     transition: none;
   }
   html.js .fade-in-section {
