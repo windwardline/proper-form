@@ -112,6 +112,7 @@ header :focus-visible, #fit :focus-visible, footer :focus-visible { outline-colo
   background-image: url('assets/hero-tailoring-small.webp');
   background-position: center 20%;
 }
+.hero-photo > .absolute { top: 0; right: 0; bottom: 0; left: 0; } /* `inset` needs Safari 14.1 */
 @media (min-width: 768px) { .hero-photo { background-image: url('assets/hero-tailoring.webp'); } }
 
 /* ── base typography classes ─────────────────────────────────────────── */

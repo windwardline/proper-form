@@ -115,7 +115,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // announces it. The first draw leaves focus alone.
     function show(heading, ...children) {
       heading.tabIndex = -1;
-      root.replaceChildren(heading, ...children.filter(Boolean));
+      root.textContent = '';
+      root.append(heading, ...children.filter(Boolean));
       if (show.ready) {
         heading.focus({ preventScroll: true });
         const top = root.getBoundingClientRect().top;
@@ -254,6 +255,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function printTicket(text) {
+      const old = document.getElementById('print-root');
+      if (old) old.remove(); // afterprint never fires on older iPhones
       const sheet = el('div', '', text);
       sheet.id = 'print-root';
       document.body.append(sheet);
