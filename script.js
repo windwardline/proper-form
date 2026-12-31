@@ -37,7 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. FOLDS (native <details>; a link to one opens it)
   // ==========================================
   function openTarget() {
-    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    // Not decoded: ids here are plain ASCII, and decoding a mangled link throws.
+    const target = document.getElementById(location.hash.slice(1));
     if (target && target.matches('details')) {
       target.open = true;
       target.scrollIntoView({ block: 'start' });
