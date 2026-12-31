@@ -10,7 +10,10 @@
   /* Typical US prices, low and high, gathered December 2026 from published
      tailor and chain price lists. Letting cloth out is not priced: it depends
      on how much spare fabric is inside the seam. */
-  const COSTS = { body: [35, 65], sleeves: [35, 75], waist: [25, 55], length: [15, 35] };
+  const COSTS = {
+    body: [35, 65], sleeves: [35, 75], waist: [25, 55], length: [15, 35],
+    shirtBody: [20, 40], shirtSleeves: [20, 45],
+  };
 
   const UNSURE = { value: 'unsure', label: "I can't tell" };
 
@@ -65,6 +68,36 @@
         UNSURE,
       ],
     },
+    {
+      id: 'collar', part: 'shirt', title: 'The collar',
+      ask: 'Fasten the top button. How many fingers slide in between the collar and your neck?',
+      options: [
+        { value: 'tight', label: 'One at most, or it will not close' },
+        { value: 'right', label: 'Two, comfortably' },
+        { value: 'loose', label: 'Three or more' },
+        UNSURE,
+      ],
+    },
+    {
+      id: 'shirtBody', part: 'shirt', title: 'The shirt body',
+      ask: 'Tuck the shirt in and sit down. What does it do?',
+      options: [
+        { value: 'loose', label: 'It billows over my waistband' },
+        { value: 'right', label: 'It stays flat and stays tucked' },
+        { value: 'tight', label: 'It pulls open between the buttons' },
+        UNSURE,
+      ],
+    },
+    {
+      id: 'shirtSleeves', part: 'shirt', title: 'The shirt sleeves',
+      ask: 'Fasten the cuffs and let your arms hang. Where does the cuff end?',
+      options: [
+        { value: 'long', label: 'Over my hand' },
+        { value: 'right', label: 'Where my wrist meets my hand' },
+        { value: 'short', label: 'Above my wrist bone' },
+        UNSURE,
+      ],
+    },
   ];
 
   const WORK = {
@@ -89,6 +122,15 @@
       short: { ask: true, text: 'Can the trousers be let down?' },
       unsure: { ask: true, text: 'Is the trouser length right?' },
     },
+    collar: { unsure: { ask: true, text: 'Does the shirt collar fit me?' } },
+    shirtBody: {
+      loose: { text: 'Take in the sides of the shirt.' },
+      unsure: { ask: true, text: 'Does the shirt body fit me?' },
+    },
+    shirtSleeves: {
+      long: { text: 'Shorten the shirt sleeves to end where the wrist meets the hand.' },
+      unsure: { ask: true, text: 'Is the shirt sleeve length right?' },
+    },
   };
 
   const PARTS = {
@@ -96,6 +138,15 @@
     separates: ['jacket', 'trousers'],
     jacket: ['jacket'],
     trousers: ['trousers'],
+    shirt: ['shirt'],
+  };
+
+  /* Shirt faults no tailor can fix at a sensible price. A shirt has little or
+     no spare cloth to let out, so the answer is another size. */
+  const SHIRT_DEAD_ENDS = {
+    collar: { tight: ['The collar is too tight.', 'a larger neck size'], loose: ['The collar is too loose.', 'a smaller neck size'] },
+    shirtBody: { tight: ['The body is too tight.', 'a fuller cut'] },
+    shirtSleeves: { short: ['The sleeves are too short.', 'a longer sleeve length'] },
   };
 
   function questionsFor(garment) {
@@ -121,6 +172,8 @@
     return { days, label, state: days < 0 ? 'past' : days <= 7 ? 'soon' : 'ahead' };
   }
 
+  const listed = items => (items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')}, and ${items.at(-1)}`);
+
   function assess({ garment, returnable, date, today, answers }) {
     const asked = questionsFor(garment);
     for (const q of asked) {
@@ -132,7 +185,9 @@
 
     /* Wrong shoulders end the matter for the jacket, and for a suit's trousers
        with it. Separate trousers are judged on their own. */
-    const lines = asked
+    const deadEnds = asked.map(q => (SHIRT_DEAD_ENDS[q.id] || {})[answers[q.id]]).filter(Boolean);
+
+    const lines = deadEnds.length ? [] : asked
       .filter(q => !badShoulders || (garment === 'separates' && q.part === 'trousers'))
       .filter(q => answers[q.id] !== 'right')
       .map(q => ({ id: q.id, ask: false, ...WORK[q.id][answers[q.id]] }));
@@ -142,11 +197,22 @@
       ? priced.reduce((t, l) => ({ low: t.low + COSTS[l.id][0], high: t.high + COSTS[l.id][1] }), { low: 0, high: 0 })
       : null;
 
+    const timing = timingFor(date, today);
     const result = {
-      lines, cost,
+      lines, cost, timing,
       costPartial: priced.length > 0 && priced.length < lines.length,
-      timing: timingFor(date, today),
+      stopgap: timing && timing.days >= 0 && timing.days <= 2 && priced.some(l => l.id === 'length')
+        ? 'If no tailor can do it in time, iron-on hem tape will hold the trousers for the day. Try it on a hidden spot first.'
+        : null,
     };
+
+    if (deadEnds.length) {
+      const faults = deadEnds.map(d => d[0]).join(' ');
+      const next = `Look for ${listed(deadEnds.map(d => d[1]))}.`;
+      return returnable
+        ? { ...result, verdict: 'return', headline: 'Return the shirt.', summary: `${faults} A tailor cannot fix that at a sensible price. ${next}` }
+        : { ...result, verdict: 'replace', headline: 'Look for a different shirt.', summary: `${faults} Fixing it usually costs more than another shirt. ${next}` };
+    }
     const thing = garment === 'suit' ? 'suit' : 'jacket';
     const trousersToo = badShoulders && lines.length ? ' The trousers are a separate matter. Their ticket is below.' : '';
 
@@ -160,11 +226,15 @@
     }
     if (!lines.length) {
       return { ...result, verdict: 'keep', headline: 'Keep it. It fits.',
-        summary: 'Nothing here needs a tailor. Press it, polish your shoes, and go.' };
+        summary: 'Nothing here needs a tailor. Press it, and you are ready.' };
     }
     if (hasJacket && answers.shoulders === 'unsure') {
       return { ...result, verdict: 'ask', headline: 'Ask before you pay.',
         summary: 'Have a tailor look at the shoulders first. If they are wrong, no other work on the jacket is worth paying for.' };
+    }
+    if (answers.collar === 'unsure' && garment === 'shirt') {
+      return { ...result, verdict: 'ask', headline: 'Ask before you pay.',
+        summary: 'Check the collar first. If it is wrong, no other work on the shirt is worth paying for.' };
     }
     if (!priced.length) {
       return { ...result, verdict: 'ask', headline: 'Ask a tailor to look.',
@@ -185,10 +255,11 @@
     const out = ["TAILOR'S TICKET", ''];
     const work = result.lines.filter(l => !l.ask);
     const asks = result.lines.filter(l => l.ask);
-    const shouldersFirst = asks.some(l => l.id === 'shoulders');
-    const workBlock = work.length ? [shouldersFirst ? 'If the shoulders fit, please:' : 'Please:', ...work.map(l => `- ${l.text}`), ''] : [];
+    const first = asks.some(l => l.id === 'shoulders') ? 'If the shoulders fit, please:'
+      : asks.some(l => l.id === 'collar') ? 'If the collar fits, please:' : null;
+    const workBlock = work.length ? [first || 'Please:', ...work.map(l => `- ${l.text}`), ''] : [];
     const askBlock = asks.length ? ['Please tell me:', ...asks.map(l => `- ${l.text}`), ''] : [];
-    out.push(...(shouldersFirst ? [...askBlock, ...workBlock] : [...workBlock, ...askBlock]));
+    out.push(...(first ? [...askBlock, ...workBlock] : [...workBlock, ...askBlock]));
     if (result.timing && result.timing.state !== 'past') out.push(`Needed by: ${result.timing.label}`);
     if (result.cost) out.push(`Typical price: ${costText(result)}`);
     out.push('I checked this myself at a mirror. Please check the fit on me before you cut anything.');

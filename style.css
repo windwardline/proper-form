@@ -111,9 +111,8 @@ header :focus-visible, #fit :focus-visible, footer :focus-visible, #video-toggle
 .font-sans-custom { font-family: 'Lato', sans-serif; }
 
 /* ── anchor offset: keeps the sticky nav off section titles ──────────── */
-html {
-  scroll-padding-top: 5.5rem;
-}
+html { scroll-padding-top: 4.25rem; }
+@media (min-width: 768px) { html { scroll-padding-top: 5.75rem; } }
 
 /* ── scrollbar, on the palette ───────────────────────────────────────── */
 ::-webkit-scrollbar { width: 8px; }
@@ -121,44 +120,29 @@ html {
 ::-webkit-scrollbar-thumb { background: var(--pf-line-strong); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--pf-ink-faint); }
 
-/* ── scroll reveals: armed only once theme.js has stamped html.js, so
-      content is never hidden without JavaScript ────────────────────── */
-.fade-in-section {
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-  will-change: opacity, visibility;
+/* ── folds: native <details>, open or shut without JavaScript ────────── */
+.pf-fold > summary { list-style: none; cursor: pointer; }
+.pf-fold > summary::-webkit-details-marker { display: none; }
+.pf-fold > summary::after {
+  content: ''; flex: none; width: 0.6rem; height: 0.6rem; margin: 0 0.25rem 0.25rem 1rem;
+  border-right: 2px solid var(--pf-gold); border-bottom: 2px solid var(--pf-gold);
+  transform: rotate(45deg);
 }
-html.js .fade-in-section {
-  opacity: 0;
-  transform: translateY(20px);
-}
-html.js .fade-in-section.is-visible {
-  opacity: 1;
-  transform: none;
-}
+.pf-fold[open] > summary::after { transform: rotate(225deg); margin-bottom: -0.25rem; }
 
-/* ── accordion transition (fit diagnostic) ───────────────────────────── */
-.accordion-content {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-}
-/* closed panels are visibility:hidden so screen readers skip them too;
-   without JavaScript every panel stays open */
-html.js .accordion-content {
-  transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out, padding 0.3s ease-in-out, visibility 0.3s;
-  max-height: 0;
-  opacity: 0;
-  visibility: hidden;
-  overflow: hidden;
-  padding-top: 0;
-  padding-bottom: 0;
-}
-html.js .accordion-content.expanded {
-  max-height: 60rem;
-  opacity: 1;
-  visibility: visible;
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
-}
+/* ── fit pictures: drawn on dark panels only ─────────────────────────── */
+.fit-picture { width: 4.5rem; height: 4.5rem; flex: none; margin-right: 0.875rem; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fit-body { fill: #1e293b; stroke: #64748b; }
+.fit-cloth { fill: #334155; stroke: #cbd5e1; }
+.fit-cuff { fill: #f8fafc; stroke: #cbd5e1; }
+.fit-belt { fill: #0f172a; stroke: #94a3b8; }
+.fit-edge { stroke: #94a3b8; }
+.fit-under { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 3 4; }
+.fit-dot { fill: #f8fafc; stroke: #0f172a; stroke-width: 1; }
+.fit-mark { stroke: var(--pf-gold); stroke-width: 3; }
+.fit-plain { min-height: 3rem; padding-left: 1rem; }
+.fit-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.fit-strip .fit-picture { display: block; width: 100%; max-width: 8rem; height: auto; margin: 0 auto 0.25rem; }
 
 /* ── fit check ───────────────────────────────────────────────────────── */
 .fit-option:has(input:checked) { border-color: var(--pf-gold); background-color: #1e293b; }
@@ -170,18 +154,6 @@ html.js .accordion-content.expanded {
 @media print {
   html.print-ticket body > :not(#print-root) { display: none; }
   html.print-ticket #print-root { display: block; color: #000; background: #fff; font: 16px/1.5 'Lato', sans-serif; white-space: pre-wrap; }
-}
-
-/* ── editorial drop cap ──────────────────────────────────────────────── */
-.drop-cap::first-letter {
-  font-family: 'Playfair Display', serif;
-  font-size: 3.5rem;
-  font-weight: bold;
-  color: var(--pf-ink);
-  float: left;
-  line-height: 1;
-  padding-right: 0.5rem;
-  padding-top: 0.25rem;
 }
 
 /* ── the theme lamp (Light / Dark / System; defaults to System) ──────── */
@@ -199,15 +171,7 @@ html.js .accordion-content.expanded {
 /* theme flips are instant: suspend transitions for one beat while switching */
 html.theme-snap * { transition: none !important; }
 
-/* ── reduced motion: reveals and accordions land without animating ───── */
+/* ── reduced motion: anchors jump instead of gliding ───── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade-in-section,
-  html.js .accordion-content {
-    transition: none;
-  }
-  html.js .fade-in-section {
-    opacity: 1;
-    transform: none;
-  }
 }

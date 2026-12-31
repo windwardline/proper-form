@@ -120,3 +120,75 @@ test('with unsure shoulders the ticket asks first and makes the work conditional
   assert.match(t, /If the shoulders fit, please:/);
   assert.doesNotMatch(t, /^Please:/m);
 });
+
+const SHIRT = { collar: 'right', shirtBody: 'right', shirtSleeves: 'right' };
+const shirt = (answers, rest = {}) => fit.assess({
+  garment: 'shirt', returnable: true, date: '', today: '2027-01-04',
+  ...rest, answers: { ...SHIRT, ...answers },
+});
+
+test('a shirt has its own three questions, collar first', () => {
+  assert.deepEqual(fit.questionsFor('shirt').map(q => q.id), ['collar', 'shirtBody', 'shirtSleeves']);
+  for (const q of fit.questionsFor('shirt')) assert.equal(q.options.at(-1).value, 'unsure');
+});
+
+test('a shirt that fits is kept', () => {
+  assert.equal(shirt({}).verdict, 'keep');
+});
+
+test('shirt faults no tailor can fix mean another size, with nothing altered', () => {
+  for (const [answers, advice] of [
+    [{ collar: 'tight' }, /larger neck/], [{ collar: 'loose' }, /smaller neck/],
+    [{ shirtBody: 'tight' }, /fuller cut|size up/], [{ shirtSleeves: 'short' }, /longer sleeve/],
+  ]) {
+    const back = shirt({ ...answers });
+    assert.equal(back.verdict, 'return');
+    assert.match(back.summary, advice);
+    const mine = shirt({ ...answers }, { returnable: false });
+    assert.equal(mine.verdict, 'replace');
+    assert.deepEqual(mine.lines, []);
+    assert.equal(mine.cost, null);
+  }
+});
+
+test('a dead-end shirt fault outranks fixable and unsure ones', () => {
+  assert.equal(shirt({ collar: 'unsure', shirtBody: 'loose', shirtSleeves: 'short' }).verdict, 'return');
+});
+
+test('two dead-end shirt faults are both named', () => {
+  const s = shirt({ collar: 'tight', shirtSleeves: 'short' }).summary;
+  assert.match(s, /larger neck/);
+  assert.match(s, /longer sleeve/);
+});
+
+test('a loose shirt body and long sleeves can be altered', () => {
+  const r = shirt({ shirtBody: 'loose', shirtSleeves: 'long' });
+  assert.equal(r.verdict, 'alter');
+  assert.deepEqual(r.lines.map(l => l.id), ['shirtBody', 'shirtSleeves']);
+});
+
+test('an unsure collar comes before paid shirt work', () => {
+  const r = shirt({ collar: 'unsure', shirtBody: 'loose' });
+  assert.equal(r.verdict, 'ask');
+  assert.match(r.summary, /collar first/i);
+  assert.match(fit.ticketText(r), /If the collar fits, please:/);
+});
+
+test('a date within two days offers a stopgap for long trousers only', () => {
+  const gap = (answers, date, garment = 'suit') => run(answers, { date, garment }).stopgap;
+  assert.match(gap({ length: 'long' }, '2027-01-04'), /hem tape/);
+  assert.match(gap({ length: 'long' }, '2027-01-06'), /hem tape/);
+  assert.equal(gap({ length: 'long' }, '2027-01-07'), null);
+  assert.equal(gap({ length: 'long' }, '2027-01-03'), null);
+  assert.equal(gap({ length: 'long' }, ''), null);
+  assert.equal(gap({ sleeves: 'long' }, '2027-01-05'), null);
+  assert.equal(gap({ shoulders: 'wide', length: 'long' }, '2027-01-05'), null);
+});
+
+test('every answer has a picture', () => {
+  const pictures = require('../fit-pictures.js');
+  for (const g of ['suit', 'shirt']) for (const q of fit.questionsFor(g)) for (const o of q.options) {
+    if (o.value === 'unsure') continue;
+    assert.ok(pictures[q.id] && pictures[q.id][o.value], `${q.id}/${o.value}`);
+  }
+});
