@@ -232,7 +232,7 @@ test('the exchange named is the one that cures the fault', () => {
   const said = (answers, garment) => run(answers, { garment }).summary;
   assert.match(said({ length: 'short' }, 'trousers'), /longer inseam/);
   assert.match(said({ waist: 'tight' }, 'trousers'), /larger waist/);
-  assert.match(said({ sleeves: 'short' }, 'jacket'), /longer jacket length/);
+  assert.match(said({ sleeves: 'short' }, 'jacket'), /longer jacket size/);
   assert.match(said({ body: 'tight' }, 'jacket'), /fuller cut/);
   assert.match(said({ waist: 'loose', length: 'short' }, 'trousers'), /longer inseam/);
   assert.doesNotMatch(said({ waist: 'loose', length: 'short' }, 'trousers'), /larger waist|size up/);

@@ -144,7 +144,7 @@
   /* Letting cloth out may prove impossible, and a piece that cannot be made to
      fit is not worth other work. */
   const LET_OUT = { body: 'tight', sleeves: 'short', waist: 'tight', length: 'short' };
-  const REMEDY = { body: 'a fuller cut', sleeves: 'a longer jacket length', waist: 'a larger waist', length: 'a longer inseam' };
+  const REMEDY = { body: 'a fuller cut', sleeves: 'a longer jacket size', waist: 'a larger waist', length: 'a longer inseam' };
   const TAKEN_IN = ['body', 'waist', 'shirtBody'];
 
   /* Shirt faults no tailor can fix at a sensible price. A shirt has little or
