@@ -22,14 +22,13 @@ tailwind.config.js  theme tokens (slate scale, sand, gold) and content paths
 theme.js            lamp state (light / dark / system), runs blocking in head
 fit-logic.js        fit check rules, typical prices, ticket text (no DOM)
 fit-pictures.js     line drawings for the fit check, as path data (no DOM)
-script.js           menu, fit check interface, drawings, video control
+script.js           menu, fit check interface, drawings
 test/               tests for the fit rules (node --test test/fit-logic.test.js)
-assets/             grooming tutorial video, poster frame, hero photo, fonts
+assets/             hero photo, share image, fonts
 ```
 
-Every asset is self-hosted — fonts (latin woff2 subsets), the hero photo, and
-the video poster (extracted from the tutorial video itself) — so the page has
-no runtime dependency on any third-party host.
+Every asset is self-hosted, so the page depends on no other host. A first visit on
+a phone downloads under 250 KB.
 
 ## Theming
 
@@ -55,8 +54,3 @@ utility classes to `index.html` or `script.js`.
 
 Every push and pull request validates the markup (`html-validate`), checks that
 the scripts parse, and runs the fit-rule tests.
-
-One rule is relaxed in `.htmlvalidate.json`: **`no-autoplay`**. The grooming
-video is decorative and carries `muted` alongside `autoplay`, with a pause button. That rule exists to
-prevent unexpected audio, which a muted background loop cannot produce —
-disabling it preserves the design rather than working around a real defect.

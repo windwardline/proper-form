@@ -75,28 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================
-  // 4. GROOMING VIDEO (pause control, reduced motion)
-  // ==========================================
-  const video = document.getElementById('grooming-video');
-  const videoToggle = document.getElementById('video-toggle');
-  if (video && videoToggle) {
-    const label = () => { videoToggle.textContent = video.paused ? 'Play' : 'Pause'; };
-    video.addEventListener('play', label);
-    video.addEventListener('pause', label);
-    videoToggle.addEventListener('click', () => {
-      if (video.paused) video.play().catch(label);
-      else video.pause();
-    });
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.autoplay = false;
-      video.pause();
-    }
-    videoToggle.classList.remove('hidden');
-    label();
-  }
-
-  // ==========================================
-  // 5. FIT CHECK (rules live in fit-logic.js)
+  // 4. FIT CHECK (rules live in fit-logic.js)
   // ==========================================
   const mount = document.getElementById('fit-check');
   if (mount && window.ProperFit) startFitCheck(mount, window.ProperFit);

@@ -8,10 +8,8 @@
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 300; font-display: swap; src: url('assets/fonts/lato-300.woff2') format('woff2'); }
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/lato-400.woff2') format('woff2'); }
 @font-face { font-family: 'Lato'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/lato-700.woff2') format('woff2'); }
-@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/playfair-display-400.woff2') format('woff2'); }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('assets/fonts/playfair-display.woff2') format('woff2'); }
 @font-face { font-family: 'Playfair Display'; font-style: italic; font-weight: 400; font-display: swap; src: url('assets/fonts/playfair-display-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 600; font-display: swap; src: url('assets/fonts/playfair-display-600.woff2') format('woff2'); }
-@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/playfair-display-700.woff2') format('woff2'); }
 
 /* ── the palette ─────────────────────────────────────────────────────── */
 :root {
@@ -83,7 +81,7 @@ html.theme-dark {
 
 /* ── keyboard focus: deep gold on flipping surfaces, gold on dark panels ─ */
 :focus-visible { outline: 2px solid var(--pf-gold-ink); outline-offset: 2px; }
-header :focus-visible, #fit :focus-visible, footer :focus-visible, #video-toggle:focus-visible { outline-color: var(--pf-gold); }
+header :focus-visible, #fit :focus-visible, footer :focus-visible { outline-color: var(--pf-gold); }
 
 /* ── keyboard skip link: visually hidden until focused ───────────────── */
 .skip-link {
@@ -102,9 +100,10 @@ header :focus-visible, #fit :focus-visible, footer :focus-visible, #video-toggle
 /* ── hero backdrop (self-hosted; kept out of utilities so the URL
       survives the Tailwind build unescaped) ─────────────────────────── */
 .hero-photo {
-  background-image: url('assets/hero-tailoring.jpg');
+  background-image: url('assets/hero-tailoring-small.webp');
   background-position: center 20%;
 }
+@media (min-width: 768px) { .hero-photo { background-image: url('assets/hero-tailoring.webp'); } }
 
 /* ── base typography classes ─────────────────────────────────────────── */
 .font-serif-custom { font-family: 'Playfair Display', serif; }
