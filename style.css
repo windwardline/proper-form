@@ -197,7 +197,7 @@ html { scroll-padding-top: 4.25rem; }
   .pf-row > span { grid-column: 2; grid-row: 1; margin: 0 2.5rem 0 0; }
   .pf-row::after { grid-column: 2; grid-row: 1; justify-self: end; }
   .pf-spread { display: grid; grid-template-columns: 1fr 2fr; grid-column-gap: 4rem; align-items: start; }
-  .pf-spread > :first-child:not(:last-child) { margin: 0; position: sticky; top: 7.5rem; }
+  .pf-spread > :first-child:not(:last-child) { margin: 0; position: -webkit-sticky; position: sticky; top: 7.5rem; }
   .pf-spread > :only-child { grid-column: 2; }
   .pf-plate { display: grid; grid-template-columns: 1fr 1fr; grid-column-gap: 3rem; align-items: center; }
   .pf-plate > .fit-strip { margin: 0; }
