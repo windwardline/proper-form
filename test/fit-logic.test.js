@@ -609,3 +609,23 @@ test('trousers, and a jacket with trousers, are "them"', () => {
   assert.match(says({ waist: 'tight', length: 'long' }, { garment: 'trousers' }), /do not keep them/);
   assert.match(says({}), /^Keep it\. It fits\..*Hang it/);
 });
+
+test('a date that has passed is mentioned whenever a date matters', () => {
+  const past = { date: '2026-01-04', today: '2026-07-01' };
+  const labels = (answers, rest) => fit.notesFor(run(answers, { ...past, ...rest })).map(n => n[1]);
+  assert.ok(labels({ shoulders: 'wide' }).includes('That date has passed.'));
+  assert.ok(labels({ collar: 'tight', shirtBody: 'right', shirtSleeves: 'right' }, { garment: 'shirt' }).includes('That date has passed.'));
+  assert.ok(labels({ length: 'long' }).includes('That date has passed.'));
+  assert.deepEqual(labels({}), []);
+});
+
+test('a suit swapped only at the waist comes with the warning that few are sold that way', () => {
+  for (const waist of ['tight', 'loose']) assert.match(run({ waist }).summary, /in the same jacket size\. Few suits are sold that way/);
+  assert.doesNotMatch(run({ waist: 'tight', body: 'tight' }).summary, /Few suits/);
+});
+
+test('trousers that cannot be let out do not condemn a suit he owns', () => {
+  const owned = answers => run(answers, { returnable: false }).summary;
+  assert.match(owned({ waist: 'tight', sleeves: 'long' }), /do not pay for the other work unless you have other trousers that go with the jacket\.$/);
+  assert.match(owned({ body: 'tight', length: 'long' }), /other work on the suit is not worth paying for/);
+});
