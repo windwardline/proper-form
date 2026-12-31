@@ -3,15 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Check how a suit or shirt fits, take a ticket to the tailor, and know what to wear to an interview, court, a wedding, or a funeral. A judgment-free guide for men.">
-    <title>Proper Form | The Modern Gentleman's Guide</title>
+    <meta name="description" content="Check how a suit or shirt fits, take a ticket to the tailor, and see what to wear to an interview, court, a wedding, or a funeral.">
+    <title>Proper Form | What to wear, and whether it fits</title>
+
+    <meta name="theme-color" content="#0f172a">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Proper Form">
-    <meta property="og:title" content="Proper Form | The Modern Gentleman's Guide">
+    <meta property="og:title" content="Proper Form | What to wear, and whether it fits">
     <meta property="og:description" content="Check how a suit or shirt fits, and take a ticket to the tailor.">
     <meta property="og:url" content="https://proper-form.windwardline.com/">
-    <meta property="og:image" content="https://proper-form.windwardline.com/assets/hero-tailoring.jpg">
+    <meta property="og:image" content="https://proper-form.windwardline.com/assets/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Proper Form, beside the lapel and chest pocket of a tan jacket">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Fonts are self-hosted (assets/fonts); faces declared in style.css -->
@@ -22,7 +27,7 @@
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
 </head>
-<body class="pf-page font-sans antialiased selection:bg-gold selection:text-white">
+<body class="pf-page font-sans antialiased selection:bg-gold selection:text-slate-900">
 
     <a href="#content" class="skip-link">Skip to content</a>
 
@@ -33,23 +38,18 @@
                 <!-- Logo -->
                 <div class="flex-shrink-0 flex items-center">
                     <a href="#" class="py-2 pf-logo font-serif-custom font-bold tracking-tight pf-ink">
-                        Proper<span class="pf-gold-ink">Form</span>
+                        Proper Form
                     </a>
                 </div>
 
                 <!-- Desktop Menu -->
                 <div class="hidden lg:flex items-center space-x-6">
-                    <div class="pf-lamp" role="group" aria-label="Theme">
-                        <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
-                        <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
-                        <button type="button" data-set-theme="system" aria-pressed="true">System</button>
-                    </div>
-                    <a href="#fit" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">Fit Check</a>
-                    <a href="#occasions" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">Occasions</a>
-                    <a href="#size" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">Your Size</a>
-                    <a href="#tie" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">Tie a Tie</a>
-                    <a href="#grooming" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">Grooming</a>
-                    <a href="#care" class="text-sm font-medium pf-ink-muted pf-hover-gold transition-colors">Clothes Care</a>
+                    <a href="#fit" class="text-sm font-medium pf-ink-muted pf-hover-ink transition-colors">Fit Check</a>
+                    <a href="#occasions" class="text-sm font-medium pf-ink-muted pf-hover-ink transition-colors">Occasions</a>
+                    <a href="#size" class="text-sm font-medium pf-ink-muted pf-hover-ink transition-colors">Your Size</a>
+                    <a href="#tie" class="text-sm font-medium pf-ink-muted pf-hover-ink transition-colors">Tie a Tie</a>
+                    <a href="#grooming" class="text-sm font-medium pf-ink-muted pf-hover-ink transition-colors">Grooming</a>
+                    <a href="#care" class="text-sm font-medium pf-ink-muted pf-hover-ink transition-colors">Clothes Care</a>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -66,44 +66,40 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden lg:hidden pf-sheet border-b shadow-lg absolute w-full">
             <div class="px-3 pt-2 pb-4 space-y-1 flex flex-col">
-                <a href="#fit" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Fit Check</a>
-                <a href="#occasions" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Occasions</a>
-                <a href="#size" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Your Size</a>
-                <a href="#tie" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Tie a Tie</a>
-                <a href="#iron" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Iron a Shirt</a>
-                <a href="#grooming" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Grooming</a>
-                <a href="#care" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash pf-hover-gold rounded-md">Clothes Care</a>
-                    <div class="pf-lamp pf-lamp--sheet" role="group" aria-label="Theme">
-                        <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
-                        <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
-                        <button type="button" data-set-theme="system" aria-pressed="true">System</button>
-                    </div>
+                <a href="#fit" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash">Fit Check</a>
+                <a href="#occasions" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash">Occasions</a>
+                <a href="#size" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash">Your Size</a>
+                <a href="#tie" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash">Tie a Tie</a>
+                <a href="#iron" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash">Iron a Shirt</a>
+                <a href="#grooming" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash">Grooming</a>
+                <a href="#care" class="mobile-link block px-3 py-3 text-sm font-medium pf-ink-read pf-hover-wash">Clothes Care</a>
             </div>
         </div>
     </nav>
 
     <!-- HEADER / HERO — holds dark in both themes -->
-    <header class="hero-photo relative bg-slate-900 text-white min-h-[70vh] md:min-h-[85vh] flex items-center justify-center pt-20 pb-10 bg-cover bg-no-repeat">
-        <!-- Dark gradient overlay to ensure text readability -->
-        <div class="hero-veil absolute"></div>
-
-        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
-            <h1 class="font-serif-custom text-4xl md:text-7xl font-bold mb-4 md:mb-6 leading-tight">
-                Master the Details.<br>
-                <span class="text-gold italic font-normal">Elevate Your Presence.</span>
-            </h1>
-            <p class="text-base md:text-xl text-slate-300 mb-7 md:mb-10 max-w-2xl mx-auto leading-relaxed">
-                Whether you are stepping into a first interview, coming home after incarceration, or dressing for court, a wedding, or a funeral, Proper Form is a <span class="whitespace-nowrap">judgment-free</span> guide to getting it right.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
-                <a href="#fit-check" class="px-8 py-3 md:py-4 bg-gold text-slate-900 font-bold rounded shadow-lg hover:bg-yellow-600 transition-all transform hover:-translate-y-1">
-                    Check Your Fit
-                </a>
-                <a href="#occasions" class="px-8 py-3 md:py-4 bg-transparent border border-slate-400 text-slate-200 font-bold rounded hover:border-white hover:text-white transition-all">
-                    What to Wear
-                </a>
+    <header class="pf-hero bg-slate-900 text-white">
+        <div class="pf-hero-words px-6">
+            <div>
+                <h1 class="font-serif-custom font-bold mb-4 md:mb-6">
+                    <span class="block">Master the Details.</span>
+                    <span class="block">Elevate Your Presence.</span>
+                </h1>
+                <p class="text-base md:text-xl text-slate-300 mb-6 md:mb-9 max-w-xl leading-relaxed">
+                    For a first interview, the first week home after incarceration, court, a wedding, or a funeral. Check how your clothes fit, then see what to wear.
+                </p>
+                <p class="flex flex-wrap items-center">
+                    <a href="#fit-check" class="pf-primary mr-6">Check Your Fit</a>
+                    <a href="#occasions" class="py-3 text-slate-200 underline hover:text-white">What to Wear</a>
+                </p>
             </div>
         </div>
+        <picture>
+            <source media="(min-width: 768px)" type="image/webp" srcset="assets/hero-jacket.webp">
+            <source media="(min-width: 768px)" srcset="assets/hero-jacket.jpg">
+            <source type="image/webp" srcset="assets/hero-jacket-small.webp">
+            <img src="assets/hero-jacket-small.jpg" width="640" height="388" alt="The lapel and chest pocket of a tan jacket, with a checked pocket square">
+        </picture>
     </header>
 
     <main id="content">
@@ -111,7 +107,7 @@
         <section id="fit" class="py-12 md:py-24 px-6 bg-slate-900 text-white">
             <div class="max-w-6xl mx-auto">
                 <div class="mb-6 md:mb-10">
-                    <h2 class="pf-head font-serif-custom font-bold mb-4">The Fit <span class="italic font-normal text-gold">Check.</span></h2>
+                    <h2 class="pf-head font-serif-custom font-bold mb-4">The Fit Check.</h2>
                     <p class="text-slate-300 text-base md:text-lg max-w-2xl">A $5,000 suit that fits poorly looks cheap. A $200 thrifted suit that fits looks like yours. Put it on at a mirror, and the check will tell you what to do with it.</p>
                 </div>
 
@@ -195,18 +191,17 @@
         <!-- OCCASIONS -->
         <section id="occasions" class="py-12 md:py-24 px-6">
             <div class="max-w-6xl mx-auto">
-            <div class="pf-opener mb-8 md:mb-14">
+            <div class="mb-8 md:mb-14">
                 <div>
-                    <h2 class="pf-head font-serif-custom font-bold pf-ink">What Are You<span class="block italic font-normal pf-ink-faint">Dressing For?</span></h2>
+                    <h2 class="pf-head font-serif-custom font-bold pf-ink">What Are You Dressing For?</h2>
                     <p class="pf-ink-read text-base md:text-xl mt-4 md:mt-6">Open the one that is coming up.</p>
                 </div>
-                <div class="pf-photo"><picture><source type="image/webp" srcset="assets/detail-jacket.webp"><img src="assets/detail-jacket.jpg" width="540" height="760" loading="lazy" alt="The lapel and chest pocket of a tan jacket, with a checked pocket square"></picture></div>
             </div>
 
             <div class="pf-index">
                 <details id="interview" class="pf-fold">
-                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">A Job Interview</h3><span class="font-serif-custom italic pf-ink-faint md:text-lg">Dress one step above the job.</span></summary>
-                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-gold-list pf-ink-read leading-relaxed md:text-lg space-y-4">
+                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">A Job Interview</h3><span class="pf-ink-muted md:text-lg">Dress one step above the job.</span></summary>
+                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-outfits text-center text-sm"><p data-fit-picture="outfit/suit">Office work</p><p data-fit-picture="outfit/chinos">Trade</p></div><div class="pf-terms pf-ink-read leading-relaxed md:text-lg space-y-4">
                         <p><strong class="pf-ink">Office work:</strong> A navy or charcoal suit, a white or light blue shirt, a <a href="#tie" class="pf-link">plain dark tie</a>, and dark leather shoes.</p>
                         <p><strong class="pf-ink">No suit:</strong> Dark trousers and a tucked-in collared shirt will do. Keep the shoes clean and closed.</p>
                         <p><strong class="pf-ink">Trade, warehouse, or kitchen:</strong> Dark chinos, a collared shirt, a belt, and clean closed shoes. A suit can look like you misread the job.</p>
@@ -216,9 +211,9 @@
                     </div></div>
                 </details>
                 <details id="first-week" class="pf-fold">
-                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">The First Week Back</h3><span class="font-serif-custom italic pf-ink-faint md:text-lg">Plain, clean clothes in your size.</span></summary>
-                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-gold-list pf-ink-read leading-relaxed md:text-lg space-y-4">
-                        <p class="drop-cap">Coming home can put a parole office and a family dinner in the same week. You do not need a suit for everyday life.</p>
+                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">The First Week Back</h3><span class="pf-ink-muted md:text-lg">Plain, clean clothes in your size.</span></summary>
+                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-outfits text-center text-sm"><p data-fit-picture="outfit/polo">Everyday</p></div><div class="pf-terms pf-ink-read leading-relaxed md:text-lg space-y-4">
+                        <p class="pf-lede">Coming home can put a parole office and a family dinner in the same week. You do not need a suit for everyday life.</p>
                         <p><strong class="pf-ink">Trousers:</strong> Flat-front chinos in navy, olive, or khaki. Two pairs will carry a week if you wash one while you wear the other.</p>
                         <p><strong class="pf-ink">Shirts:</strong> Polos or casual button-downs. If the hem falls past mid-fly, tuck it in.</p>
                         <p><strong class="pf-ink">Shoes:</strong> Plain sneakers or leather shoes. Clean matters more than new.</p>
@@ -227,8 +222,8 @@
                     </div></div>
                 </details>
                 <details id="court" class="pf-fold">
-                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">A Court Date</h3><span class="font-serif-custom italic pf-ink-faint md:text-lg">Look like you took the day seriously.</span></summary>
-                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-gold-list pf-ink-read leading-relaxed md:text-lg space-y-4">
+                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">A Court Date</h3><span class="pf-ink-muted md:text-lg">Look like you took the day seriously.</span></summary>
+                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-outfits text-center text-sm"><p data-fit-picture="outfit/suit">Best</p><p data-fit-picture="outfit/plain">Also fine</p></div><div class="pf-terms pf-ink-read leading-relaxed md:text-lg space-y-4">
                         <p><strong class="pf-ink">Best:</strong> A dark suit, a white shirt, and a plain tie.</p>
                         <p><strong class="pf-ink">Also fine:</strong> Dark trousers, a tucked-in collared shirt, a belt, and closed shoes.</p>
                         <p><strong class="pf-ink">Leave out:</strong> Shorts, T-shirts, hats, sunglasses, and anything with writing on it.</p>
@@ -237,8 +232,8 @@
                     </div></div>
                 </details>
                 <details id="wedding" class="pf-fold">
-                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">A Wedding</h3><span class="font-serif-custom italic pf-ink-faint md:text-lg">Read the invitation, then the weather.</span></summary>
-                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-gold-list pf-ink-read leading-relaxed md:text-lg space-y-4">
+                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">A Wedding</h3><span class="pf-ink-muted md:text-lg">Read the invitation, then the weather.</span></summary>
+                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-outfits text-center text-sm"><p data-fit-picture="outfit/suit">Cocktail</p><p data-fit-picture="outfit/tuxedo">Black tie</p></div><div class="pf-terms pf-ink-read leading-relaxed md:text-lg space-y-4">
                         <p><strong class="pf-ink">Cocktail:</strong> A suit and a tie. Navy works at any hour and in any season.</p>
                         <p><strong class="pf-ink">Black tie:</strong> A tuxedo with a black bow tie; some invitations call it a dinner jacket. You can rent the whole outfit, but book it a few weeks ahead.</p>
                         <p><strong class="pf-ink">In summer:</strong> Lighter cloth matters more than a lighter color. Look for open-weave wool, linen, or a blend. Linen wrinkles, and that is fine.</p>
@@ -247,8 +242,8 @@
                     </div></div>
                 </details>
                 <details id="funeral" class="pf-fold">
-                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">A Funeral</h3><span class="font-serif-custom italic pf-ink-faint md:text-lg">Dark and plain.</span></summary>
-                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-gold-list pf-ink-read leading-relaxed md:text-lg space-y-4">
+                    <summary class="pf-row py-5 md:py-7"><h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">A Funeral</h3><span class="pf-ink-muted md:text-lg">Dark and plain.</span></summary>
+                    <div class="pf-spread pb-8 md:pb-12"><div class="pf-outfits text-center text-sm"><p data-fit-picture="outfit/dark">A dark suit</p><p data-fit-picture="outfit/sweater">A dark sweater</p></div><div class="pf-terms pf-ink-read leading-relaxed md:text-lg space-y-4">
                         <p><strong class="pf-ink">Wear:</strong> A dark suit, or dark trousers with a dark jacket or sweater. A white shirt and a dark tie.</p>
                         <p><strong class="pf-ink">Shoes:</strong> Black or dark brown, wiped clean.</p>
                         <p><strong class="pf-ink">If the family asks for color:</strong> Wear it. Their wish comes before any rule here.</p>
@@ -280,15 +275,15 @@
         </section>
 
         <!-- SIZE -->
-        <section id="dressing" class="py-12 md:py-24 px-6 pf-band border-t pf-border">
+        <section id="dressing" class="py-12 md:py-16 px-6 pf-band border-t pf-border">
             <div class="max-w-6xl mx-auto">
-                <h2 class="pf-head font-serif-custom font-bold pf-ink mb-10 md:mb-16">Getting<span class="block italic font-normal pf-ink-faint">Dressed.</span></h2>
+                <h2 class="pf-head pf-head--mid font-serif-custom font-bold pf-ink mb-10 md:mb-16">Getting Dressed.</h2>
                 <div id="size" class="pf-spread">
                     <div>
                         <h3 class="font-serif-custom text-2xl md:text-4xl font-bold pf-ink">Find Your Size</h3>
                         <p class="mt-4 pf-ink-read leading-relaxed">Use a cloth tape, or string and a ruler. Many menswear stores will measure you for free.</p>
                     </div>
-                    <div class="pf-sizes pf-ink-read leading-relaxed">
+                    <div class="pf-ink-read leading-relaxed">
                         <div class="pf-size">
                             <div class="pf-label" aria-hidden="true"><span>42 R</span></div>
                             <div>
@@ -333,7 +328,7 @@
         <section id="tie" class="py-12 md:py-24 px-6 bg-slate-900 text-white">
             <div class="max-w-6xl mx-auto">
                 <div class="pf-opener-text mb-8 md:mb-14">
-                    <h2 class="pf-head font-serif-custom font-bold">Tie <span class="block italic font-normal text-gold">a Tie.</span></h2>
+                    <h2 class="pf-head font-serif-custom font-bold">Tie a Tie.</h2>
                     <p class="text-slate-300 leading-relaxed md:text-lg">This knot is called the four-in-hand, and it suits any shirt. The pictures show what you see in a mirror. Only the wide end moves.</p>
                 </div>
                 <ol class="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-8 md:gap-x-8 md:gap-y-12 text-slate-200 text-sm md:text-base">
@@ -367,13 +362,13 @@
         </section>
 
         <!-- PUTTING IT ON -->
-        <section id="finish" class="py-12 md:py-24 px-6">
+        <section id="finish" class="py-12 md:py-16 px-6">
             <div class="max-w-6xl mx-auto">
                 <div id="colors" class="pf-spread">
                     <div>
                         <h2 class="pf-sub font-serif-custom text-2xl md:text-4xl font-bold pf-ink">Put It Together</h2>
                     </div>
-                    <ul class="pf-gold-list pf-ink-read leading-relaxed md:text-lg space-y-4">
+                    <ul class="pf-terms pf-ink-read leading-relaxed md:text-lg space-y-4">
                         <li><strong class="pf-ink">Belt and shoes:</strong> The same color, or close to it.</li>
                         <li><strong class="pf-ink">Socks:</strong> Match the trousers, and long enough that no skin shows when you sit.</li>
                         <li><strong class="pf-ink">Tie:</strong> Darker than the shirt.</li>
@@ -382,14 +377,12 @@
                     </ul>
                 </div>
 
-                <div class="w-24 h-px pf-rule-strong mx-auto my-12 md:my-20"></div>
-
-                <div id="new-suit" class="pf-spread">
+                <div id="new-suit" class="pf-spread mt-12 md:mt-20">
                     <div>
                         <h2 class="pf-sub font-serif-custom text-2xl md:text-4xl font-bold pf-ink">Before You Wear a New Suit</h2>
                         <p class="mt-4 pf-ink-read">Wait until you are sure you are keeping it. Then take small scissors and cut only the thread.</p>
                     </div>
-                    <ul class="pf-gold-list pf-ink-read leading-relaxed md:text-lg space-y-4">
+                    <ul class="pf-terms pf-ink-read leading-relaxed md:text-lg space-y-4">
                         <li><strong class="pf-ink">The back:</strong> The slits at the bottom of the jacket are held shut by a loose X of thread. Take it out.</li>
                         <li><strong class="pf-ink">The sleeve:</strong> A maker's label on the outside of the cuff comes off.</li>
                         <li><strong class="pf-ink">The pockets:</strong> Many are sewn shut and open with a few snips. Some are only for show, so feel for a pocket behind the cloth first.</li>
@@ -400,51 +393,54 @@
         </section>
 
         <!-- IRONING -->
-        <section id="iron" class="py-12 md:py-24 px-6 pf-band border-t border-b pf-border">
+        <section id="iron" class="py-12 md:py-16 px-6 pf-band border-t border-b pf-border">
             <div class="max-w-6xl mx-auto">
                 <div class="pf-opener-text mb-8 md:mb-14">
-                    <h2 class="pf-head font-serif-custom font-bold pf-ink">Iron<span class="block italic font-normal pf-ink-faint">a Shirt.</span></h2>
+                    <h2 class="pf-head pf-head--mid font-serif-custom font-bold pf-ink">Iron a Shirt.</h2>
                     <p class="pf-ink-read leading-relaxed md:text-lg">Iron it slightly damp, at the heat on the label. Do the small parts first, so the large ones stay smooth.</p>
                 </div>
+                <div class="pf-iron">
+                <div class="fit-tile" data-fit-picture="iron/shirt"></div>
                 <ol class="pf-steps">
                     <li>
                         <span class="pf-numeral">1</span>
-                        <h4 class="font-serif-custom text-xl font-bold pf-ink mb-1">Collar</h4>
+                        <h3 class="font-serif-custom text-xl font-bold pf-ink mb-1">Collar</h3>
                         <p class="pf-ink-read leading-relaxed">The underside, then the top. Work from the points toward the middle.</p>
                     </li>
                     <li>
                         <span class="pf-numeral">2</span>
-                        <h4 class="font-serif-custom text-xl font-bold pf-ink mb-1">Cuffs</h4>
+                        <h3 class="font-serif-custom text-xl font-bold pf-ink mb-1">Cuffs</h3>
                         <p class="pf-ink-read leading-relaxed">Undo them. Press the inside, then the outside.</p>
                     </li>
                     <li>
                         <span class="pf-numeral">3</span>
-                        <h4 class="font-serif-custom text-xl font-bold pf-ink mb-1">Sleeves</h4>
+                        <h3 class="font-serif-custom text-xl font-bold pf-ink mb-1">Sleeves</h3>
                         <p class="pf-ink-read leading-relaxed">Lay each one flat along its seam.</p>
                     </li>
                     <li>
                         <span class="pf-numeral">4</span>
-                        <h4 class="font-serif-custom text-xl font-bold pf-ink mb-1">Shoulders and back</h4>
+                        <h3 class="font-serif-custom text-xl font-bold pf-ink mb-1">Shoulders and back</h3>
                         <p class="pf-ink-read leading-relaxed">Pull the shirt over the end of the board and turn it as you go.</p>
                     </li>
                     <li>
                         <span class="pf-numeral">5</span>
-                        <h4 class="font-serif-custom text-xl font-bold pf-ink mb-1">Front</h4>
+                        <h3 class="font-serif-custom text-xl font-bold pf-ink mb-1">Front</h3>
                         <p class="pf-ink-read leading-relaxed">Go around the buttons, never over them.</p>
                     </li>
                 </ol>
-                <p class="mt-8 md:mt-12 font-serif-custom italic text-lg md:text-xl pf-ink-muted">Hang it up with the top button fastened while it cools.</p>
+                </div>
+                <p class="mt-8 md:mt-12 md:text-lg pf-ink-read">Hang it up with the top button fastened while it cools.</p>
             </div>
         </section>
 
         <!-- GROOMING -->
-        <section id="grooming" class="py-12 md:py-24 px-6">
+        <section id="grooming" class="py-12 md:py-16 px-6">
             <div class="pf-spread max-w-6xl mx-auto">
                 <div>
-                    <h2 class="pf-head font-serif-custom font-bold pf-ink mb-5 md:mb-8">Grooming.</h2>
-                    <p class="drop-cap pf-ink-read leading-relaxed text-base md:text-lg">People look at your face before your jacket. None of this takes long or costs much.</p>
+                    <h2 class="pf-head pf-head--mid font-serif-custom font-bold pf-ink mb-5 md:mb-8">Grooming.</h2>
+                    <p class="pf-ink-read leading-relaxed text-base md:text-lg">People look at your face before your jacket. None of this takes long or costs much.</p>
                 </div>
-                <div class="pf-index">
+                <div>
                     <div class="pf-note">
                         <div>
                             <h3 class="font-serif-custom font-bold pf-ink text-xl md:text-2xl mb-1">The Haircut</h3>
@@ -475,11 +471,11 @@
         </section>
 
         <!-- CLOTHES CARE -->
-        <section id="care" class="py-12 md:py-24 px-6 pf-band border-t pf-border">
+        <section id="care" class="py-12 md:py-16 px-6 pf-band border-t pf-border">
             <div class="max-w-6xl mx-auto">
                 <div class="pf-opener pf-opener--wide mb-10 md:mb-16">
                     <div>
-                        <h2 class="pf-head font-serif-custom font-bold pf-ink">Make It<span class="block italic font-normal pf-ink-faint">Last.</span></h2>
+                        <h2 class="pf-head pf-head--mid font-serif-custom font-bold pf-ink">Make It Last.</h2>
                         <p class="pf-ink-read text-base md:text-xl mt-4 md:mt-6">Read the care label first. It outranks everything here.</p>
                     </div>
                     <div class="pf-photo"><picture><source type="image/webp" srcset="assets/detail-shoes.webp"><img src="assets/detail-shoes.jpg" width="500" height="390" loading="lazy" alt="A pair of polished dark brown leather shoes, seen from above"></picture></div>
@@ -509,16 +505,21 @@
 
     <!-- FOOTER — holds dark in both themes -->
     <footer class="bg-slate-950 border-t border-slate-900 py-8 md:py-12 px-6">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-slate-400 text-sm">
-            <div class="mb-6 md:mb-0 flex flex-col text-center md:text-left">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between md:items-center text-slate-400 text-sm">
+            <div class="mb-6 md:mb-0 flex flex-col">
                 <span class="font-serif-custom text-xl text-slate-300 mb-2">Proper Form.</span>
                 <span>&copy; 2026. Built by Windward Line.</span>
                 <a href="mailto:help@windwardline.com?subject=%5BProper%20Form%5D%20Help" class="py-3 text-slate-300 underline hover:text-white">Questions? Write to us.</a>
                 <span>No accounts, no tracking. Your fit check answers never leave this page.</span>
             </div>
-            <div class="flex space-x-6">
+            <div class="flex flex-wrap items-center">
+                <div class="pf-lamp" role="group" aria-label="Theme">
+                    <button type="button" data-set-theme="light" aria-pressed="false">Light</button>
+                    <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+                    <button type="button" data-set-theme="system" aria-pressed="true">System</button>
+                </div>
                 <!-- GitHub Repository Link -->
-                <a href="https://github.com/windwardline/proper-form" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-gold transition-colors p-3" aria-label="GitHub Repository">
+                <a href="https://github.com/windwardline/proper-form" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors p-3" aria-label="GitHub Repository">
                     <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                 </a>
             </div>

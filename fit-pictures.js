@@ -1,9 +1,11 @@
-/* Line drawings: one per fit check answer, the tie steps, and the beard line.
+/* Drawings: one per fit check answer, the outfits, the tie steps, the shirt to iron,
+   and the beard line.
    Data only: script.js builds the SVG. Each picture is a list of [kind, path] in a 96 x 96 box. Kinds:
    body (the wearer), cloth (the garment), edge (an inner seam or fold), under
    (the wearer beneath the cloth), dot (a point on the body), cuff, belt, wide and
-   narrow (the ends of a tie), beard, fingers, and
-   mark (the thing to look at). */
+   narrow (the ends of a tie), beard, fingers, navy, black, chino, blue and leather
+   (colors of cloth and shoe), num ([x, y, digit] in place of a path), and
+   mark (the thing to look at). A drawing in another shape names its box in BOXES. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.ProperFitPictures = factory();
@@ -31,7 +33,57 @@
   const COLLAR = ['cuff', 'M18 14L30 2H66L78 14L64 30L48 14L32 30Z'];
   const SHIRT_FRONT = ['edge', 'M48 14V88M38 10L48 18L58 10'];
 
-  return {
+  /* Whole outfits, laid out flat. Drawn back to front. */
+  const trousers = kind => [[kind, 'M32 78H64L70 162H51L48 100L45 162H26Z'], ['edge', 'M48 84V100']];
+  const shoes = kind => [[kind, 'M27 162H44V171H19Q18 165 27 162Z'], [kind, 'M69 162H52V171H77Q78 165 69 162Z']];
+  const SHIRT_V = [['cuff', 'M36 12H60L48 58Z'], ['cuff', 'M38 9L48 20L58 9L63 14L54 25L48 20L42 25L33 14Z']];
+  const TIE = kind => [[kind, 'M45 20H51L50 26L53 46L48 53L43 46L46 26Z']];
+  const BOW = [['black', 'M48 21L39 17V26L48 22L57 26V17Z']];
+  const jacket = kind => [
+    [kind, 'M18 20Q12 24 11 36L6 88H16L25 48Z'], [kind, 'M78 20Q84 24 85 36L90 88H80L71 48Z'],
+    [kind, 'M35 12L18 20L25 48L22 94H46L48 88L50 94H74L71 48L78 20L61 12L48 56Z'],
+    ['edge', 'M35 12L30 27L37 29L48 56L59 29L66 27L61 12M48 56V88M28 74H38M58 74H68'],
+    ['dot', 'M46.5 62a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0Z'],
+  ];
+  const tucked = kind => [
+    [kind, 'M19 20Q13 24 12 36L8 84H18L26 48Z'], [kind, 'M77 20Q83 24 84 36L88 84H78L70 48Z'],
+    [kind, 'M36 12L19 20L26 48L30 80H66L70 48L77 20L60 12L48 22Z'],
+    [kind, 'M38 9L48 20L58 9L63 14L54 25L48 20L42 25L33 14Z'], ['edge', 'M48 22V80M9 77H18M78 77H87'],
+    ['belt', 'M31 78H65V84H31Z'],
+  ];
+  const polo = [
+    ['blue', 'M36 12L20 19L9 44L22 50L26 43L25 90H71L70 43L74 50L87 44L76 19L60 12L48 22Z'],
+    ['blue', 'M38 9L48 20L58 9L63 14L54 24L48 20L42 24L33 14Z'], ['edge', 'M48 22V40M10 41L23 47M86 41L73 47'],
+  ];
+  const sweater = [
+    ['black', 'M18 20Q12 24 11 36L7 88H17L25 48Z'], ['black', 'M78 20Q84 24 85 36L89 88H79L71 48Z'],
+    ['black', 'M36 12L18 20L25 48L24 92H72L71 48L78 20L60 12L48 30Z'],
+    ['edge', 'M24 86H72M7 82H17M79 82H89'],
+  ];
+
+  const BOXES = { outfit: '0 4 96 172', iron: '0 8 160 118' };
+
+  const pictures = {
+    outfit: {
+      suit: [...trousers('navy'), ...shoes('leather'), ...SHIRT_V, ...TIE('black'), ...jacket('navy')],
+      dark: [...trousers('black'), ...shoes('leather'), ...SHIRT_V, ...TIE('black'), ...jacket('black')],
+      tuxedo: [...trousers('black'), ...shoes('black'), ...SHIRT_V, ...BOW, ...jacket('black')],
+      chinos: [...trousers('navy'), ...shoes('leather'), ...tucked('blue')],
+      plain: [...trousers('black'), ...shoes('leather'), ...tucked('cuff')],
+      polo: [...trousers('chino'), ...shoes('cuff'), ...polo],
+      sweater: [...trousers('black'), ...shoes('leather'), ['cuff', 'M36 12H60L48 34Z'], ['cuff', 'M38 9L48 20L58 9L63 14L54 25L48 20L42 25L33 14Z'], ...TIE('black'), ...sweater],
+    },
+    /* A shirt laid out, numbered in the order it is ironed. */
+    iron: {
+      shirt: [
+        ['cuff', 'M42 28L10 82L27 92L50 60Z'], ['cuff', 'M118 28L150 82L133 92L110 60Z'],
+        ['cuff', 'M10 82L4 93L21 103L27 92Z'], ['cuff', 'M150 82L156 93L139 103L133 92Z'],
+        ['cuff', 'M62 18L42 28L48 60V122H112V60L118 28L98 18L80 34Z'],
+        ['cuff', 'M62 15L80 32L98 15L106 24L91 46L80 34L69 46L54 24Z'],
+        ['seam', 'M80 34V122M46 50Q56 54 80 54M114 50Q104 54 80 54'],
+        ['num', [68, 34, '1']], ['num', [16, 96, '2']], ['num', [31, 73, '3']], ['num', [57, 48, '4']], ['num', [97, 92, '5']],
+      ],
+    },
     shoulders: {
       wide: [NECK, ['cloth', 'M28 16L78 25Q90 28 86 41Q78 49 84 60L88 92H8V28Q22 26 28 16Z'], ['edge', 'M54 92V64'], UNDER, BONE, ['mark', 'M79 25Q66 42 54 64']],
       right: [NECK, ['cloth', 'M28 16L58 26Q72 30 74 46L78 92H8V28Q22 26 28 16Z'], ['edge', 'M54 92V64'], ['mark', 'M60 27Q52 44 54 64'], BONE],
@@ -83,13 +135,18 @@
       down: [COLLAR, ['narrow', 'M26 6H35L48 22L41 28Z'], ['narrow', 'M70 6H61L48 22L55 28Z'], ['wide', 'M43 38H53L62 80L48 94L34 80Z'], ['wide', 'M38 20H58L54 39H42Z'], ['mark', 'M76 24V62M69 54L76 62L83 54']],
     },
     beard: {
-line: [
-        ['body', 'M10 4V92H48Q49 84 51 80Q57 76 51 71Q49 64 50 56L72 53Q82 51 81 42L79 37L83 33L80 29L83 25L80 21L89 18L82 4Z'],
-        ['edge', 'M26 14Q34 10 34 20Q33 28 27 28M27 28L30 34'],
-        ['beard', 'M34 12H42Q43 28 56 28L79 24L81 29L78 31L81 34L79 38L81 43Q82 51 72 53L50 56L36 48Q32 40 34 12Z'],
-        ['fingers', 'M95 58H58Q53 58 53 62Q53 66 58 66H95M95 67H58Q53 67 53 71Q53 75 58 75H95'],
-        ['mark', 'M34 48L52 57H66'],
+      line: [
+        ['body', 'M33 46V82Q22 86 6 92H90Q74 86 63 82V46Z'],
+        ['body', 'M25 20Q18 17 19 27Q20 36 26 35ZM71 20Q78 17 77 27Q76 36 70 35Z'],
+        ['body', 'M26 4V34Q27 46 36 54Q48 62 60 54Q69 46 70 34V4Z'],
+        ['beard', 'M26 14Q32 18 33 28Q36 34 48 32Q60 34 63 28Q64 18 70 14V34Q69 46 62 53V61Q48 69 34 61V53Q27 46 26 34Z'],
+        ['edge', 'M42 40Q48 43 54 40M34 53Q48 63 62 53'],
+        ['fingers', 'M94 66H46Q42 66 42 70Q42 74 46 74H94M94 74H48Q44 74 44 78Q44 82 48 82H94'],
+        ['dot', 'M45.5 87a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0Z'],
+        ['mark', 'M34 61Q48 69 62 61'],
       ],
     },
   };
+  Object.defineProperty(pictures, 'boxes', { value: BOXES }); // not a drawing, so left out of any listing
+  return pictures;
 });

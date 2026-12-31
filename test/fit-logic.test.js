@@ -191,8 +191,8 @@ test('a date within the week offers a stopgap for long trousers', () => {
 test('cloth that must be let out is settled before other work on that piece is paid for', () => {
   const trousers = (rest = {}) => run({ waist: 'tight', length: 'long' }, { garment: 'trousers', ...rest });
   assert.equal(trousers().verdict, 'ask');
-  assert.match(trousers().summary, /do not keep it/);
-  assert.doesNotMatch(trousers({ returnable: false }).summary, /do not keep it/);
+  assert.match(trousers().summary, /do not keep them/);
+  assert.doesNotMatch(trousers({ returnable: false }).summary, /do not keep/);
   const t = fit.ticketText(trousers());
   assert.match(t, /If there is enough cloth, please:\n- Hem the trousers/);
   assert.ok(t.indexOf('let out') < t.indexOf('Hem the trousers'));
@@ -350,11 +350,15 @@ test('a first visit on a phone stays under 250 KB', () => {
   // Rules for wider screens load nothing on a phone.
   const styles = fs.readFileSync(path.join(root, 'style.css'), 'utf8')
     .split('\n').filter(line => !line.startsWith('@media (min-width')).join('\n');
-  const tags = [...page.matchAll(/<(?:script|img|source|video|link rel="stylesheet")[^>]*?(?:src|href|poster)="([^"]+)"/g)];
-  const urls = [...styles.matchAll(/url\('([^']+)'\)/g)];
-  assert.ok(tags.length > 0 && urls.length > 0);
-  const files = new Set(['index.html', ...tags.map(m => m[1]), ...urls.map(m => m[1])]);
-  const total = [...files].reduce((sum, file) => sum + fs.statSync(path.join(root, file)).size, 0);
+  const size = file => fs.statSync(path.join(root, file)).size;
+  const urls = [...styles.matchAll(/url\('([^']+)'\)/g)].map(m => m[1]);
+  const files = [...page.matchAll(/<(?:script|link rel="stylesheet")[^>]*?(?:src|href)="([^"]+)"/g)].map(m => m[1]);
+  // A phone takes one file from each picture: count the heavier of the two.
+  const photos = [...page.matchAll(/<picture>[\s\S]*?<\/picture>/g)].map(([p]) => Math.max(
+    ...[...p.replace(/<source media="\(min-width[^>]*>/g, '').matchAll(/src(?:set)?="([^"]+)"/g)].map(m => size(m[1]))));
+  assert.ok(files.length > 0 && urls.length > 0 && photos.length > 0);
+  assert.equal(photos.length, [...page.matchAll(/<img /g)].length);
+  const total = ['index.html', ...new Set([...files, ...urls])].reduce((sum, file) => sum + size(file), 0) + photos.reduce((a, b) => a + b, 0);
   assert.ok(total < 250000, `${total} bytes`);
 });
 
@@ -529,4 +533,79 @@ test('every fault he can wear for a day says how, when the date is close', () =>
 test('the result carries the warnings the guide gives', () => {
   assert.match(run({ sleeves: 'long' }).caution, /working buttonholes/);
   assert.match(run({ waist: 'loose' }, { garment: 'trousers' }).caution, /more than an inch/);
+});
+
+test('a result that sends him for another size points to the size guide', () => {
+  assert.equal(fit.needsSize(run({ shoulders: 'wide' })), true);
+  assert.equal(fit.needsSize(shirt({ collar: 'tight' })), true);
+  assert.equal(fit.needsSize(run({ waist: 'loose' }, { garment: 'trousers' })), true);
+  assert.equal(fit.needsSize(run({})), false);
+  assert.equal(fit.needsSize(run({ length: 'long' })), false);
+});
+
+test('whether it can go back is asked, never assumed', () => {
+  assert.throws(() => run({}, { returnable: undefined }), /go back/);
+  assert.throws(() => run({}, { returnable: '' }), /go back/);
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8'), /returnable: ''/);
+});
+
+test('every asset the site ships is used', () => {
+  const root = path.join(__dirname, '..');
+  const read = (...files) => files.map(f => fs.readFileSync(path.join(root, f), 'utf8')).join('').replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, '');
+  const site = read('index.html', 'style.css');
+  const readme = read('README.md');
+  const shipped = ['assets', 'assets/fonts'].reduce((all, d) => all.concat(fs.readdirSync(path.join(root, d)).filter(f => /\.\w+$/.test(f) && f[0] !== '.').map(f => `${d}/${f}`)), []);
+  assert.ok(shipped.length > 0);
+  for (const file of shipped) assert.ok((file.startsWith('assets/readme-') ? readme : site).includes(file), file);
+});
+
+test('every link within the page lands somewhere', () => {
+  const page = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const drawn = fs.readFileSync(path.join(__dirname, '..', 'script.js'), 'utf8');
+  const targets = [...page.matchAll(/href="#([^"]+)"/g), ...drawn.matchAll(/href = '#([^']+)'/g)].map(m => m[1]);
+  assert.ok(targets.includes('size'));
+  for (const id of targets) assert.ok(page.includes(`id="${id}"`), id);
+});
+
+test('the check asks only for what is missing', () => {
+  const next = state => fit.nextStep({ garment: 'jacket', returnable: 'no', answers: {}, ...state });
+  const right = { shoulders: 'right', body: 'right', sleeves: 'right' };
+  assert.deepEqual(next({ returnable: '' }), { step: 'ownership' });
+  assert.deepEqual(next({ returnable: '', answers: right }), { step: 'ownership' });
+  assert.deepEqual(next({}), { step: 'question', index: 0 });
+  assert.deepEqual(next({ answers: { shoulders: 'right' } }), { step: 'question', index: 1 });
+  assert.deepEqual(next({ answers: right }), { step: 'result' }); // a changed date asks nothing twice
+  assert.deepEqual(next({ garment: 'suit', answers: right }), { step: 'question', index: 3 });
+});
+
+test('the site ships nothing but the page', () => {
+  const root = path.join(__dirname, '..');
+  const kept = fs.readFileSync(path.join(root, '.vercelignore'), 'utf8').split('\n');
+  const served = ['index.html', '404.html', 'robots.txt', 'style.css', 'tailwind.css', 'script.js', 'theme.js', 'fit-logic.js', 'fit-pictures.js', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'assets'];
+  const platform = ['vercel.json', '.vercelignore', '.gitignore']; // Vercel reads these and does not serve them
+  const tracked = require('node:child_process').execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).trim().split('\n');
+  assert.ok(tracked.includes('index.html'));
+  for (const top of new Set(tracked.map(f => f.split('/')[0]))) {
+    assert.ok(served.includes(top) || platform.includes(top) || kept.includes(top), `${top} would be public`);
+  }
+});
+
+test('the browser enforces the privacy promise', () => {
+  const { headers } = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'));
+  const csp = headers.reduce((all, h) => all.concat(h.headers), []).find(h => h.key === 'Content-Security-Policy').value;
+  for (const rule of ["default-src 'self'", "script-src 'self'", "connect-src 'none'", "form-action 'none'"]) assert.ok(csp.split('; ').includes(rule), rule);
+  assert.doesNotMatch(csp, /https?:|unsafe|\*/);
+});
+
+test('trousers, and a jacket with trousers, are "them"', () => {
+  const says = (answers, rest) => { const r = run(answers, rest); return [r.headline, r.summary, r.caution].join(' '); };
+  const lent = { returnable: false, borrowed: true };
+  for (const garment of ['trousers', 'separates']) {
+    assert.match(says({}, { garment }), /^Keep them\. They fit\..*Hang them/);
+    assert.match(says({}, { garment, ...lent }), /^Wear them\. They fit\./);
+    assert.match(says({ length: 'long' }, { garment, ...lent }), /They are not yours to change/);
+  }
+  assert.match(says({ length: 'long' }, { garment: 'trousers' }), /keeping them before/);
+  assert.match(says({ waist: 'tight', length: 'long' }, { garment: 'trousers' }), /do not keep them/);
+  assert.match(says({}), /^Keep it\. It fits\..*Hang it/);
 });
