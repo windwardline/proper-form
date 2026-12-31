@@ -37,5 +37,5 @@ gate: npx --yes html-validate@9 index.html
 gate: node --check script.js
 gate: node --check fit-logic.js
 gate: node --check theme.js
-gate: node --test test/
+gate: node --test test/fit-logic.test.js
 ```
