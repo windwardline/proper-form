@@ -12,6 +12,9 @@ questions at a mirror, with a drawing for each answer, says whether to keep, alt
 or return the garment, and writes a ticket to hand a tailor. It is a self-check,
 not a measurement. Answers stay in the page.
 
+The guides cover what to wear to each occasion, finding a size, tying a tie,
+grooming, and clothes care.
+
 ## Structure
 
 ```
@@ -21,7 +24,7 @@ tailwind.css        compiled utilities — generated, do not edit by hand
 tailwind.config.js  theme tokens (slate scale, sand, gold) and content paths
 theme.js            lamp state (light / dark / system), runs blocking in head
 fit-logic.js        fit check rules, typical prices, ticket text (no DOM)
-fit-pictures.js     line drawings for the fit check, as path data (no DOM)
+fit-pictures.js     line drawings for the fit check and guides, as path data (no DOM)
 script.js           menu, fit check interface, drawings
 test/               tests for the fit rules (node --test test/fit-logic.test.js)
 assets/             hero photo, share image, fonts

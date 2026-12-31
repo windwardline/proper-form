@@ -16,15 +16,15 @@ CI is html-validate, syntax checks on the four scripts, and the fit-rule tests i
 
 - `tailwind.css` is generated — never hand-edit it. `tailwind.config.js` scans only `index.html` and `script.js`; a class used anywhere else is invisible to the build.
 - `fit-logic.js` holds the fit rules, prices, and ticket wording, with no DOM and no Tailwind classes; `script.js` draws them. A rule change starts with a failing test in `test/fit-logic.test.js`. An unsure or missing answer never reads as a good fit, and letting cloth out is never priced. Wrong jacket shoulders, and a wrong shirt collar, tight shirt body, or short shirt sleeves, end the matter: no work is offered.
-- `fit-pictures.js` holds one drawing per answer as path data; a test fails if an answer has none. Its classes live in `style.css`, because Tailwind does not scan it.
+- `fit-pictures.js` holds one drawing per answer, plus the tie steps and beard line, as path data; a test fails if an answer or a `data-fit-picture` on the page has none. Its classes live in `style.css`, because Tailwind does not scan it.
 - Guides and occasions are native `<details>`, readable without JavaScript. A link to one opens it.
 - The footer promises no tracking and that answers never leave the page. Adding analytics, storage, or a network call means changing that line in the same PR.
 - Gold as text on a flipping surface is `pf-gold-ink`, not `text-gold`: `#c5a059` on the light page is 2.35:1. On gold fills, text is `text-slate-900`.
-- Many readers are on prepaid data. Keep a first visit on a phone under 250 KB, and add no video.
+- Many readers are on prepaid data. Keep a first visit on a phone under 250 KB, which a test enforces, and add no video.
 - Theming has two classes of surface: flipping surfaces use semantic classes (`pf-card`, `pf-ink-muted`) reading `--pf-surface`/`--pf-ink`; the hero, fit guide, and footer hold dark in both themes with literal utilities. Do not unify them — the split is the design.
 - `theme.js` runs blocking in `<head>` to set `html.theme-dark` before first paint. Deferring it causes a flash.
 - Scripts and styles are served `max-age=0, must-revalidate` in `vercel.json`: `index.html` depends on matching versions of them, and their names carry no hash. A longer life leaves returning visitors with a new page and an old script. Images and fonts keep an hour.
-- CSP is fully self-hosted (`style`/`font`/`media`/`script` all `'self'`) — stricter than the portfolio's. Any external reference is blocked at runtime and CI will not catch it.
+- CSP is fully self-hosted (`style`/`font`/`script` all `'self'`) — stricter than the portfolio's. Any external reference is blocked at runtime and CI will not catch it.
 
 ## Declared gates
 

@@ -200,3 +200,19 @@ test('every drawing the page asks for exists', () => {
   assert.ok(asked.length > 0);
   for (const [id, value] of asked) assert.ok(pictures[id] && pictures[id][value], `${id}/${value}`);
 });
+
+test('a first visit on a phone stays under 250 KB', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+  const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  // Rules for wider screens load nothing on a phone.
+  const styles = fs.readFileSync(path.join(root, 'style.css'), 'utf8')
+    .split('\n').filter(line => !line.startsWith('@media (min-width')).join('\n');
+  const tags = [...page.matchAll(/<(?:script|img|source|video|link rel="stylesheet")[^>]*?(?:src|href|poster)="([^"]+)"/g)];
+  const urls = [...styles.matchAll(/url\('([^']+)'\)/g)];
+  assert.ok(tags.length > 0 && urls.length > 0);
+  const files = new Set(['index.html', ...tags.map(m => m[1]), ...urls.map(m => m[1])]);
+  const total = [...files].reduce((sum, file) => sum + fs.statSync(path.join(root, file)).size, 0);
+  assert.ok(total < 250000, `${total} bytes`);
+});
